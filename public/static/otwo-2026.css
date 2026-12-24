@@ -1,0 +1,820 @@
+/* ============================================================================
+   OTWO WORLD — LAUNCH-READY 2026 DESIGN SYSTEM (v5)
+   Strict Preservation: Same text, same /assets/ images, same Hero Video (LO-pGTIQ5mE)
+   Palette  : Warm Alabaster (#f8f7f4) · White Surface (#ffffff) · Obsidian (#0c111b)
+              Expedition Emerald (#0d5c46) · Warm Amber (#f59e0b)
+   Type     : Montserrat (Display/Headings) + Inter (Body/UI/Buttons)
+   ============================================================================ */
+
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --obsidian: #0c111b;
+  --obsidian-2: #141c2b;
+  --ink: #0f172a;
+  --muted: #475569;
+  --dim: #64748b;
+  --line: #e6e4de;
+  --emerald: #0d5c46;
+  --emerald-hi: #0f766e;
+  --amber: #f59e0b;
+  --amber-dark: #d97706;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 10px 30px rgba(12, 17, 27, 0.07);
+  --shadow-lg: 0 20px 48px rgba(12, 17, 27, 0.13);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-head: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ---------- 0. KILL UGLY DIAGONAL/TRIANGLE ELEMENTOR SHAPE DIVIDERS! ---------- */
+.elementor-shape,
+.elementor-shape-top,
+.elementor-shape-bottom,
+.elementor-shape svg {
+  display: none !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ---------- Unify Palette With v7 Home (Warm Cream #fcf9f3 + Navy #141b24 + Gold #c99a52) ---------- */
+:root {
+  --bg: #f2f2f2;
+  --surface: #ffffff;
+  --obsidian: #181818;
+  --obsidian-2: #262626;
+  --ink: #1a1a1a;
+  --muted: #54595f;
+  --dim: #7a7a7a;
+  --line: #e0e0e0;
+  --emerald: #edc100;
+  --emerald-hi: #f5d347;
+  --amber: #edc100;
+  --amber-dark: #c9a200;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 22px 50px rgba(0, 0, 0, 0.14);
+}
+
+/* ---------- Clean Inner Page Hero Banners (Original Photos 100% Bright & Visible!) ---------- */
+header .elementor-top-section,
+header .elementor-section,
+header#masthead .elementor-section {
+  min-height: 64px !important;
+  height: auto !important;
+  padding: 6px 20px !important;
+  margin: 0 !important;
+  display: block !important;
+}
+header .elementor-background-overlay {
+  display: none !important;
+}
+
+.elementor-page > .elementor .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)),
+main .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)),
+.site-content .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)) {
+  min-height: clamp(260px, 34vh, 340px) !important;
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 64px 24px !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* VERY LIGHT transparent tint so original mountain/road photos show brightly — NO black wall! */
+.elementor-page > .elementor .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)) .elementor-background-overlay,
+main .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)) .elementor-background-overlay,
+.site-content .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)) .elementor-background-overlay {
+  background: rgba(12, 17, 27, 0.28) !important;
+  opacity: 1 !important;
+}
+
+.elementor-page > .elementor .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)) > .elementor-container,
+main .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)) > .elementor-container,
+.site-content .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)) > .elementor-container {
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+.elementor-page > .elementor .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)) h1,
+.elementor-page > .elementor .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)) h2,
+.elementor-page > .elementor .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)) p,
+main .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)) h1,
+main .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)) h2,
+main .elementor-top-section:first-of-type:not(:has(.elementor-background-video-container)) p {
+  color: #ffffff !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Remove thick gray/white frames around inner page images & apply Home arch cut! */
+.elementor:not(header .elementor):not(footer .elementor) .elementor-widget-image:not(:has(img[src*="OTWO-Logo"])) .elementor-widget-container {
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.elementor:not(header .elementor):not(footer .elementor) .elementor-widget-image img:not([src*="OTWO-Logo"]) {
+  border: none !important;
+  border-radius: 24px 24px 8px 24px !important;
+  box-shadow: 0 14px 32px rgba(20, 27, 36, 0.14) !important;
+}
+
+/* Gold accent eyebrows inside inner pages */
+.elementor:not(header .elementor):not(footer .elementor) h4.elementor-heading-title,
+.elementor:not(header .elementor):not(footer .elementor) h5.elementor-heading-title,
+.elementor:not(header .elementor):not(footer .elementor) h6.elementor-heading-title {
+  color: #9a6f2e !important;
+  letter-spacing: 0.12em !important;
+}
+
+/* Consistent warm cream canvas on inner sections */
+main .elementor-top-section:not(:first-of-type):not(footer .elementor-top-section),
+.page-content .elementor-top-section:not(:first-of-type):not(footer .elementor-top-section) {
+  background-color: transparent;
+}
+
+/* Clean dark slate footer matching Home v7 */
+footer, footer#colophon, .elementor-location-footer footer {
+  background: #14171a !important;
+  border-top: 2px solid #c99a52 !important;
+}
+
+/* ---------- 1. Base & Anti-Overflow ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden !important;
+  scroll-behavior: smooth;
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-body) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* ---------- 2. Contemporary Typography Hierarchy (Responsive clamp()) ---------- */
+body p, body li, body label, body input, body select, body textarea, body button,
+.elementor-widget-text-editor, .elementor-icon-list-text, .elementor-button-text {
+  font-family: var(--font-body) !important;
+}
+
+h1, h2, h3, h4,
+.elementor-heading-title,
+.elementor-image-box-title,
+.elementskit-section-title {
+  font-family: var(--font-head) !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 700 !important;
+}
+
+h1, h1.elementor-heading-title {
+  font-size: clamp(1.9rem, 4.2vw, 3.35rem) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.025em !important;
+}
+
+h2, h2.elementor-heading-title {
+  font-size: clamp(1.5rem, 2.7vw, 2.25rem) !important;
+  line-height: 1.18 !important;
+}
+
+h3, h3.elementor-heading-title {
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem) !important;
+  line-height: 1.3 !important;
+}
+
+p, .elementor-widget-text-editor p, .elementor-image-box-description, .elementor-icon-box-description {
+  font-size: 0.94rem !important;
+  line-height: 1.68 !important;
+}
+
+/* Preserve icon fonts intact */
+i[class*="fa"], i[class*="icon"], .fa, .fas, .far, .fab, .ekit-icon {
+  font-family: "Font Awesome 5 Free", "Font Awesome 5 Brands", "elementskit" !important;
+}
+.fab { font-family: "Font Awesome 5 Brands" !important; }
+
+/* ---------- 3. Sticky Glassmorphic Single-Row Navigation ---------- */
+header#masthead {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: 70px !important;
+  max-height: 70px !important;
+  overflow: visible !important;
+  z-index: 9990 !important;
+  background: #181818 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+/* Global rule: NEVER let a dark black overlay hide ANY background photo on ANY page! */
+.elementor:not(header .elementor):not(footer .elementor) .elementor-background-overlay {
+  background-color: rgba(0, 0, 0, 0.24) !important;
+  background-image: none !important;
+}
+header.page-header {
+  position: relative !important;
+  top: auto !important; left: auto !important; right: auto !important;
+  width: 100% !important; height: auto !important; max-height: none !important;
+  z-index: 1 !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+header.page-header h1 {
+  margin: 0 !important;
+  padding: 88px 24px !important;
+  text-align: center !important;
+  color: #ffffff !important;
+  background-color: rgba(0, 0, 0, 0.28) !important;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.5) !important;
+}
+body {
+  padding-top: 70px !important;
+}
+
+header.otwo26-scrolled {
+  background: rgba(12, 17, 27, 0.94) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32) !important;
+}
+
+header .elementor-section,
+header .e-con {
+  background: transparent !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  min-height: 68px !important;
+}
+
+header nav,
+header .hfe-nav-menu,
+header .elementor-nav-menu {
+  padding-right: 54px !important; /* Clean space for minimal white login icon */
+}
+
+header nav a,
+.hfe-nav-menu a.hfe-menu-item,
+.elementor-nav-menu a.elementor-item {
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  white-space: nowrap !important;
+  padding: 8px 11px !important;
+  transition: color 0.2s ease !important;
+}
+
+header nav a:hover,
+.hfe-nav-menu a.hfe-menu-item:hover,
+.elementor-nav-menu a.elementor-item:hover {
+  color: var(--amber) !important;
+}
+
+header img[src*="OTWO-Logo"] {
+  max-height: 40px !important;
+  width: auto !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+}
+
+/* ---------- 4. Full-Bleed Hero Background Video Polish (Untouched Video!) ---------- */
+.elementor-section:has(.elementor-background-video-container),
+.e-con:has(.elementor-background-video-container) {
+  position: relative !important;
+  overflow: hidden !important;
+  min-height: clamp(460px, 76vh, 720px) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.elementor-background-video-container iframe,
+.elementor-background-video-container video {
+  filter: contrast(1.06) saturate(1.08) brightness(0.84);
+}
+
+.elementor-section:has(.elementor-background-video-container)::after,
+.e-con:has(.elementor-background-video-container)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 17, 27, 0.56) 0%,
+    rgba(12, 17, 27, 0.28) 46%,
+    rgba(12, 17, 27, 0.82) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.elementor-section:has(.elementor-background-video-container) > .elementor-container,
+.e-con:has(.elementor-background-video-container) > .e-con-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.elementor-section:has(.elementor-background-video-container) .elementor-heading-title,
+.e-con:has(.elementor-background-video-container) .elementor-heading-title,
+.elementor-section:has(.elementor-background-video-container) p,
+.e-con:has(.elementor-background-video-container) p {
+  color: #ffffff !important;
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.55) !important;
+}
+
+.elementor-section:has(.elementor-background-video-container) a.elementor-button,
+.e-con:has(.elementor-background-video-container) a.elementor-button {
+  background: linear-gradient(135deg, var(--amber), var(--amber-dark)) !important;
+  color: #0c111b !important;
+  padding: 14px 34px !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 12px 28px rgba(245, 158, 11, 0.36) !important;
+}
+
+/* ---------- 5. Eliminate Wasted Space & Tighten Section Rhythm ---------- */
+.elementor-top-section:not(:has(.elementor-background-video-container)):not(header .elementor-top-section):not(footer .elementor-top-section) {
+  padding-top: clamp(34px, 4.4vw, 62px) !important;
+  padding-bottom: clamp(34px, 4.4vw, 62px) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.elementor-widget-spacer .elementor-spacer-inner {
+  max-height: 24px !important;
+}
+
+.elementor-container {
+  max-width: 1280px !important;
+}
+
+/* ---------- 6. Crisp Modern Cards (Zero Double Borders, Zero Invisible Text) ---------- */
+.elementor-column:has(a.otwo-book-btn) {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 10px !important;
+}
+
+.elementor-column:has(a.otwo-book-btn) > .elementor-widget-wrap,
+.elementor-column:has(.elementor-image-box-wrapper) > .elementor-widget-wrap {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow) !important;
+  padding: 18px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease), border-color 0.32s var(--ease) !important;
+}
+
+.elementor-column:has(a.otwo-book-btn) > .elementor-widget-wrap:hover,
+.elementor-column:has(.elementor-image-box-wrapper) > .elementor-widget-wrap:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border-color: rgba(13, 92, 70, 0.3) !important;
+}
+
+/* Strip ALL leftover Elementor blue vertical border lines & nested frames */
+.elementor-column:has(a.otwo-book-btn) .elementor-widget,
+.elementor-column:has(a.otwo-book-btn) .elementor-widget-container,
+.elementor-column:has(a.otwo-book-btn) .elementor-section,
+.elementor-column:has(a.otwo-book-btn) .elementor-column,
+.elementor-column:has(a.otwo-book-btn) .elementor-widget-wrap .elementor-widget-wrap,
+.elementor-column:has(a.otwo-book-btn) .elementor-heading-title,
+.elementor-column:has(a.otwo-book-btn) .elementor-widget-text-editor,
+.elementor-column:has(a.otwo-book-btn) p {
+  border: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* Force crisp dark text inside ALL white cards (fix white-on-white bug!) */
+.elementor-column:has(a.otwo-book-btn) .elementor-heading-title,
+.elementor-column:has(a.otwo-book-btn) h1,
+.elementor-column:has(a.otwo-book-btn) h2,
+.elementor-column:has(a.otwo-book-btn) h3,
+.elementor-column:has(a.otwo-book-btn) h4,
+.elementor-column:has(.elementor-image-box-wrapper) .elementor-image-box-title {
+  color: var(--ink) !important;
+  font-family: var(--font-head) !important;
+  font-weight: 700 !important;
+  font-size: 1.08rem !important;
+  margin: 14px 0 8px !important;
+  text-align: center !important;
+}
+
+.elementor-column:has(a.otwo-book-btn) .elementor-widget-text-editor,
+.elementor-column:has(a.otwo-book-btn) .elementor-widget-text-editor *,
+.elementor-column:has(a.otwo-book-btn) p,
+.elementor-column:has(a.otwo-book-btn) span:not(.elementor-button-text),
+.elementor-column:has(.elementor-image-box-wrapper) .elementor-image-box-description {
+  color: var(--muted) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.88rem !important;
+  line-height: 1.62 !important;
+  text-align: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Feature / Icon Boxes */
+.elementor:not(header .elementor):not(footer .elementor) .elementor-icon-box-wrapper {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  padding: 22px 18px !important;
+  box-shadow: var(--shadow) !important;
+  height: 100% !important;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease) !important;
+}
+.elementor:not(header .elementor):not(footer .elementor) .elementor-icon-box-wrapper:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border-color: rgba(245, 158, 11, 0.45) !important;
+}
+.elementor:not(header .elementor):not(footer .elementor) .elementor-icon-box-title,
+.elementor:not(header .elementor):not(footer .elementor) .elementor-icon-box-title span {
+  font-family: var(--font-head) !important;
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+}
+.elementor:not(header .elementor):not(footer .elementor) .elementor-icon-box-description {
+  color: var(--muted) !important;
+}
+
+/* ---------- 6B. EXACT FIX FOR ELEMENTSKIT TRIP CARDS (Home & Destinations) ---------- */
+.elementskit-info-image-box,
+.elementskit-info-image-box .elementskit-box-body,
+.elementskit-info-image-box .ekit-image-box-body,
+.elementskit-info-image-box .elementskit-box-content,
+.elementskit-info-image-box .ekit-image-box-body-inner,
+.elementskit-info-image-box .elementskit-box-footer,
+.elementskit-info-image-box .box-footer {
+  border: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* Remove the vertical blue bar pseudo-element drawn by ElementsKit! */
+.elementskit-info-image-box::before,
+.elementskit-info-image-box::after,
+.elementskit-box-body::before,
+.elementskit-box-body::after,
+.ekit-image-box-body::before,
+.ekit-image-box-body::after,
+.elementskit-box-content::before,
+.elementskit-box-content::after,
+.ekit-image-box-body-inner::before,
+.ekit-image-box-body-inner::after,
+.elementskit-box-style-content::before,
+.elementskit-box-style-content::after {
+  display: none !important;
+  content: none !important;
+  width: 0 !important;
+  border: none !important;
+}
+
+/* Card title & description -> crisp dark slate ink, 100% visible! */
+.elementskit-info-image-box .elementskit-info-box-title,
+.elementskit-info-image-box h4.elementskit-info-box-title {
+  color: #0f172a !important;
+  font-family: var(--font-head) !important;
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  line-height: 1.3 !important;
+  margin: 14px 0 10px !important;
+  padding: 0 !important;
+  text-align: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.elementskit-info-image-box .elementskit-box-style-content,
+.elementskit-info-image-box .elementskit-box-style-content * {
+  color: #334155 !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.88rem !important;
+  line-height: 1.65 !important;
+  text-align: center !important;
+  margin: 0 !important;
+  padding: 0 4px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Clean card image framing */
+.elementskit-info-image-box .elementskit-box-header {
+  overflow: hidden !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+.elementskit-info-image-box .elementskit-box-header img {
+  width: 100% !important;
+  aspect-ratio: 16 / 10 !important;
+  height: auto !important;
+  object-fit: cover !important;
+  border-radius: 12px !important;
+  transition: transform 0.55s var(--ease) !important;
+}
+
+.elementskit-info-image-box:hover .elementskit-box-header img {
+  transform: scale(1.05) !important;
+}
+
+/* Push footer buttons neatly to bottom of card & align side-by-side! */
+.elementskit-info-image-box .elementskit-box-body {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  padding: 4px 0 0 !important;
+}
+
+.elementskit-info-image-box .elementskit-box-footer {
+  margin-top: auto !important;
+  padding-top: 16px !important;
+}
+
+.elementskit-info-image-box .btn-wraper {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+.elementskit-info-image-box a.elementskit-btn,
+.elementskit-info-image-box a.otwo-book-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  padding: 11px 12px !important;
+  border-radius: 999px !important;
+  font-family: var(--font-body) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  line-height: 1 !important;
+  border: none !important;
+  text-decoration: none !important;
+  transition: transform 0.22s var(--ease), filter 0.22s var(--ease) !important;
+}
+
+.elementskit-info-image-box a.elementskit-btn {
+  background: #0c111b !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(12, 17, 27, 0.16) !important;
+}
+
+.elementskit-info-image-box a.elementskit-btn:hover {
+  background: #1e293b !important;
+  transform: translateY(-2px) !important;
+}
+
+.elementskit-info-image-box a.otwo-book-btn {
+  background: #edc100 !important;
+  color: #1a1a1a !important;
+  box-shadow: 0 6px 18px rgba(237, 193, 0, 0.3) !important;
+}
+
+.elementskit-info-image-box a.otwo-book-btn:hover {
+  filter: brightness(1.08) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* ---------- 7. Sharp Image Framing, Ratios & Zero Distortion ---------- */
+.elementor:not(header .elementor):not(footer .elementor) .elementor-widget-image:not(:has(img[src*="OTWO-Logo"])) {
+  overflow: hidden !important;
+  border-radius: 12px !important;
+  line-height: 0;
+}
+
+.elementor:not(header .elementor):not(footer .elementor) .elementor-widget-image img:not([src*="OTWO-Logo"]),
+.elementor:not(header .elementor):not(footer .elementor) .elementor-image-box-img img,
+.elementor:not(header .elementor):not(footer .elementor) .elementor-post__thumbnail img {
+  width: 100% !important;
+  aspect-ratio: 16 / 10 !important;
+  height: auto !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 12px !important;
+  transform: none;
+  transition: transform 0.55s var(--ease), filter 0.4s var(--ease) !important;
+}
+
+.elementor:not(header .elementor):not(footer .elementor) .elementor-widget-image:hover img:not([src*="OTWO-Logo"]),
+.elementor:not(header .elementor):not(footer .elementor) .elementor-image-box-wrapper:hover .elementor-image-box-img img {
+  transform: scale(1.045) !important;
+  filter: saturate(1.06) brightness(1.02);
+}
+
+/* Keep brand logos uncropped */
+img[src*="OTWO-Logo"] {
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* CTA region cards */
+.elementor-cta {
+  border-radius: var(--radius) !important;
+  overflow: hidden !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow) !important;
+  transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease) !important;
+}
+.elementor-cta:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Clean video frames */
+.elementor-widget-video .elementor-wrapper,
+.elementor-widget-video iframe {
+  border-radius: var(--radius) !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* ---------- 8. Modern 2026 Buttons (Aligned, Hierarchical, Crisp) ---------- */
+.elementor:not(header .elementor) a.elementor-button,
+.elementor:not(header .elementor) button.elementor-button,
+.mf-btn-wraper button,
+input[type="submit"] {
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  border-radius: 999px !important;
+  border: none !important;
+  padding: 11px 22px !important;
+  line-height: 1 !important;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), filter 0.22s var(--ease) !important;
+}
+
+/* Side-by-side button row locked to card bottom */
+.elementor-column:has(a.otwo-book-btn) .elementor-widget-button {
+  margin-top: auto !important;
+  padding-top: 14px !important;
+}
+
+.elementor-column:has(a.otwo-book-btn) .elementor-button-wrapper {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+.elementor-column:has(a.otwo-book-btn) a.elementor-button,
+.elementor-column:has(a.otwo-book-btn) a.otwo-book-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  padding: 11px 12px !important;
+  font-size: 11px !important;
+  border-radius: 999px !important;
+}
+
+.elementor:not(header .elementor) a.elementor-button:not(.otwo-book-btn) {
+  background: var(--obsidian) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(12, 17, 27, 0.16) !important;
+}
+
+.elementor:not(header .elementor) a.elementor-button:not(.otwo-book-btn):hover {
+  background: var(--obsidian-2) !important;
+  transform: translateY(-2px) !important;
+}
+
+a.otwo-book-btn {
+  background: linear-gradient(135deg, var(--emerald), var(--emerald-hi)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(13, 92, 70, 0.28) !important;
+}
+
+a.otwo-book-btn:hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.08) !important;
+}
+
+/* ---------- 9. Forms & Inputs ---------- */
+.elementor:not(header .elementor) input[type="text"],
+.elementor:not(header .elementor) input[type="email"],
+.elementor:not(header .elementor) input[type="tel"],
+.elementor:not(header .elementor) input[type="number"],
+.elementor:not(header .elementor) select,
+.elementor:not(header .elementor) textarea,
+.mf-input {
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  padding: 11px 14px !important;
+  font-size: 14px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.elementor:not(header .elementor) input:focus,
+.elementor:not(header .elementor) select:focus,
+.elementor:not(header .elementor) textarea:focus {
+  border-color: var(--emerald) !important;
+  box-shadow: 0 0 0 3px rgba(13, 92, 70, 0.14) !important;
+  outline: none !important;
+}
+
+/* ---------- 10. Modern Obsidian Footer ---------- */
+footer, footer#colophon, .elementor-location-footer footer {
+  background: var(--obsidian) !important;
+  color: #e2e8f0 !important;
+  border-top: 3px solid var(--amber) !important;
+  padding-top: 28px !important;
+}
+footer .elementor-heading-title, footer h2, footer h3, footer h4 { color: #ffffff !important; }
+footer p, footer li, footer a, footer .elementor-icon-list-text { color: #cbd5e1 !important; }
+footer a:hover { color: var(--amber) !important; }
+footer input[type="email"] {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- 11. Progress Bar, Back-to-Top & Scroll Reveal ---------- */
+#otwo26-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--emerald), var(--amber));
+  z-index: 99999; pointer-events: none;
+}
+
+#otwo26-top {
+  position: fixed; bottom: 22px; left: 22px;
+  width: 42px; height: 42px; border-radius: 50%; border: none;
+  background: var(--obsidian); color: #fff; font-size: 17px;
+  cursor: pointer; z-index: 9990; opacity: 0; pointer-events: none;
+  transform: translateY(10px); box-shadow: 0 8px 22px rgba(12, 17, 27, 0.28);
+  transition: all 0.25s var(--ease);
+}
+#otwo26-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+#otwo26-top:hover { background: var(--emerald); }
+
+.otwo26-reveal {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.otwo26-reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ---------- 12. Responsive Breakpoints (375px / 768px / 1280px+) ---------- */
+@media (max-width: 1024px) {
+  .elementor-column:has(a.otwo-book-btn) .elementor-button-wrapper {
+    flex-wrap: wrap !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .elementor-top-section:not(:has(.elementor-background-video-container)):not(header .elementor-top-section):not(footer .elementor-top-section) {
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+  }
+  .elementor-column:has(a.otwo-book-btn) {
+    padding: 8px 0 !important;
+  }
+  header nav {
+    padding-right: 40px !important;
+  }
+}

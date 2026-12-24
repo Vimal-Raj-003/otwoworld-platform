@@ -1,0 +1,20 @@
+# Rust build artifacts
+target/
+Cargo.lock
+
+# Node dependencies
+node_modules/
+wa-bridge/node_modules/
+
+# Secrets, sessions & local databases (NEVER commit!)
+.env
+*.env
+wa-bridge/auth_session/
+data/otwo.db
+data/*.db-journal
+data/*.db-wal
+
+# Backups & OS files
+public/pages/home-elementor-backup.html
+.DS_Store
+Thumbs.db

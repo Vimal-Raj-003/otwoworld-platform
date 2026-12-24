@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Otwo World — Super Admin Control Panel</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --green: #046a38;
+      --green-dark: #064e3b;
+      --blue: #0b5ed7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); }
+
+    /* Top Pill Navigation Bar (Image 1 Style!) */
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pill:hover { background: #e2e8f0; color: #0f172a; }
+    .pill.active { background: var(--green); color: #fff; box-shadow: 0 4px 12px rgba(4,106,56,0.28); }
+    .right-actions { display: flex; align-items: center; gap: 10px; }
+    .link-btn { text-decoration: none; font-size: 12.5px; font-weight: 600; color: var(--blue); padding: 7px 12px; border-radius: 8px; background: #eff6ff; }
+    .logout-btn { background: #fee2e2; color: #b91c1c; border: none; padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+
+    main { max-width: 1280px; margin: 22px auto 60px; padding: 0 20px; }
+
+    /* Sub-tab Card & WhatsApp Banner (Exact Image 1 Vibe!) */
+    .wa-banner {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+    }
+    .wa-status { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #334155; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: #a855f7; display: inline-block; }
+    .dot.linked { background: #16a34a; }
+    .wa-btn {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(4,120,87,0.28);
+    }
+    .wa-btn:hover { filter: brightness(1.08); }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .stat { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .stat .l { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+    .stat .v { font-size: 28px; font-weight: 800; color: var(--green); margin-top: 6px; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+    .card h2 { margin: 0 0 14px; font-size: 17px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+    th { background: #f8fafc; color: #475569; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+    .table-wrap { overflow-x: auto; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #e2e8f0; color: #334155; }
+    .badge.ok, .badge.paid, .badge.verified { background: #dcfce7; color: #166534; }
+    .badge.warn { background: #fef3c7; color: #92400e; }
+    .del { background: #fee2e2; color: #b91c1c; border: none; border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; font-weight: 600; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    input, textarea, select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; font-family: inherit; }
+    .btn-primary { background: var(--blue); color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
+
+    /* Login Gate */
+    .login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: #0f172a; }
+    .login-card { background: #fff; border-radius: 16px; max-width: 390px; width: 100%; padding: 30px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    .login-card h1 { margin: 0 0 6px; font-size: 22px; }
+    .login-card p { margin: 0 0 20px; font-size: 13px; color: var(--muted); }
+    .login-card label { display: block; font-size: 12px; font-weight: 700; margin: 12px 0 5px; }
+
+    /* QR Modal */
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #fff; border-radius: 16px; max-width: 440px; width: 100%; padding: 26px; text-align: center; position: relative; }
+    .modal .close { position: absolute; right: 14px; top: 10px; background: none; border: none; font-size: 24px; cursor: pointer; }
+    .qr-box { width: 200px; height: 200px; margin: 16px auto; border: 2px dashed #cbd5e1; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f8fafc; font-size: 12px; color: #475569; padding: 12px; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Super Admin Login Gate -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <h1>Otwo World Super Admin</h1>
+      <p>Sign in to manage Trips, Bookings, Quotes, Customer Logins &amp; WhatsApp OTP.</p>
+      <form id="loginForm">
+        <label>Username</label>
+        <input id="lUser" type="text" required value="admin" />
+        <label>Password</label>
+        <input id="lPass" type="password" required placeholder="Enter password" />
+        <button class="wa-btn" style="width:100%;margin-top:18px;" type="submit">Login as Super Admin</button>
+      </form>
+      <p style="margin:14px 0 0;font-size:12px;color:#64748b;">Default local login: <strong>admin</strong> / <strong>otwo@2026</strong></p>
+    </div>
+  </div>
+
+  <!-- Super Admin Dashboard -->
+  <div id="app" style="display:none;">
+    <header class="topbar">
+      <div class="pills" id="pillBar">
+        <button class="pill active" data-tab="overview">Overview</button>
+        <button class="pill" data-tab="trips">Trips &amp; Places</button>
+        <button class="pill" data-tab="bookings">Bookings</button>
+        <button class="pill" data-tab="quotes">Quotes</button>
+        <button class="pill" data-tab="customers">Customer Logins</button>
+        <button class="pill" data-tab="whatsapp">WhatsApp OTP</button>
+        <button class="pill" data-tab="enquiries">Enquiries &amp; Newsletter</button>
+      </div>
+      <div class="right-actions">
+        <a class="link-btn" href="/">← Website</a>
+        <a class="link-btn" href="/booking">Booking Page</a>
+        <button class="logout-btn" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Exact Image 1 style WhatsApp Link Banner -->
+      <div class="wa-banner">
+        <div class="wa-status">
+          <span class="dot" id="waDot"></span>
+          <span id="waBannerText"><strong>WhatsApp Not Linked</strong> &middot; Link once via QR so OTPs &amp; booking confirmations auto-send to customer WhatsApp</span>
+        </div>
+        <button class="wa-btn" id="openQrBtn">Connect Free WhatsApp QR</button>
+      </div>
+
+      <!-- OVERVIEW TAB -->
+      <section class="panel active" id="tab-overview">
+        <div class="stats">
+          <div class="stat"><div class="l">Trips &amp; Places</div><div class="v" id="sTrips">0</div></div>
+          <div class="stat"><div class="l">Bookings</div><div class="v" id="sBookings">0</div></div>
+          <div class="stat"><div class="l">Quotes Generated</div><div class="v" id="sQuotes">0</div></div>
+          <div class="stat"><div class="l">Customer Logins</div><div class="v" id="sCustomers">0</div></div>
+          <div class="stat"><div class="l">Enquiries</div><div class="v" id="sContacts">0</div></div>
+          <div class="stat"><div class="l">OTP Logs</div><div class="v" id="sOtp">0</div></div>
+        </div>
+        <div class="card">
+          <h2>Recent Trip Bookings</h2>
+          <div class="table-wrap"><table id="tOvBookings"><thead><tr><th>ID</th><th>Trip</th><th>Rider</th><th>WhatsApp</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- TRIPS & PLACES TAB -->
+      <section class="panel" id="tab-trips">
+        <div class="card">
+          <h2>Add New Trip / Destination</h2>
+          <form id="addTripForm">
+            <div class="form-grid">
+              <input name="title" required placeholder="Trip Title (e.g. LADAKH, INDIA)" />
+              <input name="region" required placeholder="Region (e.g. Himalayas)" />
+              <input name="default_days" type="number" min="1" value="6" placeholder="Default Days" />
+              <input name="base_price_per_day" type="number" min="500" value="4200" placeholder="Price/Day (₹)" />
+              <input name="bike_rent_per_day" type="number" min="0" value="1800" placeholder="Bike Rent/Day (₹)" />
+              <input name="image_url" placeholder="Image URL (/assets/...)" />
+            </div>
+            <textarea name="description" rows="2" placeholder="Trip description..."></textarea>
+            <button type="submit" class="btn-primary" style="margin-top:10px;">+ Add Trip to Website &amp; Booking Page</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>All Active Trips &amp; Places</h2>
+          <div class="table-wrap"><table id="tTrips"><thead><tr><th>ID</th><th>Title</th><th>Region</th><th>Days</th><th>Base/Day</th><th>Bike/Day</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- BOOKINGS TAB -->
+      <section class="panel" id="tab-bookings">
+        <div class="card">
+          <h2>All Trip Bookings &amp; Orders</h2>
+          <div class="table-wrap"><table id="tBookings"><thead><tr><th>ID</th><th>Trip</th><th>Name</th><th>WhatsApp</th><th>Email</th><th>Riders</th><th>Advance</th><th>Notes</th><th>Status</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- QUOTES TAB -->
+      <section class="panel" id="tab-quotes">
+        <div class="card">
+          <h2>Customer Quote Requests</h2>
+          <div class="table-wrap"><table id="tQuotes"><thead><tr><th>ID</th><th>Trip</th><th>Customer</th><th>Phone</th><th>Days</th><th>Riders</th><th>Bike</th><th>Stay</th><th>Total Quote</th><th>20% Deposit</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS TAB -->
+      <section class="panel" id="tab-customers">
+        <div class="card">
+          <h2>Registered Customers &amp; WhatsApp Login Details</h2>
+          <div class="table-wrap"><table id="tCustomers"><thead><tr><th>ID</th><th>Name</th><th>WhatsApp Phone</th><th>Email</th><th>Logins</th><th>Last Login</th><th>Joined</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- WHATSAPP OTP TAB -->
+      <section class="panel" id="tab-whatsapp">
+        <div class="card">
+          <h2>WhatsApp Sender Number Configuration</h2>
+          <div class="form-grid" style="max-width:650px;">
+            <input id="waSenderInput" placeholder="+919943200746" />
+            <input id="waBusinessInput" placeholder="Otwo World" />
+            <button type="button" class="btn-primary" id="saveWaBtn">Save Sender Number</button>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin:0;">Customer OTPs on the Booking page are sent from this configured WhatsApp number. Link once via QR below to switch from Demo Mode to Live Send.</p>
+        </div>
+        <div class="card">
+          <h2>OTP Dispatch &amp; Verification Log</h2>
+          <div class="table-wrap"><table id="tOtp"><thead><tr><th>ID</th><th>Customer Phone</th><th>OTP Code</th><th>Sender WhatsApp</th><th>Status</th><th>Time</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ENQUIRIES TAB -->
+      <section class="panel" id="tab-enquiries">
+        <div class="card">
+          <h2>Contact Enquiries</h2>
+          <div class="table-wrap"><table id="tContacts"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Group</th><th>Message</th><th>Date</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="card">
+          <h2>Newsletter Subscribers</h2>
+          <div class="table-wrap"><table id="tSubs"><thead><tr><th>ID</th><th>Email</th><th>Source Page</th><th>Date</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- WhatsApp QR Link Modal -->
+  <div class="modal-bg" id="qrModal">
+    <div class="modal">
+      <button class="close" id="closeQr">&times;</button>
+      <h2 style="margin:0 0 6px;">Link WhatsApp via QR</h2>
+      <p style="margin:0;font-size:13px;color:var(--muted);">Configure the sender WhatsApp number to deliver OTPs &amp; booking confirmations.</p>
+      <div class="qr-box" id="qrBox" style="width:260px;height:260px;">
+        <div style="font-size:40px;margin-bottom:8px;">📱</div>
+        <strong>Loading live WhatsApp QR...</strong>
+        <span style="margin-top:6px;">Open WhatsApp on <strong>9943200746</strong> → Linked Devices → Link a Device</span>
+      </div>
+      <p id="qrStatusText" style="font-size:12.5px;color:#475569;margin:0 0 12px;">Waiting for QR code from WhatsApp Bridge...</p>
+      <div style="text-align:left;margin-bottom:12px;">
+        <label style="font-size:12px;font-weight:700;">Sender WhatsApp Number</label>
+        <input id="modalWaNum" type="tel" placeholder="+919943200746" value="+919943200746" />
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button type="button" class="wa-btn" style="flex:1;" id="refreshQrBtn">Refresh QR</button>
+        <button type="button" class="logout-btn" style="padding:10px 14px;" id="markUnlinkedBtn">Disconnect / Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+
+    // Super Admin Auth Gate
+    function showApp() {
+      $('loginScreen').style.display = 'none';
+      $('app').style.display = 'block';
+      loadAll();
+    }
+    if (localStorage.getItem('otwo_admin_token')) showApp();
+
+    $('loginForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const r = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: $('lUser').value.trim(), password: $('lPass').value })
+      });
+      const j = await r.json();
+      if (!j.ok) return alert(j.error || 'Invalid login');
+      localStorage.setItem('otwo_admin_token', j.token);
+      showApp();
+    };
+    $('logoutBtn').onclick = () => { localStorage.removeItem('otwo_admin_token'); location.reload(); };
+
+    // Top Pill Tabs
+    document.querySelectorAll('.pill').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        $('tab-' + btn.dataset.tab).classList.add('active');
+      };
+    });
+
+    async function loadAll() {
+      const r = await fetch('/api/admin/overview');
+      const d = await r.json();
+
+      $('sTrips').textContent = d.counts.trips;
+      $('sBookings').textContent = d.counts.bookings;
+      $('sQuotes').textContent = d.counts.quotes;
+      $('sCustomers').textContent = d.counts.customers;
+      $('sContacts').textContent = d.counts.contacts;
+      $('sOtp').textContent = d.counts.otp_logs;
+
+      // WhatsApp Banner
+      const wa = d.whatsapp || {};
+      $('waSenderInput').value = wa.sender_number || '+919943200746';
+      $('modalWaNum').value = wa.sender_number || '+919943200746';
+      $('waBusinessInput').value = wa.business_name || 'Otwo World';
+      $('waDot').classList.toggle('linked', Boolean(wa.linked));
+      $('waBannerText').innerHTML = wa.linked
+        ? `<strong>WhatsApp Linked (${esc(wa.sender_number)})</strong> &middot; Auto-OTP Trigger ON (${d.counts.otp_logs} sent)`
+        : `<strong>WhatsApp Not Linked</strong> &middot; Link once via QR so OTPs &amp; booking confirmations auto-send to customer WhatsApp`;
+      $('openQrBtn').textContent = wa.linked ? 'Disconnect WhatsApp' : 'Connect Free WhatsApp QR';
+      $('openQrBtn').style.background = wa.linked ? '#ffffff' : 'linear-gradient(135deg, #065f46, #047857)';
+      $('openQrBtn').style.color = wa.linked ? '#0f172a' : '#ffffff';
+      $('openQrBtn').style.border = wa.linked ? '1px solid #cbd5e1' : 'none';
+      $('openQrBtn').style.boxShadow = wa.linked ? 'none' : '0 6px 16px rgba(4,120,87,0.28)';
+
+      // Tables
+      $('tOvBookings').querySelector('tbody').innerHTML = d.bookings.slice(0,8).map(b => `
+        <tr><td>${b.id}</td><td>${esc(b.trip_title)}</td><td>${esc(b.full_name)}</td><td>${esc(b.phone)}</td><td>${inr(b.amount_inr)}</td><td><span class="badge ok">${esc(b.payment_status)}</span></td><td>${esc(b.created_at)}</td></tr>
+      `).join('') || '<tr><td colspan="7" style="color:#64748b;text-align:center;">No bookings yet.</td></tr>';
+
+      $('tTrips').querySelector('tbody').innerHTML = d.trips.map(t => `
+        <tr><td>${t.id}</td><td><strong>${esc(t.title)}</strong></td><td>${esc(t.region)}</td><td>${t.default_days}</td><td>${inr(t.base_price_per_day)}</td><td>${inr(t.bike_rent_per_day)}</td><td><button class="del" onclick="delRec('/api/trips/${t.id}')">Delete</button></td></tr>
+      `).join('');
+
+      $('tBookings').querySelector('tbody').innerHTML = d.bookings.map(b => `
+        <tr><td>${b.id}</td><td>${esc(b.trip_title)}</td><td>${esc(b.full_name)}</td><td>${esc(b.phone)}</td><td>${esc(b.email)}</td><td>${b.group_size}</td><td>${inr(b.amount_inr)}</td><td style="max-width:200px;">${esc(b.notes)}</td><td><span class="badge ok">${esc(b.payment_status)}</span></td><td><button class="del" onclick="delRec('/api/admin/bookings/${b.id}')">Delete</button></td></tr>
+      `).join('') || '<tr><td colspan="10" style="color:#64748b;text-align:center;">No bookings yet.</td></tr>';
+
+      $('tQuotes').querySelector('tbody').innerHTML = d.quotes.map(q => `
+        <tr><td>${q.id}</td><td>${esc(q.trip_title)}</td><td>${esc(q.customer_name)}</td><td>${esc(q.phone)}</td><td>${q.days}</td><td>${q.riders}</td><td>${esc(q.bike_option)}</td><td>${esc(q.stay_option)}</td><td><strong>${inr(q.total_inr)}</strong></td><td>${inr(q.deposit_inr)}</td><td><button class="del" onclick="delRec('/api/admin/quotes/${q.id}')">Delete</button></td></tr>
+      `).join('') || '<tr><td colspan="11" style="color:#64748b;text-align:center;">No quotes generated yet.</td></tr>';
+
+      $('tCustomers').querySelector('tbody').innerHTML = d.customers.map(c => `
+        <tr><td>${c.id}</td><td><strong>${esc(c.name)}</strong></td><td>${esc(c.phone)}</td><td>${esc(c.email)}</td><td>${c.login_count}</td><td>${esc(c.last_login_at)}</td><td>${esc(c.created_at)}</td></tr>
+      `).join('') || '<tr><td colspan="7" style="color:#64748b;text-align:center;">No customer WhatsApp logins yet.</td></tr>';
+
+      $('tOtp').querySelector('tbody').innerHTML = d.otp_logs.map(o => `
+        <tr><td>${o.id}</td><td>${esc(o.phone)}</td><td><strong>${esc(o.otp_code)}</strong></td><td>${esc(o.sender_number)}</td><td><span class="badge ${o.status === 'verified' ? 'verified' : 'warn'}">${esc(o.status)}</span></td><td>${esc(o.created_at)}</td></tr>
+      `).join('') || '<tr><td colspan="6" style="color:#64748b;text-align:center;">No OTP logs yet.</td></tr>';
+
+      $('tContacts').querySelector('tbody').innerHTML = d.contacts.map(c => `
+        <tr><td>${c.id}</td><td>${esc(c.name)}</td><td>${esc(c.email)}</td><td>${esc(c.phone)}</td><td>${esc(c.group_size)}</td><td>${esc(c.message)}</td><td>${esc(c.created_at)}</td><td><button class="del" onclick="delRec('/api/admin/contacts/${c.id}')">Delete</button></td></tr>
+      `).join('') || '<tr><td colspan="8" style="color:#64748b;text-align:center;">No enquiries yet.</td></tr>';
+
+      $('tSubs').querySelector('tbody').innerHTML = d.subscribers.map(s => `
+        <tr><td>${s.id}</td><td>${esc(s.email)}</td><td>${esc(s.source_page)}</td><td>${esc(s.created_at)}</td></tr>
+      `).join('') || '<tr><td colspan="4" style="color:#64748b;text-align:center;">No subscribers yet.</td></tr>';
+    }
+
+    async function delRec(url) {
+      if (!confirm('Delete this record?')) return;
+      await fetch(url, { method: 'DELETE' });
+      loadAll();
+    }
+
+    $('addTripForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const body = Object.fromEntries(fd.entries());
+      const r = await fetch('/api/trips', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json();
+      if (!j.ok) return alert(j.error || 'Error adding trip');
+      e.target.reset();
+      loadAll();
+      alert('Trip added! It is now live on /booking.');
+    };
+
+    // WhatsApp Real Live QR Modal & Polling (localhost:3457)
+    const WA_BRIDGE = 'http://127.0.0.1:3457';
+    let qrPollTimer = null;
+
+    async function saveWa(linked, sender) {
+      await fetch('/api/admin/whatsapp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sender_number: sender, business_name: $('waBusinessInput').value.trim() || 'Otwo World', linked })
+      });
+    }
+
+    async function pollLiveQr() {
+      try {
+        const r = await fetch(`${WA_BRIDGE}/qr`);
+        const d = await r.json();
+        const box = $('qrBox');
+        const st = $('qrStatusText');
+        if (d.connected) {
+          box.innerHTML = `<div style="font-size:48px;color:#16a34a;">✓</div><strong style="color:#166534;margin-top:8px;">WhatsApp Connected!</strong><span style="margin-top:6px;">${esc(d.linkedNumber)}</span>`;
+          st.textContent = `Live OTP sending enabled from ${d.linkedNumber}!`;
+          await saveWa(true, d.linkedNumber);
+          loadAll();
+          clearInterval(qrPollTimer);
+        } else if (d.qrDataUrl) {
+          box.innerHTML = `<img src="${d.qrDataUrl}" alt="WhatsApp QR" style="width:100%;height:100%;object-fit:contain;border-radius:8px;" />`;
+          st.innerHTML = `Scan with <strong>WhatsApp (9943200746)</strong> → Linked Devices → Link a Device`;
+        } else {
+          box.innerHTML = `<div style="font-size:36px;">⏳</div><strong style="margin-top:8px;">Generating QR...</strong><span style="margin-top:4px;">Status: ${esc(d.state)}</span>`;
+          st.textContent = 'Connecting to WhatsApp Web servers...';
+        }
+      } catch (e) {
+        $('qrBox').innerHTML = `<div style="font-size:32px;">⚠️</div><strong style="margin-top:8px;">Bridge Starting...</strong>`;
+        $('qrStatusText').textContent = 'Waiting for WhatsApp QR bridge on port 3457...';
+      }
+    }
+
+    $('openQrBtn').onclick = async () => {
+      if ($('waDot').classList.contains('linked')) {
+        if (!confirm('Disconnect WhatsApp?')) return;
+        try { await fetch(`${WA_BRIDGE}/logout`, { method: 'POST' }); } catch (_) {}
+        await saveWa(false, $('waSenderInput').value.trim() || '+919943200746');
+        loadAll();
+        return;
+      }
+      $('qrModal').classList.add('open');
+      pollLiveQr();
+      clearInterval(qrPollTimer);
+      qrPollTimer = setInterval(pollLiveQr, 2500);
+    };
+    $('closeQr').onclick = () => { $('qrModal').classList.remove('open'); clearInterval(qrPollTimer); };
+    $('refreshQrBtn').onclick = pollLiveQr;
+    $('saveWaBtn').onclick = async () => { await saveWa($('waDot').classList.contains('linked'), $('waSenderInput').value.trim()); loadAll(); alert('Saved!'); };
+    $('markUnlinkedBtn').onclick = async () => {
+      try { await fetch(`${WA_BRIDGE}/logout`, { method: 'POST' }); } catch (_) {}
+      await saveWa(false, $('modalWaNum').value.trim() || '+919943200746');
+      loadAll();
+      pollLiveQr();
+    };
+  </script>
+</body>
+</html>
