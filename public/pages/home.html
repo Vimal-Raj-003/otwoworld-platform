@@ -201,7 +201,7 @@
       GUIDED.forEach(g => {
         const a = document.createElement('article');
         a.className = 'om-trip-card';
-        a.innerHTML = `<div class="om-trip-img"><img src="${g.img}" alt="${g.title}" loading="lazy"/></div><div class="om-trip-body"><h3>${g.title}</h3><p>${g.desc}</p><div class="om-trip-btns"><a href="/${g.slug}" class="om-tbtn om-tbtn-outline">View Itinerary</a><a href="/booking?trip=${g.slug}" class="om-tbtn om-tbtn-solid">Book Now</a></div></div>`;
+        a.innerHTML = `<div class="om-trip-img"><img src="${g.img}" alt="${g.title}" loading="lazy"/></div><div class="om-trip-body"><h3>${g.title}</h3><p>${g.desc}</p><div class="om-trip-btns"><a href="/${g.slug}" class="om-tbtn om-tbtn-outline">View Itinerary</a></div></div>`;
         gg.appendChild(a);
       });
     })();
