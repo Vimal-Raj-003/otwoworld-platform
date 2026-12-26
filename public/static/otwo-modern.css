@@ -477,7 +477,7 @@ body.om-immersive-bg .om-footer { position: relative; z-index: 2; }
 .om-lux-dest-sec {
   background: #EFF1F5;
   color: #111315;
-  padding: clamp(48px, 6vw, 76px) 0;
+  padding: clamp(28px, 3.6vw, 44px) 0 clamp(48px, 6vw, 72px);
 }
 .om-lux-head {
   display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
@@ -689,8 +689,8 @@ body.om-immersive-bg .om-footer { position: relative; z-index: 2; }
 
 /* ---------- Inner Page Hero ---------- */
 .om-page-hero {
-  position: relative; min-height: 310px; display: flex; align-items: center; justify-content: center;
-  text-align: center; padding: 64px 24px; background-size: cover; background-position: center;
+  position: relative; min-height: 66vh; margin-top: -54px; display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 110px 24px 56px; background-size: cover; background-position: center;
   background-color: #141414; overflow: hidden;
 }
 .om-page-hero::before {
