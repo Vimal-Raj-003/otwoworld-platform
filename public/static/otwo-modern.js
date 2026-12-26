@@ -383,6 +383,15 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && win.classList.contains("open")) toggleChat(false);
     });
+    // Peek out playfully ONLY when user's mouse comes near the bottom-right corner
+    document.addEventListener("mousemove", function (e) {
+      if (win.classList.contains("open")) {
+        fab.classList.add("peek");
+        return;
+      }
+      var nearCorner = (window.innerWidth - e.clientX) < 190 && (window.innerHeight - e.clientY) < 190;
+      fab.classList.toggle("peek", nearCorner);
+    }, { passive: true });
 
     function handleUserQuery(text) {
       var clean = (text || "").trim();
