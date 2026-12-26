@@ -63,8 +63,8 @@
         </div>
       </div>
       <div class="om-lux-grid" id="omDestPageGrid"></div>
-      <div style="text-align:center;margin-top:26px;" id="omDestMoreWrap">
-        <button type="button" id="omDestMoreBtn" class="om-btn om-btn-yellow" style="padding:12px 28px;">See More Destinations &darr;</button>
+      <div style="display:flex;justify-content:flex-end;margin-top:16px;" id="omDestMoreWrap">
+        <button type="button" id="omDestMoreBtn" style="background:none;border:none;padding:4px 2px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:0.04em;color:#14171A;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">See More &rarr;</button>
       </div>
     </div>
   </section>
@@ -202,8 +202,8 @@
           grid.appendChild(a);
         });
         if (dMoreWrap && dMoreBtn) {
-          dMoreWrap.style.display = (filter === 'all' && fullList.length > 8) ? 'block' : 'none';
-          dMoreBtn.innerHTML = destExpanded ? 'Show Less &uarr;' : 'See More (' + (fullList.length - 8) + ' More Places) &darr;';
+          dMoreWrap.style.display = (filter === 'all' && fullList.length > 8) ? 'flex' : 'none';
+          dMoreBtn.innerHTML = destExpanded ? 'Show Less &uarr;' : 'See More &rarr;';
         }
       }
       if (dMoreBtn) {

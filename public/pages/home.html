@@ -119,8 +119,8 @@
         </div>
       </div>
       <div class="om-lux-grid" id="omLuxGrid"></div>
-      <div style="text-align:center;margin-top:26px;" id="omHomeMoreWrap">
-        <button type="button" id="omHomeMoreBtn" class="om-btn om-btn-yellow" style="padding:12px 28px;">See More Destinations &darr;</button>
+      <div style="display:flex;justify-content:flex-end;margin-top:16px;" id="omHomeMoreWrap">
+        <button type="button" id="omHomeMoreBtn" style="background:none;border:none;padding:4px 2px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:0.04em;color:#14171A;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">See More &rarr;</button>
       </div>
     </div>
   </section>
@@ -340,8 +340,8 @@
           luxGrid.appendChild(a);
         });
         if (moreWrap && moreBtn) {
-          moreWrap.style.display = (filter === 'all' && fullList.length > 8) ? 'block' : 'none';
-          moreBtn.innerHTML = homeExpanded ? 'Show Less &uarr;' : 'See More (' + (fullList.length - 8) + ' More Places) &darr;';
+          moreWrap.style.display = (filter === 'all' && fullList.length > 8) ? 'flex' : 'none';
+          moreBtn.innerHTML = homeExpanded ? 'Show Less &uarr;' : 'See More &rarr;';
         }
       }
       if (moreBtn) {
