@@ -76,26 +76,89 @@
       };
     }
 
-    // Full-Page Living 4K Scenic Nature / Waterfall / Mountain Video Background on all 9 Itinerary Pages
-    const ITIN_VIDEOS = {
-      '/mustang-nepal':         { vid: 'hjvwsHhFGg0', start: 25 },
-      '/bhubhu-nepal':          { vid: '_RZm7E9E-CM', start: 35 },
-      '/darjeeling-west-bengal':{ vid: 'l_z9tiy_NQE', start: 30 },
-      '/cherrapunji-meghalaya': { vid: 'BSf2IzxO1fk', start: 10 },
-      '/kaho-arunachal-pradesh':{ vid: 'xVOqown1EJQ', start: 20 },
-      '/majuli-assam':          { vid: 'EejHdkZeejw', start: 85 },
-      '/kaziranga-assam':       { vid: 'EejHdkZeejw', start: 40 },
-      '/sakleshpur-karnataka':  { vid: '4H_gkdCu8aU', start: 18 },
-      '/masinagudi-tamil-nadu': { vid: '4H_gkdCu8aU', start: 65 }
+    // Dynamic scroll-aware glass header + top reading progress hairline + smooth scroll-reveal animations
+    const hdr = document.querySelector('.om-header');
+    const bar = document.createElement('div');
+    bar.className = 'om-scroll-bar';
+    document.body.prepend(bar);
+    function onScroll() {
+      const y = window.scrollY || 0;
+      if (hdr) hdr.classList.toggle('scrolled', y > 50);
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      bar.style.width = Math.min(100, (y / max) * 100) + '%';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      document.querySelectorAll('.om-pillar, .om-lux-card, .om-trip-card, .om-founder, .om-stat, .om-vm-card, .om-step-card, .om-testi, .om-group-frame').forEach((el, idx) => {
+        el.classList.add('om-reveal');
+        el.style.transitionDelay = ((idx % 4) * 55) + 'ms';
+        io.observe(el);
+      });
+    }
+
+    // Full-Page Living Multi-Scene Cinematic Motion Background on all 9 Itinerary Pages (ZERO YouTube = ZERO |< || >| icons ever!)
+    const ITIN_SCENES = {
+      '/mustang-nepal':         ['/assets/2024_04_gs4skqpuhhk41-scaled.jpg', '/assets/hero-ride-snow.jpg', '/assets/prep-expedition-bike.jpg', '/assets/2024_04_62c4e8b87c9c992f021a00f221942692.jpg'],
+      '/bhubhu-nepal':          ['/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg', '/assets/prep-expedition-bike.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg'],
+      '/darjeeling-west-bengal':['/assets/elementor_thumbs_WhatsApp-Image-2024-04-17-at-12.30.08-AM-1-qmt3x1zymaferf1eqfz8ze053o57j7metzv90sakks.jpeg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', '/assets/hero-ride-snow.jpg'],
+      '/cherrapunji-meghalaya': ['/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg'],
+      '/kaho-arunachal-pradesh':['/assets/2024_04_1636477717_evjc847vgaelyp2.jpg', '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', '/assets/prep-expedition-bike.jpg'],
+      '/majuli-assam':          ['/assets/elementor_thumbs_1567509923_illlll-qmvkmc7ej7sj12m779ao82p8cyuu9lqiva5varkw4s.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg'],
+      '/kaziranga-assam':       ['/assets/elementor_thumbs_WhatsApp-Image-2024-04-17-at-1.10.08-AM-5-qmt5t7aq3vpsho1uswfir6x7jc97l85u7akjkz91gs.jpeg', '/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/2024_04_120151129044132192259-1536x1024-1.jpg'],
+      '/sakleshpur-karnataka':  ['/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg', '/assets/hero-ride-valley.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg'],
+      '/masinagudi-tamil-nadu': ['/assets/elementor_thumbs_R-7-qmw005q3a3xhm05ua5ecttjcgv5chjd3cfpxmwfc18.jpeg', '/assets/2024_04_120151129044132192259-1536x1024-1.jpg', '/assets/hero-ride-valley.jpg']
     };
-    const matchedItin = ITIN_VIDEOS[path];
-    if (matchedItin && !document.getElementById('omLiveBgWrap')) {
+    const matchedScenes = ITIN_SCENES[path];
+    if (matchedScenes && !document.getElementById('omLiveBgWrap')) {
       document.body.classList.add('om-immersive-bg');
       const bgWrap = document.createElement('div');
       bgWrap.id = 'omLiveBgWrap';
       bgWrap.className = 'om-live-bg-wrap';
-      bgWrap.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${matchedItin.vid}?autoplay=1&mute=1&loop=1&playlist=${matchedItin.vid}&start=${matchedItin.start}&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&rel=0&playsinline=1&showinfo=0" title="Live destination ride backdrop" allow="autoplay; encrypted-media"></iframe>`;
+      const frames = matchedScenes.map((src, i) => {
+        const div = document.createElement('div');
+        div.style.cssText = 'position:absolute;inset:0;transition:opacity 1.4s ease;opacity:' + (i === 0 ? '1' : '0') + ';';
+        div.innerHTML = `<img src="${src}" alt="" style="width:100%;height:100%;object-fit:cover;animation:omExpGlide 14s ease-in-out infinite alternate;" />`;
+        bgWrap.appendChild(div);
+        return div;
+      });
       document.body.prepend(bgWrap);
+      if (frames.length > 1) {
+        let fIdx = 0;
+        setInterval(() => {
+          fIdx = (fIdx + 1) % frames.length;
+          frames.forEach((f, i) => f.style.opacity = i === fIdx ? '1' : '0');
+        }, 4600);
+      }
+
+      // Deduplicate any repeated resized gallery thumbnails & keep 4 crisp unique photos
+      const gal = document.querySelector('.om-gallery');
+      if (gal) {
+        const seen = new Set();
+        const unique = [];
+        gal.querySelectorAll('img').forEach(img => {
+          const base = (img.getAttribute('src') || '').replace(/-\d+x\d+(?=\.[a-z]+$)/i, '').replace(/-scaled(?=\.[a-z]+$)/i, '');
+          if (!seen.has(base)) { seen.add(base); unique.push(img.getAttribute('src')); }
+        });
+        matchedScenes.forEach(src => {
+          const base = src.replace(/-\d+x\d+(?=\.[a-z]+$)/i, '').replace(/-scaled(?=\.[a-z]+$)/i, '');
+          if (unique.length < 4 && !seen.has(base)) { seen.add(base); unique.push(src); }
+        });
+        gal.innerHTML = unique.slice(0, 4).map(src => `<img src="${src}" alt="Expedition View" loading="lazy" />`).join('');
+      }
+
+      // Place ONE single crisp Get Quote button inside the right content card
+      const card = document.querySelector('.om-content-card');
+      const slug = path.replace(/^\//, '');
+      if (card && !card.querySelector('.om-itin-cta-row')) {
+        card.insertAdjacentHTML('beforeend', `<div class="om-itin-cta-row"><span class="om-itin-cta-note">Road Captain Led &middot; Backup Support Included</span><a href="/booking?trip=${encodeURIComponent(slug)}" class="om-btn om-btn-yellow">Get Quote</a></div>`);
+      }
     }
 
     // Top-right floating Back Arrow on all inner pages (returns to previous page or Home)

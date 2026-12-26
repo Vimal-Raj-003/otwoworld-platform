@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expedition Itinerary — Otwo World</title>
+  <link rel="icon" href="/assets/2024_01_OTWO-Logo-01-150x150.png" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/otwo-modern.css?v=34" />
+</head>
+<body class="om-immersive-bg">
+  <div id="omLiveBgWrap" class="om-live-bg-wrap"></div>
+
+  <header class="om-header">
+    <a class="om-logo" href="/"><img src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" /></a>
+    <div class="om-right">
+      <nav class="om-nav" aria-label="Primary">
+        <a href="/">HOME</a>
+        <a href="/know-our-story">OUR STORY</a>
+        <a href="/destinations">DESTINATION TRAVEL</a>
+        <a href="/customised-itineraries">CUSTOMISED ITINERARIES</a>
+        <a href="/all-about-motorbiking">MOTORBIKING BLOG</a>
+        <a href="/contact-us">CONTACT US</a>
+      </nav>
+      <button type="button" class="om-login-btn" id="omLoginBtn" title="Login" aria-label="Login">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button type="button" class="om-burger" id="omBurger" aria-label="Menu">&#9776;</button>
+    </div>
+  </header>
+  <div class="om-drawer" id="omDrawer">
+    <button type="button" class="om-drawer-close" id="omDrawerClose">&times;</button>
+    <a href="/">HOME</a>
+    <a href="/know-our-story">OUR STORY</a>
+    <a href="/destinations">DESTINATION TRAVEL</a>
+    <a href="/customised-itineraries">CUSTOMISED ITINERARIES</a>
+    <a href="/all-about-motorbiking">MOTORBIKING BLOG</a>
+    <a href="/contact-us">CONTACT US</a>
+    <a href="/booking">GET QUOTE</a>
+  </div>
+
+  <section class="om-page-hero">
+    <div class="om-page-hero-inner">
+      <span class="om-eyebrow" id="expRegion">International Expedition</span>
+      <h1 id="expTitle">Paris, France</h1>
+    </div>
+  </section>
+
+  <section class="om-sec">
+    <div class="om-wrap om-itin-layout">
+      <div class="om-content-card">
+        <div class="om-gallery" id="expGallery"></div>
+        <h2>Overview</h2>
+        <p id="expOverview"></p>
+
+        <div class="om-inc-exc">
+          <div class="om-box-inc">
+            <h3>Inclusions</h3>
+            <ul>
+              <li>Touring Motorcycle Rental (or bring your own)</li>
+              <li>Handpicked Boutique Accommodation</li>
+              <li>Backup Vehicle with mechanic &amp; luggage support</li>
+              <li>Experienced Road Captain Led</li>
+              <li>First-Aid medical kits &amp; route briefings</li>
+              <li>Local route permits &amp; road support</li>
+            </ul>
+          </div>
+          <div class="om-box-exc">
+            <h3>Exclusions</h3>
+            <ul>
+              <li>International / Domestic Airfare &amp; Visa</li>
+              <li>Personal expenses &amp; tips</li>
+              <li>Costs from natural disaster or delays</li>
+              <li>Anything not mentioned in inclusions</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>Highlights</h2>
+        <p id="expHighlights"></p>
+
+        <div class="om-itin-cta-row">
+          <span class="om-itin-cta-note">Road Captain Led &middot; Backup Support Included</span>
+          <a href="/booking" class="om-btn om-btn-yellow" id="expQuoteBtn">Get Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="om-newsletter">
+    <img class="bg" src="/assets/2024_04_gs4skqpuhhk41-scaled.jpg" alt="" />
+    <div class="om-newsletter-inner">
+      <h2>Newsletter</h2>
+      <p>Sign up our newsletter to get update information, promotion and insight.</p>
+      <form class="om-news-form">
+        <input type="email" name="email" required placeholder="Enter your email address" />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="om-footer">
+    <div class="om-footer-grid">
+      <div>
+        <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" />
+        <p>Motorbike Tours and Expeditions customized to your requirements and choices.</p>
+        <div class="om-footer-socials">
+          <a class="om-social-link yt" href="https://www.youtube.com/watch?v=CKAzacBOcLg" target="_blank" rel="noopener noreferrer" aria-label="Watch Otwo World on YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a class="om-social-link ig" href="https://www.instagram.com/otwoworld/" target="_blank" rel="noopener noreferrer" aria-label="Follow Otwo World on Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/know-our-story">About Us</a></li>
+          <li><a href="/know-our-story">Our Team</a></li>
+          <li><a href="/all-about-motorbiking">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+          <li><a href="/terms-and-conditions#privacy">Privacy &amp; Policy</a></li>
+          <li><a href="/customised-itineraries">FAQ</a></li>
+          <li><a href="/contact-us">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our Office</h4>
+        <ul>
+          <li>Tamil Nadu</li>
+          <li><a href="mailto:info@otwoworld.com">info@otwoworld.com</a></li>
+          <li><a href="tel:+917598130099">7598130099</a></li>
+          <li><a href="tel:+917598130022">7598130022</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="om-footer-bottom">
+      <span>Otwo World &middot; Motorbike Tours &amp; Expeditions</span>
+      <span><a href="/terms-and-conditions#privacy">Privacy &amp; Policy</a> &middot; <a href="/admin">Admin</a></span>
+    </div>
+  </footer>
+
+  <div class="om-modal-bg" id="omModalBg">
+    <div class="om-modal">
+      <button type="button" class="om-modal-close" id="omModalClose">&times;</button>
+      <div id="omOut">
+        <h3>Login to Continue</h3>
+        <p>Enter your WhatsApp number to receive a one-time password (OTP).</p>
+        <label>Name (optional)</label>
+        <input id="omName" type="text" placeholder="Your name" />
+        <label>WhatsApp Number</label>
+        <input id="omPhone" type="tel" placeholder="+91 9876543210" />
+        <button type="button" class="om-btn om-btn-yellow" style="width:100%;margin-top:12px;" id="omSendOtp">Send OTP</button>
+        <div id="omStep2" style="display:none;margin-top:12px;">
+          <label>6-Digit OTP</label>
+          <input id="omOtp" type="text" maxlength="6" placeholder="Enter OTP" />
+          <button type="button" class="om-btn om-btn-dark" style="width:100%;margin-top:10px;" id="omVerifyOtp">Verify &amp; Login</button>
+        </div>
+        <div id="omMsg" class="om-m-msg"></div>
+      </div>
+      <div id="omIn" style="display:none;">
+        <h3 id="omHi">Hi Rider!</h3>
+        <p id="omSub"></p>
+        <div style="display:flex;gap:10px;margin-top:16px;">
+          <a href="/booking" class="om-btn om-btn-yellow" style="flex:1;">Get Quote</a>
+          <button type="button" class="om-btn om-btn-dark" id="omLogout">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PLACES = {
+      'paris-france': {
+        region: 'International · Europe',
+        title: 'Paris, France',
+        overview: 'Experience the romance and grandeur of France on two wheels — cruising past the Eiffel Tower, the Seine riverfront, Champs-Élysées, and sweeping Loire Valley countryside chateaux roads with dedicated road captains and boutique stays.',
+        highlights: 'Iconic Paris landmarks at golden hour, scenic Loire Valley vineyard backroads, curated European touring motorcycles, and full luggage & mechanical support from start to finish.',
+        bg: ['/assets/intl-paris.jpg', '/assets/intl-swiss.jpg', '/assets/hero-ride-valley.jpg'],
+        gallery: ['/assets/intl-paris.jpg', '/assets/intl-swiss.jpg', '/assets/hero-ride-valley.jpg', '/assets/fleet-bmw310gs.jpg']
+      },
+      'malaysia-highlands': {
+        region: 'International · Southeast Asia',
+        title: 'Malaysia, Highlands',
+        overview: 'Ride from Kuala Lumpur’s iconic Petronas Twin Towers skyline up into the cool, mist-draped tea curves of Cameron Highlands, lush Genting mountain roads, and tropical coastal highways.',
+        highlights: 'Dazzling Kuala Lumpur twilight departure, endless emerald tea plantations in Cameron Highlands, rainforest switchbacks, authentic Malaysian cuisine, and fully supported convoy riding.',
+        bg: ['/assets/intl-malaysia.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg'],
+        gallery: ['/assets/intl-malaysia.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg', '/assets/hero-ride-valley.jpg']
+      },
+      'switzerland-alps': {
+        region: 'International · Europe',
+        title: 'Switzerland, Alps',
+        overview: 'Conquer Europe’s most legendary high-altitude tarmac — sweeping hairpin loops across Furka, Susten, and Oberalp passes with snow-crowned Matterhorn views, glacial valleys, and mirror-blue alpine lakes.',
+        highlights: 'World-famous Swiss Alpine passes, pristine mountain tarmac, chalet stays overlooking snow peaks, and BMW adventure tourer options backed by experienced expedition leaders.',
+        bg: ['/assets/intl-swiss.jpg', '/assets/hero-ride-snow.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg'],
+        gallery: ['/assets/intl-swiss.jpg', '/assets/hero-ride-snow.jpg', '/assets/fleet-bmw310gs.jpg', '/assets/prep-expedition-bike.jpg']
+      },
+      'rajasthan': {
+        region: 'India · Royal Heritage',
+        title: 'Rajasthan, India',
+        overview: 'Ride across the Land of Kings — linking Jaipur, Jodhpur, Jaisalmer, and Udaipur along open golden desert highways, majestic hilltop forts, heritage havelis, and glowing Thar Desert sunsets.',
+        highlights: 'Royal heritage hotel stays, sweeping Thar desert tarmac, desert camp evenings under starlit skies, and Royal Enfield Classic & Himalayan fleet support.',
+        bg: ['/assets/2024_12_IMG20231102114358-scaled.jpg', '/assets/prep-expedition-bike.jpg', '/assets/hero-ride-valley.jpg'],
+        gallery: ['/assets/2024_12_IMG20231102114358-scaled.jpg', '/assets/fleet-classic350.jpg', '/assets/prep-expedition-bike.jpg', '/assets/hero-ride-valley.jpg']
+      },
+      'kashmir': {
+        region: 'India · Northern Himalayas',
+        title: 'Kashmir, India',
+        overview: 'Discover Paradise on Earth from the saddle — winding through pine-clad valleys, turquoise alpine lakes, Gulmarg meadows, Sonamarg glaciers, and high-altitude northern Himalayan passes.',
+        highlights: 'Dal Lake houseboat evenings, Zoji La & Sinthan Top mountain passes, crisp alpine air, and 100% mechanical & medical backup throughout the expedition.',
+        bg: ['/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-3.jpeg', '/assets/hero-ride-snow.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg'],
+        gallery: ['/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-3.jpeg', '/assets/hero-ride-snow.jpg', '/assets/prep-expedition-bike.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg']
+      },
+      'sri-lanka': {
+        region: 'International · Island Ride',
+        title: 'Sri Lanka, Coast & Hills',
+        overview: 'Experience the ultimate tropical island loop — riding golden southern beaches, misty Nuwara Eliya tea estates, ancient UNESCO rock fortresses, and lush hill-country hairpin bends.',
+        highlights: 'Coastal ocean highways, Ella & Kandy misty tea hills, wildlife corridors, boutique beachfront stays, and seamless island-wide road captain support.',
+        bg: ['/assets/2024_04_1636477717_evjc847vgaelyp2.jpg', '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', '/assets/hero-ride-valley.jpg'],
+        gallery: ['/assets/2024_04_1636477717_evjc847vgaelyp2.jpg', '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', '/assets/hero-ride-valley.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg']
+      },
+      'thailand': {
+        region: 'International · Southeast Asia',
+        title: 'Thailand, Mountain Trails',
+        overview: 'Carve the legendary Mae Hong Son Loop — over 1,800 sweeping mountain curves through northern Thailand’s emerald forests, misty hill-tribe villages, golden temples, and vibrant Chiang Mai night markets.',
+        highlights: 'Iconic Mae Hong Son 1,864-curve mountain loop, Chiang Mai & Pai boutique retreats, authentic Thai street food, and curated touring motorcycles.',
+        bg: ['/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/hero-ride-valley.jpg', '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg'],
+        gallery: ['/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/hero-ride-valley.jpg', '/assets/fleet-himalayan.jpg', '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg']
+      },
+      'spain': {
+        region: 'International · Europe',
+        title: 'Spain, Mountain Curves',
+        overview: 'Ride sun-drenched Mediterranean and volcanic island switchbacks — dramatic canyon roads, coastal cliffs, historic whitewashed villages, and endless smooth European tarmac.',
+        highlights: 'Year-round sunny riding weather, dramatic canyon switchbacks, Atlantic & Mediterranean coastal vistas, and premium adventure tourers.',
+        bg: ['/assets/hero-ride-valley.jpg', '/assets/intl-swiss.jpg', '/assets/intl-paris.jpg'],
+        gallery: ['/assets/hero-ride-valley.jpg', '/assets/fleet-bmw310gs.jpg', '/assets/intl-swiss.jpg', '/assets/intl-paris.jpg']
+      }
+    };
+
+    const slug = new URLSearchParams(window.location.search).get('place') || 'paris-france';
+    const d = PLACES[slug] || PLACES['paris-france'];
+    document.title = d.title + ' — Otwo World';
+    document.getElementById('expRegion').textContent = d.region;
+    document.getElementById('expTitle').textContent = d.title;
+    document.getElementById('expOverview').textContent = d.overview;
+    document.getElementById('expHighlights').textContent = d.highlights;
+    document.getElementById('expQuoteBtn').href = '/booking?trip=' + encodeURIComponent(slug);
+    document.getElementById('expGallery').innerHTML = d.gallery.map(src => `<img src="${src}" alt="${d.title}" loading="lazy" />`).join('');
+
+    const bgWrap = document.getElementById('omLiveBgWrap');
+    const frames = d.bg.map((src, i) => {
+      const div = document.createElement('div');
+      div.style.cssText = 'position:absolute;inset:0;transition:opacity 1.4s ease;opacity:' + (i === 0 ? '1' : '0') + ';';
+      div.innerHTML = `<img src="${src}" alt="${d.title}" style="width:100%;height:100%;object-fit:cover;animation:omExpGlide 14s ease-in-out infinite alternate;" />`;
+      bgWrap.appendChild(div);
+      return div;
+    });
+    if (frames.length > 1) {
+      let idx = 0;
+      setInterval(() => {
+        idx = (idx + 1) % frames.length;
+        frames.forEach((f, i) => f.style.opacity = i === idx ? '1' : '0');
+      }, 4500);
+    }
+  </script>
+  <script src="/static/otwo-modern.js?v=7"></script>
+</body>
+</html>
