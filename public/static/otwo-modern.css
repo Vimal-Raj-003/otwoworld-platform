@@ -1,7 +1,7 @@
 /* ============================================================================
    OTWO WORLD — "OTWO MOTO EDITORIAL" 2026 DESIGN SYSTEM (v2)
    Unified across ALL 19 Pages + /booking
-   Colors: #141414 Charcoal · #EDC100 Otwo Yellow · #F6F6F3 Canvas · #FFFFFF Card
+   Colors: #141414 Charcoal · #C84B17 Otwo Yellow · #F6F6F3 Canvas · #FFFFFF Card
    Fonts : Montserrat (700/800) + Inter (400/500/600)
    ============================================================================ */
 
@@ -11,8 +11,8 @@
   --charcoal: #1a1a1a;
   --bg: #f6f6f3;
   --card: #ffffff;
-  --yellow: #edc100;
-  --yellow-hi: #f5d347;
+  --yellow: #C84B17;
+  --yellow-hi: #E06324;
   --ink: #141414;
   --muted: #525866;
   --line: #e5e5e0;
@@ -37,18 +37,21 @@ img { display: block; max-width: 100%; }
 /* ---------- Fixed Single-Row Header ---------- */
 .om-header {
   position: fixed; top: 0; left: 0; right: 0; height: 70px; z-index: 900;
-  background: #141414; border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: rgba(16, 20, 26, 0.34);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,0.14);
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 clamp(18px, 4vw, 56px);
+  transition: background 0.25s var(--ease);
 }
-.om-logo img { height: 36px; width: auto; }
+.om-logo img { height: 38px; width: auto; filter: drop-shadow(0 2px 10px rgba(0,0,0,0.5)); }
 .om-right { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
 .om-nav { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 26px); }
 .om-nav a {
   font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
   color: #f3f4f6; white-space: nowrap; transition: color 0.2s;
 }
-.om-nav a:hover, .om-nav a.active { color: var(--yellow); }
+.om-nav a:hover, .om-nav a.active { color: #F28C52; }
 .om-login-btn {
   background: none; border: none; color: #fff; padding: 4px; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
@@ -75,7 +78,7 @@ img { display: block; max-width: 100%; }
   display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--yellow); margin-bottom: 8px;
 }
-.om-eyebrow.on-light { color: #9a7b00; }
+.om-eyebrow.on-light { color: #C84B17; }
 .om-h2 {
   margin: 0 0 10px; font-family: var(--font-serif); font-size: clamp(28px, 3.4vw, 42px);
   font-weight: 600; letter-spacing: -0.015em; line-height: 1.15;
@@ -94,7 +97,7 @@ img { display: block; max-width: 100%; }
   white-space: nowrap; transition: transform 0.22s var(--ease), filter 0.22s, background 0.22s;
 }
 .om-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
-.om-btn-yellow { background: var(--yellow); color: #141414; box-shadow: 0 8px 22px rgba(237,193,0,0.28); }
+.om-btn-yellow { background: var(--yellow); color: #141414; box-shadow: 0 8px 22px rgba(200,75,23,0.28); }
 .om-btn-dark { background: #1a1a1a; color: #fff; }
 .om-btn-white { background: #fff; color: #141414; }
 .om-btn-outline { background: transparent; color: #141414; border: 1.5px solid #141414; }
@@ -103,9 +106,10 @@ img { display: block; max-width: 100%; }
 /* ---------- Full-Screen Crisp Multi-Place Motorcycle Riding Hero ---------- */
 .om-ride-hero {
   position: relative;
-  height: calc(100vh - 70px);
-  min-height: 540px;
-  max-height: 820px;
+  margin-top: -70px;
+  height: 100vh;
+  min-height: 580px;
+  max-height: 860px;
   overflow: hidden;
   background: #0d1117;
   color: #ffffff;
@@ -115,16 +119,15 @@ img { display: block; max-width: 100%; }
 .om-ride-stage { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
 .om-ride-scene {
   position: absolute; inset: 0; opacity: 0; visibility: hidden;
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.15s;
 }
 .om-ride-scene.active { opacity: 1; visibility: visible; z-index: 2; }
 .om-ride-scene img {
   width: 100%; height: 100%; object-fit: cover; object-position: center;
   transform: scale(1.0);
-  transition: transform 4.2s linear;
-  filter: none;
+  transition: transform 4.5s linear;
 }
-.om-ride-scene.active img { transform: scale(1.07); }
+.om-ride-scene.active img { transform: scale(1.06); }
 .om-ride-scene iframe {
   position: absolute; top: 50%; left: 50%;
   width: 100vw; height: 56.25vw; min-width: 177.78vh; min-height: 100vh;
@@ -133,28 +136,28 @@ img { display: block; max-width: 100%; }
 }
 .om-ride-scrim {
   position: absolute; inset: 0; z-index: 3; pointer-events: none;
-  background: linear-gradient(180deg, rgba(10,14,18,0.18) 0%, rgba(10,14,18,0.06) 44%, rgba(10,14,18,0.78) 100%);
+  background: linear-gradient(180deg, rgba(10,14,18,0.28) 0%, rgba(10,14,18,0.08) 42%, rgba(10,14,18,0.78) 100%);
 }
 .om-ride-content {
   position: relative; z-index: 5; width: 100%; max-width: 1280px; margin: 0 auto;
-  padding: 0 clamp(20px, 4.5vw, 56px) clamp(38px, 5vw, 58px);
+  padding: 0 clamp(20px, 4.5vw, 56px) clamp(40px, 5.2vw, 62px);
   display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
 }
-.om-ride-quote-box { max-width: 680px; }
+.om-ride-quote-box { max-width: 620px; }
 .om-ride-h1 {
   margin: 0 0 10px;
   font-family: var(--font-serif);
-  font-size: clamp(28px, 3.6vw, 48px);
+  font-size: clamp(26px, 3.2vw, 44px);
   font-weight: 600;
-  line-height: 1.14;
+  line-height: 1.16;
   letter-spacing: -0.01em;
   color: #ffffff;
-  text-shadow: 0 4px 24px rgba(0,0,0,0.65);
+  text-shadow: 0 4px 24px rgba(0,0,0,0.68);
 }
 .om-ride-author {
-  margin: 0 0 22px;
+  margin: 0 0 18px;
   font-family: var(--font-head);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -162,31 +165,33 @@ img { display: block; max-width: 100%; }
   text-shadow: 0 2px 12px rgba(0,0,0,0.6);
 }
 .om-ride-cta {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 13px 30px; border-radius: 999px;
-  background: var(--yellow); color: #141414;
-  font-family: var(--font-head); font-size: 13px; font-weight: 800;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  box-shadow: 0 10px 28px rgba(237,193,0,0.34);
-  transition: transform 0.22s var(--ease), background 0.22s;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 24px; border-radius: 999px;
+  background: linear-gradient(135deg, #E06324 0%, #B84214 100%); color: #ffffff;
+  font-family: var(--font-head); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  box-shadow: 0 8px 22px rgba(200, 75, 23, 0.36);
+  transition: transform 0.22s var(--ease), box-shadow 0.22s;
 }
-.om-ride-cta:hover { transform: translateY(-2px); background: var(--yellow-hi); }
+.om-ride-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(200, 75, 23, 0.5); }
 
-.om-ride-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.om-ride-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .om-ride-loc {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 7px 14px; border-radius: 999px;
-  background: rgba(14, 18, 24, 0.72); border: 1px solid rgba(255,255,255,0.22);
-  font-family: var(--font-head); font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em;
+  padding: 6px 14px; border-radius: 999px;
+  background: rgba(14, 18, 24, 0.62);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2);
+  font-family: var(--font-head); font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
   color: #ffffff;
 }
-.om-ride-loc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
-.om-ride-dots { display: flex; align-items: center; gap: 7px; }
+.om-ride-loc-dot { width: 7px; height: 7px; border-radius: 50%; background: #E06324; box-shadow: 0 0 8px #E06324; }
+.om-ride-dots { display: flex; align-items: center; gap: 6px; }
 .om-ride-dot {
-  width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0; cursor: pointer;
-  background: rgba(255,255,255,0.38); transition: width 0.3s var(--ease), background 0.3s;
+  width: 7px; height: 7px; border-radius: 999px; border: 0; padding: 0; cursor: pointer;
+  background: rgba(255,255,255,0.4); transition: width 0.3s var(--ease), background 0.3s;
 }
-.om-ride-dot.active { width: 26px; background: var(--yellow); }
+.om-ride-dot.active { width: 24px; background: #E06324; }
 
 @media (max-width: 768px) {
   .om-ride-hero { min-height: 480px; }
@@ -321,7 +326,7 @@ img { display: block; max-width: 100%; }
   letter-spacing: 0.08em; text-transform: uppercase;
   transition: background 0.22s var(--ease), color 0.22s, transform 0.22s var(--ease);
 }
-.om-join-btn:hover { background: var(--yellow); color: #141414; transform: translateY(-2px); }
+.om-join-btn:hover { background: #C84B17; color: #FFFFFF; transform: translateY(-2px); }
 .om-video-box {
   position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
   box-shadow: 0 14px 36px rgba(0,0,0,0.16); background: #0d0d0d;
@@ -435,7 +440,7 @@ img { display: block; max-width: 100%; }
 .om-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
 .om-stat {
   background: #141414; color: #fff; border-radius: 16px; padding: 22px 18px;
-  text-align: center; border: 1px solid rgba(237,193,0,0.3);
+  text-align: center; border: 1px solid rgba(200,75,23,0.3);
 }
 .om-stat strong { display: block; font-family: var(--font-head); font-size: clamp(24px, 3vw, 34px); color: var(--yellow); font-weight: 800; }
 .om-stat span { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #cbd5e1; }
@@ -454,7 +459,7 @@ img { display: block; max-width: 100%; }
 .om-founder-body { padding: 24px; }
 .om-founder-tag {
   display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; color: #9a7b00; background: #fef9c3; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  text-transform: uppercase; color: #C84B17; background: #fef9c3; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
 }
 .om-founder h3 { margin: 0 0 10px; font-family: var(--font-head); font-size: 21px; font-weight: 800; }
 .om-founder p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--muted); }
@@ -462,7 +467,7 @@ img { display: block; max-width: 100%; }
 /* ---------- Vision & Mission ---------- */
 .om-vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .om-vm-card { border-radius: 18px; padding: 32px; }
-.om-vm-card.dark { background: #141414; color: #fff; border: 1px solid rgba(237,193,0,0.35); }
+.om-vm-card.dark { background: #141414; color: #fff; border: 1px solid rgba(200,75,23,0.35); }
 .om-vm-card.light { background: #fff; color: var(--ink); border: 1px solid var(--line); }
 .om-vm-card h3 { margin: 0 0 10px; font-family: var(--font-head); font-size: 22px; font-weight: 800; }
 .om-vm-card.dark h3 { color: var(--yellow); }
@@ -486,7 +491,7 @@ img { display: block; max-width: 100%; }
 .om-dest-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(0,0,0,0.12); }
 .om-dest-card img { width: 100%; height: 100%; min-height: 210px; object-fit: cover; }
 .om-dest-body { padding: 20px 22px; display: flex; flex-direction: column; justify-content: center; }
-.om-dest-body .tag { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #9a7b00; margin-bottom: 6px; }
+.om-dest-body .tag { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C84B17; margin-bottom: 6px; }
 .om-dest-body h3 { margin: 0 0 8px; font-family: var(--font-head); font-size: 19px; font-weight: 800; }
 .om-dest-body p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
 
@@ -494,7 +499,7 @@ img { display: block; max-width: 100%; }
 .om-steps-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .om-step-card {
   background: #141414; color: #fff; border-radius: 16px; padding: 26px 22px;
-  border: 1px solid rgba(237,193,0,0.3); text-align: center;
+  border: 1px solid rgba(200,75,23,0.3); text-align: center;
 }
 .om-step-num { font-family: var(--font-head); font-size: 28px; font-weight: 800; color: var(--yellow); margin-bottom: 6px; }
 .om-step-card h3 { margin: 0 0 12px; font-family: var(--font-head); font-size: 16px; font-weight: 700; }
@@ -507,7 +512,7 @@ img { display: block; max-width: 100%; }
 }
 .om-testi p { margin: 0 0 14px; font-size: 15px; font-style: italic; line-height: 1.7; color: #334155; }
 .om-testi strong { font-family: var(--font-head); font-size: 14px; display: block; color: var(--ink); }
-.om-testi span { font-size: 12px; color: #9a7b00; font-weight: 600; }
+.om-testi span { font-size: 12px; color: #C84B17; font-weight: 600; }
 
 /* ---------- Bento 6-Pillar Grid & 2x2 Rider Category Cards ---------- */
 .om-bento-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -554,7 +559,7 @@ img { display: block; max-width: 100%; }
 
 .om-sticky-card {
   position: sticky; top: 92px; background: #141414; color: #fff;
-  border-radius: 18px; padding: 26px; border: 1.5px solid rgba(237,193,0,0.4);
+  border-radius: 18px; padding: 26px; border: 1.5px solid rgba(200,75,23,0.4);
   box-shadow: 0 16px 38px rgba(0,0,0,0.18);
 }
 .om-sticky-card h3 { margin: 0 0 6px; font-family: var(--font-head); font-size: 19px; font-weight: 800; color: var(--yellow); }
@@ -589,7 +594,7 @@ img { display: block; max-width: 100%; }
   width: 100%; padding: 11px 13px; border: 1px solid #d1d5db; border-radius: 10px;
   font-size: 14px; font-family: var(--font-body); background: #fff; color: var(--ink);
 }
-.om-field input:focus, .om-field textarea:focus { outline: none; border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(237,193,0,0.2); }
+.om-field input:focus, .om-field textarea:focus { outline: none; border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(200,75,23,0.2); }
 
 /* ---------- Newsletter & Footer ---------- */
 .om-newsletter { position: relative; padding: 72px 20px; text-align: center; background: #e5e7eb; overflow: hidden; }
