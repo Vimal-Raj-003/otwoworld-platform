@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/otwo-modern.css?v=12" />
+  <link rel="stylesheet" href="/static/otwo-modern.css?v=13" />
 </head>
 <body>
   <header class="om-header">
@@ -90,34 +90,18 @@
   </section>
 
   <section class="om-lux-dest-sec" id="omLuxDestSec">
-    <div class="om-lux-bg-stage" id="omLuxBgStage"></div>
-    <div class="om-lux-bg-scrim"></div>
     <div class="om-wrap">
       <div class="om-lux-head">
         <div>
-          <span class="om-lux-eyebrow">Popular Expeditions &middot; Click Any Place to Preview Live</span>
+          <span class="om-lux-eyebrow">Popular Trips</span>
           <h2 class="om-lux-h2"><span class="muted-line">Explore New Horizons,</span>Destinations in Our Itinerary.</h2>
         </div>
         <div class="om-lux-tabs">
-          <button type="button" class="om-lux-tab active" data-region="all">All (8)</button>
-          <button type="button" class="om-lux-tab" data-region="india">India (5)</button>
-          <button type="button" class="om-lux-tab" data-region="international">International (3)</button>
-          <a href="/destinations" class="om-lux-tab" style="text-decoration:none;">View All &rarr;</a>
+          <button type="button" class="om-lux-tab active" data-region="all">All</button>
+          <button type="button" class="om-lux-tab" data-region="india">India</button>
+          <button type="button" class="om-lux-tab" data-region="international">International</button>
         </div>
       </div>
-
-      <div class="om-lux-spotlight" id="omLuxSpot">
-        <div class="om-lux-spot-left">
-          <div class="om-lux-spot-live" id="omLuxSpotLive">Now Previewing &middot; India &middot; High Altitude</div>
-          <h3 class="om-lux-spot-title" id="omLuxSpotTitle">Himalayas</h3>
-          <p class="om-lux-spot-desc" id="omLuxSpotDesc">High-altitude passes, yak pastures, dramatic cliffs and the ultimate Himalayan riding thrill.</p>
-        </div>
-        <div class="om-lux-spot-actions">
-          <a href="/mustang-nepal" class="om-lux-btn-outline" id="omLuxSpotItin">View Itinerary</a>
-          <a href="/booking?trip=mustang-nepal" class="om-lux-btn-primary" id="omLuxSpotBook">Book This Trip &rarr;</a>
-        </div>
-      </div>
-
       <div class="om-lux-grid" id="omLuxGrid"></div>
     </div>
   </section>
@@ -189,161 +173,33 @@
         const hold = parseInt(scenes[rCur].dataset.ms || '3500', 10);
         rTimer = setTimeout(() => showRide(rCur + 1), hold);
       }
-      showRide(0);
-      }
+      if (scenes.length) showRide(0);
 
-      function scheduleNext() {
-        clearTimeout(autoTimer);
-        const ms = cur === 0 ? FIRST_SLIDE_MS : SLIDE_MS;
-        animateTopBar(ms);
-        autoTimer = setTimeout(() => {
-          const firstCard = queueEl.querySelector('.om-tc-card');
-          goTo(cur + 1, firstCard);
-        }, ms);
-      }
-
-      document.getElementById('omTcNext').onclick = () => goTo(cur + 1, queueEl.querySelector('.om-tc-card'));
-      document.getElementById('omTcPrev').onclick = () => goTo(cur - 1, null);
-
-      applyText(0);
-      renderQueue();
-      scheduleNext();
-
+      // ===== POPULAR TRIPS — CLEAN 4x2 PORTRAIT CARDS =====
       const POP = [
-        {
-          slug: 'mustang-nepal', name: 'Himalayas', region: 'india', tag: 'High Altitude', stars: '★★★★★',
-          desc: 'High-altitude passes, yak pastures, dramatic snow cliffs and the ultimate Himalayan riding thrill.',
-          img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg',
-          reel: ['/assets/hero-ride-snow.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', '/assets/otwo-ladakh-group.jpg'],
-          url: '/mustang-nepal'
-        },
-        {
-          slug: 'cherrapunji-meghalaya', name: 'North East', region: 'india', tag: 'Misty Valleys', stars: '★★★★★',
-          desc: 'Seven Sisters & Sikkim — snowclad mountains, rocky trails, roaring waterfalls and vibrant cultures.',
-          img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg',
-          reel: ['/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg', '/assets/2024_12_IMG20231102114358-scaled.jpg'],
-          url: '/cherrapunji-meghalaya'
-        },
-        {
-          slug: 'rajasthan', name: 'Rajasthan', region: 'india', tag: 'Desert & Forts', stars: '★★★★★',
-          desc: 'Land of Kings — vibrant heritage, golden desert highways, royal forts and unforgettable sunsets.',
-          img: '/assets/2024_12_IMG20231102114358-scaled.jpg',
-          reel: ['/assets/2024_12_IMG20231102114358-scaled.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/hero-ride-valley.jpg'],
-          url: '/destinations'
-        },
-        {
-          slug: 'sakleshpur-karnataka', name: 'Western Ghats', region: 'india', tag: 'Rainforest Trails', stars: '★★★★★',
-          desc: 'Lush biodiversity trails, misty hairpin bends, coffee estates and hidden emerald waterfalls.',
-          img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg',
-          reel: ['/assets/hero-ride-valley.jpg', '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg', '/assets/elementor_thumbs_R-7-qmw005q3a3xhm05ua5ecttjcgv5chjd3cfpxmwfc18.jpeg'],
-          url: '/sakleshpur-karnataka'
-        },
-        {
-          slug: 'kashmir', name: 'Kashmir', region: 'india', tag: 'Alpine Passes', stars: '★★★★★',
-          desc: 'Snow-peaked valleys, turquoise alpine lakes and unforgettable northern Himalayan riding roads.',
-          img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-3.jpeg',
-          reel: ['/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-3.jpeg', '/assets/hero-ride-snow.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg'],
-          url: '/destinations'
-        },
-        {
-          slug: 'bhubhu-nepal', name: 'Bhutan', region: 'international', tag: 'Mountain Kingdom', stars: '★★★★★',
-          desc: 'Serene Himalayan kingdom of majestic dzongs, sacred monasteries and pine-lined mountain passes.',
-          img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg',
-          reel: ['/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', '/assets/hero-ride-snow.jpg'],
-          url: '/bhubhu-nepal'
-        },
-        {
-          slug: 'srilanka', name: 'Sri Lanka', region: 'international', tag: 'Coast & Tea Hills', stars: '★★★★★',
-          desc: 'Endless golden beaches, misty tea plantations, ancient ruins and coastal motorbiking charm.',
-          img: '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg',
-          reel: ['/assets/2024_04_1636477717_evjc847vgaelyp2.jpg', '/assets/hero-ride-valley.jpg', '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg'],
-          url: '/destinations'
-        },
-        {
-          slug: 'thailand', name: 'Thailand', region: 'international', tag: 'Curve Routes', stars: '★★★★★',
-          desc: 'Sweeping mountain curves, vibrant night markets, lush forest roads and scenic riding routes.',
-          img: '/assets/2024_12_IMG_5107-1536x1024.jpg',
-          reel: ['/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/hero-ride-valley.jpg', '/assets/2024_12_IMG20231102114358-scaled.jpg'],
-          url: '/destinations'
-        }
+        { name: 'Himalayas, India', region: 'india', stars: '★★★★★', desc: 'High-altitude passes, snowclad cliffs, alpine lakes and the ultimate Himalayan riding thrill.', img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', url: '/mustang-nepal' },
+        { name: 'North East, India', region: 'india', stars: '★★★★★', desc: 'Seven Sisters & Sikkim — misty valleys, rocky trails, roaring waterfalls and vibrant cultures.', img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', url: '/cherrapunji-meghalaya' },
+        { name: 'Rajasthan, India', region: 'india', stars: '★★★★★', desc: 'Land of Kings — royal forts, golden desert highways, heritage towns and glowing sunsets.', img: '/assets/2024_12_IMG20231102114358-scaled.jpg', url: '/destinations' },
+        { name: 'Western Ghats, India', region: 'india', stars: '★★★★★', desc: 'Lush biodiversity trails, misty hairpin bends, coffee estates and hidden emerald waterfalls.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg', url: '/sakleshpur-karnataka' },
+        { name: 'Kashmir, India', region: 'india', stars: '★★★★★', desc: 'Snow-peaked valleys, turquoise alpine lakes and unforgettable northern Himalayan riding roads.', img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-3.jpeg', url: '/destinations' },
+        { name: 'Bhutan, Himalayas', region: 'international', stars: '★★★★★', desc: 'Serene mountain kingdom of majestic dzongs, sacred monasteries and pine-lined passes.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg', url: '/bhubhu-nepal' },
+        { name: 'Sri Lanka, Coast', region: 'international', stars: '★★★★★', desc: 'Endless golden beaches, misty tea plantations, ancient ruins and coastal motorbiking charm.', img: '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg', url: '/destinations' },
+        { name: 'Thailand, Trails', region: 'international', stars: '★★★★★', desc: 'Sweeping mountain curves, vibrant night markets, lush forest roads and scenic riding routes.', img: '/assets/2024_12_IMG_5107-1536x1024.jpg', url: '/destinations' }
       ];
-
       const luxGrid = document.getElementById('omLuxGrid');
-      const luxBgStage = document.getElementById('omLuxBgStage');
-      const spotLive = document.getElementById('omLuxSpotLive');
-      const spotTitle = document.getElementById('omLuxSpotTitle');
-      const spotDesc = document.getElementById('omLuxSpotDesc');
-      const spotItin = document.getElementById('omLuxSpotItin');
-      const spotBook = document.getElementById('omLuxSpotBook');
-
-      let activePlace = POP[0];
-      let reelTimer = null;
-      let reelIdx = 0;
-
-      function startPlaceReel(place) {
-        clearInterval(reelTimer);
-        activePlace = place;
-        reelIdx = 0;
-
-        // Build animated multi-scene background reel for the selected place
-        luxBgStage.innerHTML = '';
-        const frames = (place.reel || [place.img]).map((src, i) => {
-          const div = document.createElement('div');
-          div.className = 'om-lux-bg-frame' + (i === 0 ? ' active' : '');
-          div.innerHTML = `<img src="${src}" alt="${place.name} scenic view" />`;
-          luxBgStage.appendChild(div);
-          return div;
-        });
-
-        // Smoothly cross-fade scenes every 3.8s like a live background video reel
-        if (frames.length > 1) {
-          reelTimer = setInterval(() => {
-            reelIdx = (reelIdx + 1) % frames.length;
-            frames.forEach((f, idx) => f.classList.toggle('active', idx === reelIdx));
-          }, 3800);
-        }
-
-        // Update Live Spotlight Bar
-        spotLive.textContent = `Now Previewing · ${place.region === 'international' ? 'International' : 'India'} · ${place.tag}`;
-        spotTitle.textContent = place.name;
-        spotDesc.textContent = place.desc;
-        spotItin.href = place.url;
-        spotBook.href = '/booking?trip=' + encodeURIComponent(place.slug);
-
-        // Highlight active card
-        luxGrid.querySelectorAll('.om-lux-card').forEach(c => {
-          c.classList.toggle('active', c.dataset.slug === place.slug);
-        });
-      }
-
-      const bikeIconSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>';
+      const bikeIconSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>';
 
       function renderLuxGrid(filter) {
         const list = filter === 'all' ? POP : POP.filter(p => p.region === filter);
         luxGrid.innerHTML = '';
         list.forEach(p => {
-          const card = document.createElement('div');
-          card.className = 'om-lux-card' + (p.slug === activePlace.slug ? ' active' : '');
-          card.dataset.slug = p.slug;
-          card.innerHTML = `
-            <img src="${p.img}" alt="${p.name}" loading="lazy" />
-            <div class="om-lux-card-scrim"></div>
-            <span class="om-lux-pill-badge">${bikeIconSvg} ${p.region === 'international' ? 'International' : 'India'}</span>
-            <span class="om-lux-active-tag">● Live View</span>
-            <div class="om-lux-card-body">
-              <div class="om-lux-stars">${p.stars}</div>
-              <h3 class="om-lux-card-title">${p.name}</h3>
-              <p class="om-lux-card-desc">${p.desc}</p>
-            </div>
-          `;
-          card.onclick = () => startPlaceReel(p);
-          luxGrid.appendChild(card);
+          const a = document.createElement('a');
+          a.href = p.url;
+          a.className = 'om-lux-card';
+          a.innerHTML = `<img src="${p.img}" alt="${p.name}" loading="lazy" /><div class="om-lux-card-scrim"></div><span class="om-lux-pill-badge">${bikeIconSvg} ${p.region === 'international' ? 'International' : 'India'}</span><div class="om-lux-card-body"><div class="om-lux-stars">${p.stars}</div><h3 class="om-lux-card-title">${p.name}</h3><p class="om-lux-card-desc">${p.desc}</p></div>`;
+          luxGrid.appendChild(a);
         });
-        if (!list.some(p => p.slug === activePlace.slug) && list.length) {
-          startPlaceReel(list[0]);
-        }
       }
-
       document.querySelectorAll('.om-lux-tab[data-region]').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.om-lux-tab[data-region]').forEach(b => b.classList.remove('active'));
@@ -351,10 +207,9 @@
           renderLuxGrid(btn.dataset.region);
         });
       });
-
       renderLuxGrid('all');
-      startPlaceReel(POP[0]);
 
+      // ===== GUIDED TRIPS — CLEAN EDITORIAL CARDS =====
       const GUIDED = [
         { slug: 'sakleshpur-karnataka', title: 'Sakleshpur, Karnataka', desc: 'Misty Western Ghats coffee trails, spice plantations, ancient forts and hidden waterfalls.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg' },
         { slug: 'bhubhu-nepal', title: 'Bhubhu, Nepal', desc: 'Ancient Himalayan mountain passes through dense alpine forests, valleys and rugged terrain.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg' },
