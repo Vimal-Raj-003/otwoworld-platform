@@ -239,15 +239,17 @@
 
     var wrap = document.createElement("div");
     wrap.innerHTML =
-      '<button type="button" class="om-chat-fab" id="omChatFab" aria-label="Open Otwo Ride Concierge">' +
-        toyImg + '<span class="om-chat-dot"></span>' +
-      '</button>' +
-      '<div class="om-chat-fab-tip">Ask Otwo Concierge</div>' +
-      '<div class="om-chat-win" id="omChatWin" role="dialog" aria-label="Otwo Ride Concierge">' +
+      '<div class="om-peek-wrap" id="omPeekWrap">' +
+        '<div class="om-peek-bubble" id="omPeekBubble">Need a ride? Ask me!</div>' +
+        '<button type="button" class="om-chat-fab" id="omChatFab" aria-label="Open Otwo Ride Assistant">' +
+          '<div class="om-pika-rig" id="omPikaRig">' + toyImg + '</div>' +
+        '</button>' +
+      '</div>' +
+      '<div class="om-chat-win" id="omChatWin" role="dialog" aria-label="Otwo 24x7 Ride Assistant">' +
         '<div class="om-chat-head">' +
           '<div class="om-chat-brand">' +
             '<div class="om-chat-avatar">' + toyImg + '</div>' +
-            '<div><strong>Otwo Ride Concierge</strong><span>Online &middot; Expedition Specialist</span></div>' +
+            '<div><strong>24&times;7 Ride Assistant</strong><span>Online</span></div>' +
           '</div>' +
           '<button type="button" class="om-chat-close" id="omChatClose" aria-label="Close chat">&times;</button>' +
         '</div>' +
@@ -259,12 +261,15 @@
           '<button type="button" class="om-chat-chip" data-q="How to get a custom quote?">Get Quote</button>' +
         '</div>' +
         '<form class="om-chat-form" id="omChatForm">' +
-          '<input type="text" id="omChatInput" placeholder="Ask about Ladakh, Nepal, bikes, quotes..." autocomplete="off" />' +
+          '<input type="text" id="omChatInput" placeholder="Type your question..." autocomplete="off" />' +
           '<button type="submit" aria-label="Send message">' + sendSvg + '</button>' +
         '</form>' +
       '</div>';
     document.body.appendChild(wrap);
 
+    var peekWrap = document.getElementById("omPeekWrap");
+    var peekBubble = document.getElementById("omPeekBubble");
+    var pikaRig = document.getElementById("omPikaRig");
     var fab = document.getElementById("omChatFab");
     var win = document.getElementById("omChatWin");
     var closeBtn = document.getElementById("omChatClose");
@@ -375,22 +380,36 @@
     function toggleChat(forceOpen) {
       var isOpen = typeof forceOpen === "boolean" ? forceOpen : !win.classList.contains("open");
       win.classList.toggle("open", isOpen);
+      if (peekWrap) peekWrap.style.display = isOpen ? "none" : "flex";
       if (isOpen) setTimeout(function () { input.focus(); }, 180);
     }
 
-    fab.addEventListener("click", function () { toggleChat(); });
+    fab.addEventListener("click", function () { toggleChat(true); });
     closeBtn.addEventListener("click", function () { toggleChat(false); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && win.classList.contains("open")) toggleChat(false);
     });
-    // Peek out playfully ONLY when user's mouse comes near the bottom-right corner
-    document.addEventListener("mousemove", function (e) {
-      if (win.classList.contains("open")) {
-        fab.classList.add("peek");
-        return;
+
+    // Safarri-style mouse proximity peek + playful tilt + reaction bubbles
+    var bubbles = ["Need a ride? Ask me!", "Psst... click me!", "Planning a trip?"];
+    var bIdx = 0;
+    setInterval(function () {
+      if (peekBubble && !peekWrap.matches(":hover")) {
+        bIdx = (bIdx + 1) % bubbles.length;
+        peekBubble.textContent = bubbles[bIdx];
       }
-      var nearCorner = (window.innerWidth - e.clientX) < 190 && (window.innerHeight - e.clientY) < 190;
-      fab.classList.toggle("peek", nearCorner);
+    }, 5200);
+    fab.addEventListener("mouseenter", function () {
+      if (peekBubble) peekBubble.textContent = "Pika! Click to chat";
+    });
+    document.addEventListener("mousemove", function (e) {
+      if (!peekWrap || win.classList.contains("open")) return;
+      var nearCorner = (window.innerWidth - e.clientX) < 210 && (window.innerHeight - e.clientY) < 210;
+      peekWrap.classList.toggle("peek", nearCorner);
+      if (pikaRig) {
+        var relY = ((e.clientY / Math.max(1, window.innerHeight)) - 0.5) * 10;
+        pikaRig.style.transform = "rotate(" + Math.max(-5, Math.min(5, relY)).toFixed(1) + "deg)";
+      }
     }, { passive: true });
 
     function handleUserQuery(text) {
