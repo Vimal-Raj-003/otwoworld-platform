@@ -43,9 +43,7 @@
 
   <section class="om-ride-hero" id="omRideHero">
     <div class="om-ride-stage">
-      <video class="om-ride-video" autoplay muted loop playsinline preload="auto" poster="/assets/prep-expedition-bike.jpg" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback">
-        <source src="/assets/hero-ride.webm" type="video/webm" />
-      </video>
+      <iframe id="omHeroYt" tabindex="-1" style="position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-width:177.78vh;min-height:100vh;transform:translate(-50%,-50%) scale(1.14);border:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease;" src="https://www.youtube-nocookie.com/embed/LO-pGTIQ5mE?autoplay=1&mute=1&loop=1&playlist=LO-pGTIQ5mE&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&rel=0&playsinline=1&showinfo=0" title="Otwo World Motorcycle Expedition Video" allow="autoplay; encrypted-media"></iframe>
     </div>
     <div class="om-ride-scrim"></div>
 
@@ -172,6 +170,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', function () {
 
+      const hYt = document.getElementById('omHeroYt'); if (hYt) setTimeout(() => { hYt.style.opacity = '1'; }, 2200);
       // ===== POPULAR TRIPS — CLEAN 4x2 PORTRAIT CARDS =====
       const POP = [
         { name: 'Himalayas, India', region: 'india', stars: '★★★★★', desc: 'High-altitude passes, snowclad cliffs, alpine lakes and the ultimate Himalayan riding thrill.', img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', url: '/mustang-nepal' },
