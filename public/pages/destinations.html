@@ -63,6 +63,9 @@
         </div>
       </div>
       <div class="om-lux-grid" id="omDestPageGrid"></div>
+      <div style="text-align:center;margin-top:26px;" id="omDestMoreWrap">
+        <button type="button" id="omDestMoreBtn" class="om-btn om-btn-yellow" style="padding:12px 28px;">See More Destinations &darr;</button>
+      </div>
     </div>
   </section>
 
@@ -180,8 +183,15 @@
 
       const bikeIconSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>';
 
+      let destExpanded = false;
+      let destFilter = 'all';
+      const dMoreWrap = document.getElementById('omDestMoreWrap');
+      const dMoreBtn = document.getElementById('omDestMoreBtn');
+
       function render(filter) {
-        const list = filter === 'all' ? ALL_DEST : ALL_DEST.filter(p => p.region === filter);
+        destFilter = filter;
+        const fullList = filter === 'all' ? ALL_DEST : ALL_DEST.filter(p => p.region === filter);
+        const list = (filter === 'all' && !destExpanded) ? fullList.slice(0, 8) : fullList;
         grid.innerHTML = '';
         list.forEach(p => {
           const a = document.createElement('a');
@@ -191,11 +201,22 @@
           if (!p.url) a.onclick = (e) => { e.preventDefault(); openExp(p); };
           grid.appendChild(a);
         });
+        if (dMoreWrap && dMoreBtn) {
+          dMoreWrap.style.display = (filter === 'all' && fullList.length > 8) ? 'block' : 'none';
+          dMoreBtn.innerHTML = destExpanded ? 'Show Less &uarr;' : 'See More (' + (fullList.length - 8) + ' More Places) &darr;';
+        }
+      }
+      if (dMoreBtn) {
+        dMoreBtn.addEventListener('click', () => {
+          destExpanded = !destExpanded;
+          render(destFilter);
+        });
       }
       document.querySelectorAll('.om-lux-tab[data-region]').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.om-lux-tab[data-region]').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
+          destExpanded = false;
           render(btn.dataset.region);
         });
       });

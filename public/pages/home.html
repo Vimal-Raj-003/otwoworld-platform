@@ -119,6 +119,9 @@
         </div>
       </div>
       <div class="om-lux-grid" id="omLuxGrid"></div>
+      <div style="text-align:center;margin-top:26px;" id="omHomeMoreWrap">
+        <button type="button" id="omHomeMoreBtn" class="om-btn om-btn-yellow" style="padding:12px 28px;">See More Destinations &darr;</button>
+      </div>
     </div>
   </section>
 
@@ -316,8 +319,15 @@
 
       const bikeIconSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>';
 
+      let homeExpanded = false;
+      let homeFilter = 'all';
+      const moreWrap = document.getElementById('omHomeMoreWrap');
+      const moreBtn = document.getElementById('omHomeMoreBtn');
+
       function renderLuxGrid(filter) {
-        const list = filter === 'all' ? POP : POP.filter(p => p.region === filter);
+        homeFilter = filter;
+        const fullList = filter === 'all' ? POP : POP.filter(p => p.region === filter);
+        const list = (filter === 'all' && !homeExpanded) ? fullList.slice(0, 8) : fullList;
         luxGrid.innerHTML = '';
         list.forEach(p => {
           const a = document.createElement('a');
@@ -329,11 +339,22 @@
           }
           luxGrid.appendChild(a);
         });
+        if (moreWrap && moreBtn) {
+          moreWrap.style.display = (filter === 'all' && fullList.length > 8) ? 'block' : 'none';
+          moreBtn.innerHTML = homeExpanded ? 'Show Less &uarr;' : 'See More (' + (fullList.length - 8) + ' More Places) &darr;';
+        }
+      }
+      if (moreBtn) {
+        moreBtn.addEventListener('click', () => {
+          homeExpanded = !homeExpanded;
+          renderLuxGrid(homeFilter);
+        });
       }
       document.querySelectorAll('.om-lux-tab[data-region]').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.om-lux-tab[data-region]').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
+          homeExpanded = false;
           renderLuxGrid(btn.dataset.region);
         });
       });
