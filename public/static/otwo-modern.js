@@ -76,6 +76,28 @@
       };
     }
 
+    // Full-Page Living 4K Ambient Video Background on all 9 Itinerary Pages (immersive feel while scrolling to Book Now!)
+    const ITIN_VIDEOS = {
+      '/mustang-nepal':         { vid: 'E5_ywHYkp2A', start: 35 },
+      '/bhubhu-nepal':          { vid: '6Y-ttPRvwq8', start: 30 },
+      '/darjeeling-west-bengal':{ vid: 'E5_ywHYkp2A', start: 110 },
+      '/cherrapunji-meghalaya': { vid: 'VvIDfxrtcG8', start: 25 },
+      '/kaho-arunachal-pradesh':{ vid: 'unMH0lnIZJM', start: 45 },
+      '/majuli-assam':          { vid: 'unMH0lnIZJM', start: 130 },
+      '/kaziranga-assam':       { vid: 'VvIDfxrtcG8', start: 80 },
+      '/sakleshpur-karnataka':  { vid: 'VvIDfxrtcG8', start: 40 },
+      '/masinagudi-tamil-nadu': { vid: 'VvIDfxrtcG8', start: 120 }
+    };
+    const matchedItin = ITIN_VIDEOS[path];
+    if (matchedItin && !document.getElementById('omLiveBgWrap')) {
+      document.body.classList.add('om-immersive-bg');
+      const bgWrap = document.createElement('div');
+      bgWrap.id = 'omLiveBgWrap';
+      bgWrap.className = 'om-live-bg-wrap';
+      bgWrap.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${matchedItin.vid}?autoplay=1&mute=1&loop=1&playlist=${matchedItin.vid}&start=${matchedItin.start}&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&rel=0&playsinline=1&showinfo=0" title="Live destination ride backdrop" allow="autoplay; encrypted-media"></iframe>`;
+      document.body.prepend(bgWrap);
+    }
+
     // Top-right floating Back Arrow on all inner pages (returns to previous page or Home)
     if (path !== '/' && path !== '/home' && !document.getElementById('omBackArrow')) {
       const backBtn = document.createElement('button');
