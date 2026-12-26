@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Otwo World — Animated Motion Video Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #0f2940 0%, #071320 100%);
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 18px;
+    }
+    .studio-wrap {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 1100px;
+    }
+    .canvas-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1.5px rgba(255, 255, 255, 0.16);
+      background: #000;
+      line-height: 0;
+    }
+    canvas {
+      display: block;
+      height: min(82vh, 760px);
+      width: auto;
+      max-width: 92vw;
+    }
+    .controls {
+      width: 320px;
+      background: rgba(13, 30, 50, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .controls h1 {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .controls p { margin: 0; font-size: 12.5px; color: #94a3b8; line-height: 1.45; }
+    .ctrl-row { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: #cbd5e1; }
+    .ctrl-row label { display: flex; justify-content: space-between; font-weight: 600; }
+    input[type="range"] { width: 100%; accent-color: #0ea5a4; }
+    .chk-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #0ea5a4, #0082d1); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #f5c400, #d99b00); color: #0f172a; }
+    .btn-soft { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255,255,255,0.16); }
+    .status { font-size: 12px; color: #7dd3fc; text-align: center; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="studio-wrap">
+    <div class="canvas-frame">
+      <canvas id="motionCanvas" width="720" height="1280"></canvas>
+    </div>
+
+    <div class="controls">
+      <div>
+        <img src="/assets/2024_01_OTWO-Logo-01-1-768x206.png" alt="OTWO World" style="height:26px;margin-bottom:8px;" />
+        <h1>Animated Motion Video</h1>
+        <p>Live 60fps cinematic forward-ride motion, speed streaks, floating clouds, sunbeams &amp; wind particles.</p>
+      </div>
+
+      <div class="ctrl-row">
+        <label><span>Ride Speed</span><span id="spdVal">1.0x</span></label>
+        <input id="speedRange" type="range" min="0.4" max="2.2" step="0.1" value="1.0" />
+      </div>
+
+      <div class="ctrl-row">
+        <label><span>Wind &amp; Speed Lines</span><span id="windVal">High</span></label>
+        <input id="windRange" type="range" min="0" max="100" step="10" value="75" />
+      </div>
+
+      <label class="chk-row"><input id="chkTitle" type="checkbox" checked /> Show "OTWO WORLD" Cinematic Title</label>
+      <label class="chk-row"><input id="chkSunbeam" type="checkbox" checked /> Sunbeam Glow &amp; Sky Sparkles</label>
+
+      <button class="btn btn-gold" id="recordBtn">🎬 Record &amp; Download 8s HD Video</button>
+      <button class="btn btn-soft" id="pauseBtn">⏸ Pause Motion</button>
+      <a class="btn btn-primary" href="/admin" style="text-decoration:none;">← Back to Super Admin</a>
+      <div class="status" id="recStatus">Ready — playing at 60 FPS</div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('motionCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+
+    const img = new Image();
+    img.src = '/assets/rider-anime-motion.jpg';
+    let imgReady = false;
+    img.onload = () => { imgReady = true; };
+
+    let paused = false;
+    let t = 0;
+
+    // Speed lines radiating from vanishing point (mountain valley center)
+    const vpX = W * 0.49, vpY = H * 0.56;
+    const speedLines = Array.from({ length: 48 }, () => resetLine({}));
+    function resetLine(l) {
+      const side = Math.random() < 0.5 ? -1 : 1;
+      l.angle = Math.PI * 0.5 + side * (0.28 + Math.random() * 0.55);
+      l.dist = 60 + Math.random() * 520;
+      l.speed = 10 + Math.random() * 18;
+      l.len = 45 + Math.random() * 115;
+      l.alpha = 0.16 + Math.random() * 0.35;
+      l.width = 1.2 + Math.random() * 2.4;
+      return l;
+    }
+
+    // Wind / mountain dust particles
+    const particles = Array.from({ length: 55 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 1.2 + Math.random() * 2.8,
+      vx: (Math.random() - 0.5) * 1.4,
+      vy: 1.5 + Math.random() * 3.8,
+      a: 0.25 + Math.random() * 0.55
+    }));
+
+    // Floating soft cloud wisps at top sky
+    const wisps = Array.from({ length: 6 }, (_, i) => ({
+      x: (i / 6) * W,
+      y: 70 + (i % 3) * 85,
+      rx: 120 + (i % 3) * 55,
+      ry: 34 + (i % 2) * 18,
+      vx: 0.35 + (i % 3) * 0.22
+    }));
+
+    const speedRange = document.getElementById('speedRange');
+    const windRange = document.getElementById('windRange');
+    const chkTitle = document.getElementById('chkTitle');
+    const chkSunbeam = document.getElementById('chkSunbeam');
+
+    speedRange.oninput = () => { document.getElementById('spdVal').textContent = `${Number(speedRange.value).toFixed(1)}x`; };
+    windRange.oninput = () => {
+      const v = Number(windRange.value);
+      document.getElementById('windVal').textContent = v === 0 ? 'Off' : v < 40 ? 'Soft' : v < 80 ? 'Medium' : 'High';
+    };
+
+    document.getElementById('pauseBtn').onclick = () => {
+      paused = !paused;
+      document.getElementById('pauseBtn').textContent = paused ? '▶ Resume Motion' : '⏸ Pause Motion';
+    };
+
+    function drawFrame() {
+      const spd = Number(speedRange.value) || 1.0;
+      const windAmt = Number(windRange.value) / 100;
+      if (!paused) t += 0.016 * spd;
+
+      ctx.clearRect(0, 0, W, H);
+
+      if (imgReady) {
+        // Smooth seamless forward-riding camera zoom + subtle bike engine vibration & road sway
+        const cycle = (Math.sin(t * 0.55) + 1) * 0.5; // 0..1
+        const zoom = 1.04 + cycle * 0.11;
+        const swayX = Math.sin(t * 1.15) * 10;
+        const vibY = Math.sin(t * 22) * 1.4 + Math.cos(t * 0.9) * 6;
+        const tilt = Math.sin(t * 0.85) * 0.012;
+
+        ctx.save();
+        ctx.translate(W / 2 + swayX, H / 2 + vibY);
+        ctx.rotate(tilt);
+        ctx.scale(zoom, zoom);
+        ctx.drawImage(img, -W / 2, -H / 2, W, H);
+        ctx.restore();
+      }
+
+      // Drifting translucent sky cloud wisps
+      wisps.forEach(w => {
+        if (!paused) { w.x += w.vx * spd; if (w.x > W + w.rx) w.x = -w.rx; }
+        const g = ctx.createRadialGradient(w.x, w.y, 10, w.x, w.y, w.rx);
+        g.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
+        g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.ellipse(w.x, w.y, w.rx, w.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Radiant sunbeam glow from mountain peak
+      if (chkSunbeam.checked) {
+        const pulse = 0.78 + Math.sin(t * 1.8) * 0.22;
+        const sg = ctx.createRadialGradient(W * 0.52, H * 0.28, 12, W * 0.52, H * 0.28, 360);
+        sg.addColorStop(0, `rgba(255, 252, 224, ${0.30 * pulse})`);
+        sg.addColorStop(0.45, `rgba(125, 211, 252, ${0.12 * pulse})`);
+        sg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Radial anime road speed-lines (bottom half)
+      if (windAmt > 0) {
+        ctx.save();
+        speedLines.forEach(l => {
+          if (!paused) {
+            l.dist += l.speed * spd;
+            if (l.dist > H * 0.95) resetLine(l);
+          }
+          const x1 = vpX + Math.cos(l.angle) * l.dist;
+          const y1 = vpY + Math.sin(l.angle) * l.dist;
+          const x2 = vpX + Math.cos(l.angle) * (l.dist + l.len);
+          const y2 = vpY + Math.sin(l.angle) * (l.dist + l.len);
+          if (y1 > H * 0.55) {
+            const grad = ctx.createLinearGradient(x1, y1, x2, y2);
+            grad.addColorStop(0, 'rgba(255,255,255,0)');
+            grad.addColorStop(1, `rgba(255,255,255,${l.alpha * windAmt})`);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = l.width;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+          }
+        });
+        ctx.restore();
+      }
+
+      // Wind sparkles / dust rushing past camera
+      particles.forEach(p => {
+        if (!paused) {
+          p.x += p.vx * spd;
+          p.y += p.vy * spd * (0.6 + windAmt);
+          if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
+        }
+        ctx.fillStyle = `rgba(255, 252, 230, ${p.a * (0.35 + windAmt * 0.65)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Subtle cinematic vignette
+      const vig = ctx.createRadialGradient(W / 2, H / 2, W * 0.35, W / 2, H / 2, H * 0.72);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(4, 14, 28, 0.34)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+
+      // Optional OTWO WORLD Cinematic Title Overlay
+      if (chkTitle.checked) {
+        const fade = Math.min(1, t * 0.8);
+        ctx.save();
+        ctx.globalAlpha = fade;
+        ctx.textAlign = 'center';
+        ctx.shadowColor = 'rgba(0,0,0,0.65)';
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = '#edc100';
+        ctx.font = '800 18px "Inter", sans-serif';
+        ctx.fillText('MOTORBIKE EXPEDITIONS · INDIA & NEPAL', W / 2, 74);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('OTWO WORLD', W / 2, 124);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(drawFrame);
+    }
+    requestAnimationFrame(drawFrame);
+
+    // 1-Click 8-Second HD Video Recording & Download (.webm)
+    document.getElementById('recordBtn').onclick = () => {
+      const status = document.getElementById('recStatus');
+      const btn = document.getElementById('recordBtn');
+      const stream = canvas.captureStream(60);
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+      const chunks = [];
+      rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      rec.onstop = () => {
+        const blob = new Blob(chunks, { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'otwo-world-animated-ride.webm';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        btn.disabled = false;
+        btn.textContent = '🎬 Record & Download 8s HD Video';
+        status.textContent = '✅ Video downloaded: otwo-world-animated-ride.webm';
+      };
+      btn.disabled = true;
+      paused = false;
+      t = 0;
+      rec.start();
+      let left = 8;
+      status.textContent = `🔴 Recording HD 60fps video... ${left}s left`;
+      const iv = setInterval(() => {
+        left--;
+        if (left > 0) status.textContent = `🔴 Recording HD 60fps video... ${left}s left`;
+        else { clearInterval(iv); rec.stop(); }
+      }, 1000);
+    };
+  </script>
+</body>
+</html>

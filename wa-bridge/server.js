@@ -39,7 +39,24 @@ function normalizePhone(raw) {
   return digits;
 }
 
+async function syncBackendStatus(isLinked, num) {
+  try {
+    await fetch('http://127.0.0.1:3456/api/admin/whatsapp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sender_number: num || linkedNumber,
+        business_name: 'Otwo World',
+        linked: Boolean(isLinked)
+      })
+    });
+  } catch (_) {}
+}
+
+let manuallyDisconnected = false;
+
 async function startWhatsApp() {
+  if (manuallyDisconnected) return;
   try {
     state = 'initializing';
     const { state: authState, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
@@ -77,26 +94,28 @@ async function startWhatsApp() {
       if (connection === 'open') {
         state = 'connected';
         qrDataUrl = null;
+        manuallyDisconnected = false;
         linkedJid = sock.user?.id || null;
         if (linkedJid) {
           linkedNumber = '+' + linkedJid.split(':')[0].split('@')[0];
         }
         console.log('[WA-BRIDGE] Connected! Linked number:', linkedNumber);
+        syncBackendStatus(true, linkedNumber);
       }
 
       if (connection === 'close') {
         const code = lastDisconnect?.error?.output?.statusCode;
-        const shouldReconnect = code !== DisconnectReason.loggedOut;
+        const shouldReconnect = !manuallyDisconnected && code !== DisconnectReason.loggedOut;
         state = 'disconnected';
         qrDataUrl = null;
         console.log('[WA-BRIDGE] Closed. code=', code, 'reconnect=', shouldReconnect);
         if (shouldReconnect) {
           setTimeout(startWhatsApp, 3000);
         } else {
-          // Clear logged out session so fresh QR can be scanned
+          syncBackendStatus(false, linkedNumber);
           try { fs.rmSync(AUTH_DIR, { recursive: true, force: true }); } catch (_) {}
           fs.mkdirSync(AUTH_DIR, { recursive: true });
-          setTimeout(startWhatsApp, 1500);
+          if (!manuallyDisconnected) setTimeout(startWhatsApp, 1500);
         }
       }
     });
@@ -127,17 +146,30 @@ app.get('/qr', (req, res) => {
   });
 });
 
+app.post('/connect', async (req, res) => {
+  manuallyDisconnected = false;
+  if (state === 'connected' && sock) {
+    return res.json({ ok: true, state, connected: true, linkedNumber });
+  }
+  state = 'initializing';
+  qrDataUrl = null;
+  startWhatsApp();
+  res.json({ ok: true, state: 'initializing' });
+});
+
 app.post('/logout', async (req, res) => {
+  manuallyDisconnected = true;
   try {
     if (sock) await sock.logout();
   } catch (_) {}
   try { fs.rmSync(AUTH_DIR, { recursive: true, force: true }); } catch (_) {}
   fs.mkdirSync(AUTH_DIR, { recursive: true });
+  sock = null;
   qrDataUrl = null;
   linkedJid = null;
-  state = 'initializing';
-  setTimeout(startWhatsApp, 1000);
-  res.json({ ok: true });
+  state = 'disconnected';
+  await syncBackendStatus(false, linkedNumber);
+  res.json({ ok: true, connected: false, state: 'disconnected' });
 });
 
 app.post('/send', async (req, res) => {

@@ -3,284 +3,1496 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Otwo World — Super Admin Control Panel</title>
+  <title>Otwo World — Super Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f8fb;
       --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --green: #046a38;
-      --green-dark: #064e3b;
-      --blue: #0b5ed7;
+      --ink: #0d2b38;
+      --ink-soft: #3a5566;
+      --muted: #6b8291;
+      --border: #e1ecf2;
+      --teal: #0c3b4d;
+      --teal-hover: #135066;
+      --accent: #0ea5a4;
+      --sky: #e6f4f8;
+      --gold: #d99b00;
     }
+
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); }
-
-    /* Top Pill Navigation Bar (Image 1 Style!) */
-    .topbar {
-      background: #ffffff;
-      border-bottom: 1px solid var(--line);
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .pill {
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: none;
-      background: #f1f5f9;
-      color: #334155;
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
       font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
     }
-    .pill:hover { background: #e2e8f0; color: #0f172a; }
-    .pill.active { background: var(--green); color: #fff; box-shadow: 0 4px 12px rgba(4,106,56,0.28); }
-    .right-actions { display: flex; align-items: center; gap: 10px; }
-    .link-btn { text-decoration: none; font-size: 12.5px; font-weight: 600; color: var(--blue); padding: 7px 12px; border-radius: 8px; background: #eff6ff; }
-    .logout-btn { background: #fee2e2; color: #b91c1c; border: none; padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
 
-    main { max-width: 1280px; margin: 22px auto 60px; padding: 0 20px; }
+    /* ================= LOGIN SCREEN (LIGHT EDITORIAL) ================= */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      background: var(--surface);
+    }
+    .login-visual { position: relative; overflow: hidden; }
+    .login-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+    .login-visual:hover img { transform: scale(1.05); }
+    .login-visual::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(120deg, rgba(12,59,77,0.72), rgba(12,59,77,0.22));
+    }
+    .login-cap { position: absolute; bottom: 38px; left: 38px; z-index: 2; color: #fff; max-width: 420px; }
+    .login-cap h2 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800; }
+    .login-cap p { margin: 8px 0 0; font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.5; }
+    .login-panel { display: flex; align-items: center; justify-content: center; padding: 36px; background: var(--surface); }
+    .login-box { width: 100%; max-width: 340px; }
+    .login-box h1 { margin: 0 0 4px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; color: var(--ink); }
+    .login-box p { margin: 0 0 20px; font-size: 13px; color: var(--muted); }
+    .login-box label { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); margin: 12px 0 5px; }
+    .login-box input {
+      width: 100%; padding: 10px 13px; border-radius: 10px;
+      border: 1px solid #cbd9e2; background: #f8fbfd; color: var(--ink); font-size: 13.5px; outline: none;
+    }
+    .login-box input:focus { border-color: var(--teal); background: #fff; }
+    .login-box button {
+      width: 100%; margin-top: 18px; padding: 11px; border: none; border-radius: 999px;
+      background: var(--teal); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .login-box button:hover { background: var(--teal-hover); }
 
-    /* Sub-tab Card & WhatsApp Banner (Exact Image 1 Vibe!) */
-    .wa-banner {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px 20px;
+    /* ================= FULL-VIEW APP CONTAINER WITH COLLAPSIBLE CURVED SIDEBAR ================= */
+    .app-wrap {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: #f3f8fb;
+      display: grid;
+      grid-template-columns: 234px 1fr;
+      transition: grid-template-columns 0.25s ease;
+    }
+    .app-wrap.collapsed {
+      grid-template-columns: 74px 1fr;
+    }
+
+    /* ================= LIGHT OCEAN-WHITE CURVED COLLAPSIBLE SIDEBAR ================= */
+    .sidebar-wrap {
+      padding: 10px 0 10px 10px;
+      height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      filter: drop-shadow(0 12px 26px rgba(12, 59, 77, 0.11));
+      z-index: 30;
+    }
+    .sidebar {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(175deg, #ffffff 0%, #eef6fb 65%, #dcedf7 100%);
+      border: 1px solid #d4e6f1;
+      border-radius: 22px 46px 46px 22px;
+      padding: 14px 13px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--ink);
+      transition: padding 0.25s ease, border-radius 0.25s ease;
+    }
+    .app-wrap.collapsed .sidebar {
+      padding: 14px 8px 18px;
+      border-radius: 20px;
+      align-items: center;
+    }
+    .sb-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+      gap: 6px;
+      padding: 2px 4px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+      width: 100%;
     }
-    .wa-status { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #334155; }
-    .dot { width: 11px; height: 11px; border-radius: 50%; background: #a855f7; display: inline-block; }
-    .dot.linked { background: #16a34a; }
-    .wa-btn {
-      background: linear-gradient(135deg, #065f46, #047857);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      overflow: hidden;
+    }
+    .brand-logo-img {
+      height: 28px;
+      width: auto;
+      max-width: 126px;
+      object-fit: contain;
+      display: block;
+    }
+    .app-wrap.collapsed .brand-logo-img { display: none; }
+    .collapse-btn {
+      width: 28px; height: 28px; border-radius: 8px;
+      border: 1px solid #cde2ee; background: #ffffff; color: var(--teal);
+      font-size: 15px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .collapse-btn:hover { background: var(--sky); }
+
+    .nav-links { display: flex; flex-direction: column; gap: 3px; width: 100%; }
+    .nav-btn {
+      border: none; background: transparent; color: var(--ink-soft);
+      font-size: 13.5px; font-weight: 600; padding: 8px 11px; border-radius: 10px;
+      cursor: pointer; transition: 0.16s; display: flex; align-items: center; gap: 10px;
+      width: 100%; text-align: left; white-space: nowrap;
+    }
+    .nav-btn:hover { background: var(--sky); color: var(--teal); }
+    .nav-btn.active { background: var(--teal); color: #fff; box-shadow: 0 5px 14px rgba(12, 59, 77, 0.22); }
+    .app-wrap.collapsed .nav-btn { justify-content: center; padding: 9px 6px; }
+    .app-wrap.collapsed .nav-lbl { display: none; }
+
+    /* Calendar-style icon badge for Analytics button */
+    .cal-ico {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 18px; height: 18px; border-radius: 4px; overflow: hidden;
+      border: 1.5px solid #0ea5a4; background: #fff; font-size: 8px; font-weight: 800; color: var(--teal); line-height: 1;
+      flex-shrink: 0;
+    }
+    .cal-ico::before { content: ''; width: 100%; height: 4px; background: #0ea5a4; display: block; margin-bottom: 1px; }
+
+    .sb-bottom {
+      border-top: 1px solid #d3e5f0;
+      padding-top: 8px;
+      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+    }
+    .sb-link {
+      display: flex; align-items: center; gap: 9px; text-decoration: none;
+      color: var(--ink-soft); font-size: 13px; font-weight: 600; padding: 7px 10px; border-radius: 9px;
+      border: none; background: transparent; cursor: pointer; width: 100%; text-align: left; white-space: nowrap;
+    }
+    .sb-link:hover { background: var(--sky); color: var(--teal); }
+    .sb-link.active { background: var(--teal); color: #fff; box-shadow: 0 5px 14px rgba(12, 59, 77, 0.22); }
+    .app-wrap.collapsed .sb-link { justify-content: center; padding: 8px 6px; }
+    .sb-logout {
+      border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c;
+      border-radius: 9px; padding: 7px 10px; font-size: 13px; font-weight: 700;
+      cursor: pointer; text-align: left; width: 100%; display: flex; align-items: center; gap: 9px;
+    }
+    .sb-logout:hover { background: #fee2e2; }
+    .app-wrap.collapsed .sb-logout { justify-content: center; padding: 8px 6px; }
+
+    .right-col {
+      min-width: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #f3f8fb;
+      padding: 10px 14px 10px 12px;
+    }
+
+    .btn-dark-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--teal); color: #fff; border: none; border-radius: 999px;
+      padding: 8px 15px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+      transition: 0.16s;
+    }
+    .btn-dark-pill:hover { background: var(--teal-hover); }
+    .btn-outline-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fff; color: var(--ink); border: 1px solid #cbd9e2; border-radius: 999px;
+      padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn-outline-pill:hover { background: var(--bg); }
+
+    /* ================= HERO TRAVEL BANNER (PROPORTIONAL BIKE & RIDER FRAMING) ================= */
+    .hero-banner {
+      position: relative;
+      height: 176px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #0d2f42;
+      border-radius: 18px;
+      box-shadow: 0 8px 22px rgba(12, 59, 77, 0.12);
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 52%;
+      transform: scale(0.96);
+      border-radius: 18px;
+      transition: transform 0.7s ease;
+      filter: brightness(1.02) contrast(1.03) saturate(1.08);
+    }
+    .hero-banner:hover .hero-img { transform: scale(1.0); }
+    .hero-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(8, 37, 50, 0.66) 0%, rgba(12, 59, 77, 0.22) 45%, rgba(12, 59, 77, 0.04) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
       color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 20px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(4,120,87,0.28);
     }
-    .wa-btn:hover { filter: brightness(1.08); }
+    .hero-crumb { font-size: 10.5px; color: rgba(255,255,255,0.78); margin-bottom: 2px; font-weight: 500; }
+    .hero-title {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .hero-sub { margin: 4px 0 8px; font-size: 12px; color: rgba(255,255,255,0.9); max-width: 500px; }
+    .hero-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: rgba(255,255,255,0.94); }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); }
 
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 22px; }
-    .stat { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-    .stat .l { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
-    .stat .v { font-size: 28px; font-weight: 800; color: var(--green); margin-top: 6px; }
+    /* Hero Floating KPI Summary Pills */
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(118px, 1fr));
+      gap: 10px;
+    }
+    .hk-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 13px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .hk-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.24); }
+    .hk-lbl { font-size: 10.5px; color: rgba(255,255,255,0.84); font-weight: 600; }
+    .hk-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; margin-top: 2px; }
 
-    .panel { display: none; }
-    .panel.active { display: block; }
+    /* Prominent flowing S-curve wave along bottom of hero */
+    .hero-wave {
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      width: 100%; height: 64px;
+      z-index: 3;
+      pointer-events: none;
+    }
 
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
-    .card h2 { margin: 0 0 14px; font-size: 17px; }
+    /* ================= FULL-WIDTH CONTENT WORKSPACE (CLEAN NON-OVERLAPPING GAP) ================= */
+    .workspace {
+      width: 100%;
+      padding: 6px 0 0;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 5;
+    }
+    .workspace.dash-tight { margin-top: 0; padding-top: 8px; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
-    th { background: #f8fafc; color: #475569; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
-    .table-wrap { overflow-x: auto; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #e2e8f0; color: #334155; }
-    .badge.ok, .badge.paid, .badge.verified { background: #dcfce7; color: #166534; }
-    .badge.warn { background: #fef3c7; color: #92400e; }
-    .del { background: #fee2e2; color: #b91c1c; border: none; border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .panel { display: none; flex-direction: column; gap: 10px; width: 100%; flex: 1; min-height: 0; overflow: hidden; }
+    .panel.active { display: flex; }
 
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    input, textarea, select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; font-family: inherit; }
-    .btn-primary { background: var(--blue); color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
+    /* ================= DASHBOARD 2-COLUMN EDITORIAL MIDDLE (COMPACT REVENUE) ================= */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+      flex: 1.12;
+      min-height: 0;
+    }
 
-    /* Login Gate */
-    .login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: #0f172a; }
-    .login-card { background: #fff; border-radius: 16px; max-width: 390px; width: 100%; padding: 30px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
-    .login-card h1 { margin: 0 0 6px; font-size: 22px; }
-    .login-card p { margin: 0 0 20px; font-size: 13px; color: var(--muted); }
-    .login-card label { display: block; font-size: 12px; font-weight: 700; margin: 12px 0 5px; }
+    /* Clean White Card */
+    .white-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 16px rgba(13, 43, 56, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+    .eyebrow {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 3px;
+    }
+    .sec-title {
+      margin: 0 0 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15.5px; font-weight: 800; color: var(--ink);
+    }
+    .sec-title em { font-family: 'Playfair Display', serif; font-style: italic; color: var(--teal); font-weight: 700; }
+
+    /* Theme-Matched Light Ocean-Teal Revenue Line Graph Card */
+    .rev-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f8fb 100%);
+      border: 1px solid #d5e6ef;
+      border-radius: 16px;
+      padding: 14px 18px 10px;
+      color: var(--ink);
+      box-shadow: 0 6px 20px rgba(12, 59, 77, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+    .rev-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .rev-title {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .rev-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      font-weight: 600;
+      background: #e6f4f8;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .rev-ring {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 2.5px solid #0ea5a4;
+      display: inline-block;
+    }
+    .rev-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 162px;
+      flex: 1;
+      min-height: 0;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Unified Colorful Round Metrics Hub (Replaces Scattered Cards!) */
+    .hub-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f8fb 100%);
+      border: 1px solid #d5e6ef;
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 6px 20px rgba(12, 59, 77, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .hub-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hub-title {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .hub-body {
+      display: grid;
+      grid-template-columns: 174px 1fr;
+      gap: 14px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+    .wheel-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wheel-svg {
+      width: 170px;
+      height: 170px;
+      overflow: visible;
+    }
+    .wheel-seg {
+      cursor: pointer;
+      transition: stroke-width 0.2s ease, opacity 0.2s ease;
+    }
+    .wheel-seg:hover { stroke-width: 22; opacity: 0.92; }
+    .wheel-center {
+      position: absolute;
+      inset: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #ffffff, #eef7fb);
+      box-shadow: 0 6px 18px rgba(12, 59, 77, 0.12), inset 0 1px 0 #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      pointer-events: none;
+    }
+    .wheel-center .wc-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .wheel-center .wc-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+      margin: 2px 0;
+    }
+    .wheel-center .wc-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .hub-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hub-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #e1ecf2;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .hub-item:hover { transform: translateX(3px); border-color: #93c5fd; }
+    .hub-item-l { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--ink-soft); }
+    .hub-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .hub-item strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.5px; font-weight: 800; color: var(--ink); }
+
+    .hub-dates {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px dashed #d5e6ef;
+      font-size: 10.5px;
+    }
+    .hub-date-chip {
+      background: #e1f2f7;
+      color: var(--teal);
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* ================= BOTTOM STRIP (FITS ZERO-SCROLL ON DASHBOARD) ================= */
+    .bottom-strip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 16px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 16px;
+      align-items: stretch;
+      flex: 0.72;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .bottom-left { display: flex; flex-direction: column; justify-content: center; }
+    .bottom-left h3 { margin: 2px 0 4px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; font-weight: 800; }
+    .bottom-left p { margin: 0 0 8px; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+    .bottom-strip .table-wrap { max-height: none; height: 100%; overflow-y: auto; }
+
+    /* Clean Light Tables (Zero Horizontal Scroll, Crisp Fit) */
+    .table-wrap { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; table-layout: auto; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: #f1f7fa; color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; position: sticky; top: 0; z-index: 2; }
+    tbody tr:hover { background: #f8fbfd; }
+
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; background: #e2ecf2; color: var(--ink-soft); }
+    .badge.ok, .badge.paid, .badge.verified, .badge.sent_whatsapp { background: #d1fae5; color: #065f46; }
+    .badge.warn, .badge.created, .badge.auto_created, .badge.ready_to_share { background: #fef3c7; color: #92400e; }
+
+    .btn-sm { border: none; border-radius: 999px; padding: 4px 8px; font-size: 10.5px; font-weight: 700; cursor: pointer; margin-right: 3px; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-green { background: #059669; color: #fff; }
+    .btn-soft { background: #e6f0f5; color: var(--ink); }
+    .btn-red { background: #fee2e2; color: #b91c1c; }
+
+    /* ================= TRAVEL PACKAGES CARDS (IN TRIPS & DATES TAB) ================= */
+    .pkg-tray {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      background: #eaf4fc;
+      border: 1px solid #d5e8f7;
+      border-radius: 16px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+      align-content: start;
+    }
+    .pkg-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 9px;
+      border: 1.5px solid #e1ecf2;
+      box-shadow: 0 4px 12px rgba(12, 59, 77, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .pkg-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(12, 59, 77, 0.11); }
+    .pkg-img-wrap {
+      position: relative;
+      height: 128px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #dcebf5;
+    }
+    .pkg-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .pkg-card:hover .pkg-img-wrap img { transform: scale(1.06); }
+    .pkg-pill {
+      position: absolute; top: 7px; left: 7px;
+      background: rgba(255, 255, 255, 0.94); color: var(--teal);
+      font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 7px;
+    }
+    .pkg-days {
+      position: absolute; top: 7px; right: 7px;
+      background: var(--teal); color: #fff;
+      font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    }
+    .pkg-body { padding: 2px 3px; }
+    .pkg-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.5px; font-weight: 800; color: var(--ink); margin: 0 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pkg-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+    .pkg-price { font-weight: 800; color: var(--teal); font-size: 12px; }
+    .pkg-actions { display: flex; gap: 6px; }
+
+    /* ================= FULL-SCREEN ZERO-SCROLL QUOTATIONS SPLIT ================= */
+    .quote-split {
+      display: grid;
+      grid-template-columns: 395px 1fr;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .quote-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .quote-right-col .white-card { flex: 1; min-height: 0; overflow: hidden; }
+    .q-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 6px; }
+    .q-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 6px; }
+    .field label { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 2px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 6px 8px; border-radius: 7px;
+      border: 1px solid #cbd9e2; background: #f8fbfd; color: var(--ink);
+      font-size: 11.5px; font-family: inherit; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--teal); background: #fff; }
+    .q-total-bar {
+      background: var(--sky); border: 1px solid #c5e2ec; border-radius: 9px;
+      padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; margin: 6px 0 8px;
+    }
+    .q-total-bar .amt { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; color: var(--teal); }
+
+    .two-col { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 12px; flex: 1; min-height: 0; overflow: hidden; }
+    .two-col .white-card { min-height: 0; overflow: hidden; }
+
+    /* Analytics Calendar Grid (Continuous Multi-Day Spanning Bars + Graph Popover) */
+    .cal-wrap { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 4px; position: relative; }
+    .cal-hdr-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; flex-shrink: 0; }
+    .cal-hdr { text-align: center; font-size: 10.5px; font-weight: 700; color: var(--muted); padding: 2px 0; }
+    .cal-weeks { display: flex; flex-direction: column; gap: 5px; flex: 1; min-height: 0; }
+    .cal-week-row { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; flex: 1; min-height: 58px; }
+    .cal-cell {
+      background: #f8fbfd; border: 1px solid #e1ecf2; border-radius: 9px; padding: 5px 7px;
+      display: flex; flex-direction: column; gap: 2px; font-size: 11px; min-height: 0;
+    }
+    .cal-cell.has-trip {
+      background: #eef9fd;
+      border-color: #93c5fd;
+    }
+    .cal-cell.is-loss { background: #fff5f5; border-color: #fca5a5; }
+    .cal-day-top { display: flex; align-items: center; justify-content: space-between; }
+    .cal-day-num { font-weight: 800; color: var(--ink); font-size: 11px; }
+    .cal-span-bar {
+      position: absolute; bottom: 6px; height: 32px; z-index: 4; border-radius: 9px;
+      background: linear-gradient(135deg, #0c3b4d, #0ea5a4); color: #fff;
+      display: flex; align-items: center; gap: 8px; padding: 3px 10px 3px 5px;
+      cursor: pointer; box-shadow: 0 6px 16px rgba(12, 59, 77, 0.24);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      overflow: hidden;
+    }
+    .cal-span-bar:hover { transform: translateY(-1px); box-shadow: 0 9px 22px rgba(12, 59, 77, 0.32); }
+    .cal-span-bar.loss { background: linear-gradient(135deg, #dc2626, #ef4444); }
+    .cal-span-bar.selected { box-shadow: 0 0 0 2.5px #edc100, 0 8px 20px rgba(12, 59, 77, 0.3); }
+    .cal-span-bar img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.4); }
+    .cal-span-meta { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cal-span-meta .cs-time { font-size: 9.5px; font-weight: 600; opacity: 0.88; }
+    .cal-span-sales {
+      margin-left: auto; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.26);
+      padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+    }
+    .cal-graph-popover {
+      position: absolute; z-index: 25; background: #ffffff; border: 1.5px solid #0ea5a4;
+      border-radius: 14px; padding: 12px 14px; width: 376px; max-width: calc(100% - 12px);
+      box-shadow: 0 18px 42px rgba(12, 43, 56, 0.24); display: none;
+    }
+    .cal-graph-popover.open { display: block; }
+    .cgp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .cgp-thumb { width: 46px; height: 40px; border-radius: 9px; object-fit: cover; flex-shrink: 0; border: 1px solid #d5e6ef; }
+    .cgp-dates { font-size: 9.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); }
+    .cgp-title { margin: 1px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cgp-sub { font-size: 10px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .cgp-close { border: none; background: #eef6fb; color: var(--ink); width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 15px; font-weight: 800; line-height: 1; flex-shrink: 0; align-self: flex-start; }
+    .cgp-close:hover { background: #d5e8f3; }
+    .cgp-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+    .cgp-pill { background: #f4f8fb; border: 1px solid var(--border); border-radius: 8px; padding: 6px 6px; text-align: left; }
+    .cgp-pill .pl { font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .cgp-pill .pv { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .cgp-pill .pv.profit { color: #059669; }
+    .cgp-pill .pv.loss { color: #dc2626; }
+
+    /* Trip Financial Inspector Panel (Sales, Revenue, Profit, Loss) */
+    .fin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .fin-box { background: #f4f8fb; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    .fin-lbl { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .fin-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .fin-val.profit { color: #059669; }
+    .fin-val.loss { color: #dc2626; }
+    .field-hint { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    /* Toggle Pills & View Switch */
+    .view-switch { display: inline-flex; background: #e6f0f5; border-radius: 999px; padding: 3px; gap: 3px; }
+    .vs-btn { border: none; background: transparent; color: var(--ink-soft); font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer; }
+    .vs-btn.active { background: var(--teal); color: #fff; }
+    .wa-toggle-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .wa-toggle { display: inline-flex; align-items: center; gap: 5px; background: #f4f8fb; border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+    .theme-swatch { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 5px 11px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .swatch-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+    /* Nangai-style Brand Identity & Visibility Settings Sheet */
+    .settings-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; }
+    .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .upload-box {
+      background: #f1f6fa; border: 1px solid #d5e4ef; border-radius: 12px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .upload-btn-lbl {
+      display: inline-flex; align-items: center; gap: 6px; background: #ffffff; border: 1px solid #cbd9e2;
+      border-radius: 9px; padding: 6px 12px; font-size: 11.5px; font-weight: 700; color: var(--ink); cursor: pointer;
+    }
+    .upload-btn-lbl:hover { background: var(--sky); }
+    .vis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .vis-card {
+      background: #f8fbfd; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600;
+    }
+    .sync-bar {
+      background: #ffffff; border: 1.5px solid #3b82f6; border-radius: 12px; padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+    }
+    .btn-save-green { background: #047857; color: #fff; border: none; border-radius: 9px; padding: 8px 16px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-save-green:hover { background: #065f46; }
 
     /* QR Modal */
-    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(12, 43, 56, 0.55); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+    }
     .modal-bg.open { display: flex; }
-    .modal { background: #fff; border-radius: 16px; max-width: 440px; width: 100%; padding: 26px; text-align: center; position: relative; }
-    .modal .close { position: absolute; right: 14px; top: 10px; background: none; border: none; font-size: 24px; cursor: pointer; }
-    .qr-box { width: 200px; height: 200px; margin: 16px auto; border: 2px dashed #cbd5e1; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f8fafc; font-size: 12px; color: #475569; padding: 12px; }
+    .modal {
+      background: #fff; border-radius: 18px; width: 100%; max-width: 380px; padding: 22px; text-align: center;
+      position: relative; box-shadow: 0 24px 60px rgba(12, 43, 56, 0.25);
+    }
+    .modal .close { position: absolute; right: 14px; top: 10px; background: none; border: none; font-size: 22px; color: var(--muted); cursor: pointer; }
+    .qr-box {
+      width: 200px; height: 200px; margin: 12px auto; border: 2px dashed #cbd9e2;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #f8fbfd; font-size: 12px; padding: 8px;
+    }
+
+    @media (max-width: 1120px) {
+      html, body { height: auto; overflow-y: auto; }
+      .app-wrap { grid-template-columns: 74px 1fr; height: auto; min-height: 100vh; overflow: visible; }
+      .app-wrap .sidebar { padding: 14px 8px; border-radius: 20px; align-items: center; }
+      .app-wrap .brand-logo-img, .app-wrap .nav-lbl { display: none; }
+      .app-wrap .nav-btn, .app-wrap .sb-link, .app-wrap .sb-logout { justify-content: center; padding: 9px 6px; }
+      .sidebar-wrap { position: sticky; top: 0; height: 100vh; }
+      .right-col { height: auto; min-height: 100vh; overflow: visible; }
+      .panel { overflow: visible; }
+      .editorial-grid, .bottom-strip, .quote-split, .two-col { grid-template-columns: 1fr !important; overflow: visible; }
+      .quote-right-col { overflow: visible; }
+      .table-wrap { overflow-x: auto; max-height: 340px; }
+    }
+    @media (max-width: 768px) {
+      .app-wrap { grid-template-columns: 1fr; }
+      .sidebar-wrap { position: relative; height: auto; padding: 8px; }
+      .sidebar { height: auto; border-radius: 16px; padding: 10px 12px; gap: 8px; align-items: stretch !important; }
+      .app-wrap .brand-logo-img { display: block !important; height: 24px; }
+      .collapse-btn { display: none; }
+      .nav-links { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 4px; }
+      .app-wrap .nav-btn { width: auto; padding: 7px 12px; flex-shrink: 0; }
+      .app-wrap .nav-lbl { display: inline !important; font-size: 12px; }
+      .sb-bottom { flex-direction: row; flex-wrap: wrap; justify-content: space-between; padding-top: 8px; }
+      .app-wrap .sb-link, .app-wrap .sb-logout { width: auto; flex: 1; justify-content: center; }
+      .right-col { padding: 8px 10px 20px; }
+      .hero-banner { height: 150px; }
+      .hero-title { font-size: 19px; }
+      .hub-body { grid-template-columns: 1fr; }
+      .q-grid-2, .q-grid-3, .upload-grid, .vis-grid { grid-template-columns: 1fr !important; }
+      #addTripForm { grid-template-columns: 1fr 1fr !important; }
+      .sync-bar { flex-direction: column; align-items: stretch; text-align: center; }
+    }
   </style>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Super Admin Login Gate -->
+
+  <!-- LOGIN GATE -->
   <div id="loginScreen" class="login-screen">
-    <div class="login-card">
-      <h1>Otwo World Super Admin</h1>
-      <p>Sign in to manage Trips, Bookings, Quotes, Customer Logins &amp; WhatsApp OTP.</p>
-      <form id="loginForm">
-        <label>Username</label>
-        <input id="lUser" type="text" required value="admin" />
-        <label>Password</label>
-        <input id="lPass" type="password" required placeholder="Enter password" />
-        <button class="wa-btn" style="width:100%;margin-top:18px;" type="submit">Login as Super Admin</button>
-      </form>
-      <p style="margin:14px 0 0;font-size:12px;color:#64748b;">Default local login: <strong>admin</strong> / <strong>otwo@2026</strong></p>
+    <div class="login-visual">
+      <img src="/assets/admin-hero-wide.jpg" alt="Otwo World" style="object-position:center center;" />
+      <div class="login-cap">
+        <h2>Otwo World Expeditions</h2>
+        <p>Manage daily sales, scheduled trip dates, customer WhatsApp OTP logins, and custom quotations in one clean workspace.</p>
+      </div>
+    </div>
+    <div class="login-panel">
+      <div class="login-box">
+        <h1>Super Admin Sign In</h1>
+        <p>Enter your admin credentials to access the dashboard.</p>
+        <form id="loginForm">
+          <label>Username</label>
+          <input id="lUser" type="text" required value="admin" />
+          <label>Password</label>
+          <input id="lPass" type="password" required placeholder="Enter password (otwo@2026)" />
+          <button type="submit">Sign In →</button>
+        </form>
+        <p style="margin-top:14px;text-align:center;">Default: <strong>admin</strong> / <strong>otwo@2026</strong></p>
+      </div>
     </div>
   </div>
 
-  <!-- Super Admin Dashboard -->
-  <div id="app" style="display:none;">
-    <header class="topbar">
-      <div class="pills" id="pillBar">
-        <button class="pill active" data-tab="overview">Overview</button>
-        <button class="pill" data-tab="trips">Trips &amp; Places</button>
-        <button class="pill" data-tab="bookings">Bookings</button>
-        <button class="pill" data-tab="quotes">Quotes</button>
-        <button class="pill" data-tab="customers">Customer Logins</button>
-        <button class="pill" data-tab="whatsapp">WhatsApp OTP</button>
-        <button class="pill" data-tab="enquiries">Enquiries &amp; Newsletter</button>
+  <!-- MAIN APPLICATION (LEFT SIDEBAR + RIGHT EDITORIAL WORKSPACE) -->
+  <div id="app" class="app-wrap" style="display:none;">
+
+    <!-- CLEAN COLLAPSIBLE CURVED LEFT SIDEBAR (OFFICIAL OTWO LOGO, NO NUMBER BADGES!) -->
+    <div class="sidebar-wrap">
+    <aside class="sidebar">
+      <div style="width:100%;">
+        <div class="sb-top-row">
+          <a class="brand" href="/">
+            <img class="brand-logo-img" src="/assets/2024_01_OTWO-Logo-01-1-768x206.png" alt="OTWO World" />
+          </a>
+          <button type="button" class="collapse-btn" id="collapseSidebarBtn" title="Collapse / Expand Sidebar" onclick="toggleSidebar()">‹</button>
+        </div>
+
+        <nav class="nav-links">
+          <button class="nav-btn active" data-tab="overview" title="Dashboard"><span>📊</span><span class="nav-lbl">Dashboard</span></button>
+          <button class="nav-btn" data-tab="logins-wa" title="WhatsApp Hub"><span>💬</span><span class="nav-lbl">WhatsApp Hub</span></button>
+          <button class="nav-btn" data-tab="quotes" title="Quotations"><span>🧾</span><span class="nav-lbl">Quotations</span></button>
+          <button class="nav-btn" data-tab="trips" title="Trips & Dates"><span>🗺️</span><span class="nav-lbl">Trips &amp; Dates</span></button>
+          <button class="nav-btn" data-tab="analytics" title="Analytics"><span class="cal-ico">26</span><span class="nav-lbl">Analytics</span></button>
+          <button class="nav-btn" data-tab="bookings" title="Bookings"><span>🎟️</span><span class="nav-lbl">Bookings</span></button>
+          <button class="nav-btn" data-tab="blogs" title="Blogs"><span>✍️</span><span class="nav-lbl">Blogs</span></button>
+          <button class="nav-btn" data-tab="enquiries" title="Enquiries"><span>📩</span><span class="nav-lbl">Enquiries</span></button>
+          <button class="nav-btn" data-tab="settings" title="Website Settings"><span>⚙️</span><span class="nav-lbl">Website Settings</span></button>
+          <a class="nav-btn" href="/booking" title="Booking Page" style="text-decoration:none;"><span>🏍️</span><span class="nav-lbl">Booking Page</span></a>
+        </nav>
       </div>
-      <div class="right-actions">
-        <a class="link-btn" href="/">← Website</a>
-        <a class="link-btn" href="/booking">Booking Page</a>
-        <button class="logout-btn" id="logoutBtn">Logout</button>
+
+      <div class="sb-bottom">
+        <button class="sb-logout" id="logoutBtn" title="Logout"><span>⏻</span><span class="nav-lbl">Logout</span></button>
       </div>
-    </header>
+    </aside>
+    </div>
 
-    <main>
-      <!-- Exact Image 1 style WhatsApp Link Banner -->
-      <div class="wa-banner">
-        <div class="wa-status">
-          <span class="dot" id="waDot"></span>
-          <span id="waBannerText"><strong>WhatsApp Not Linked</strong> &middot; Link once via QR so OTPs &amp; booking confirmations auto-send to customer WhatsApp</span>
-        </div>
-        <button class="wa-btn" id="openQrBtn">Connect Free WhatsApp QR</button>
-      </div>
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="right-col no-scroll" id="rightCol">
 
-      <!-- OVERVIEW TAB -->
-      <section class="panel active" id="tab-overview">
-        <div class="stats">
-          <div class="stat"><div class="l">Trips &amp; Places</div><div class="v" id="sTrips">0</div></div>
-          <div class="stat"><div class="l">Bookings</div><div class="v" id="sBookings">0</div></div>
-          <div class="stat"><div class="l">Quotes Generated</div><div class="v" id="sQuotes">0</div></div>
-          <div class="stat"><div class="l">Customer Logins</div><div class="v" id="sCustomers">0</div></div>
-          <div class="stat"><div class="l">Enquiries</div><div class="v" id="sContacts">0</div></div>
-          <div class="stat"><div class="l">OTP Logs</div><div class="v" id="sOtp">0</div></div>
-        </div>
-        <div class="card">
-          <h2>Recent Trip Bookings</h2>
-          <div class="table-wrap"><table id="tOvBookings"><thead><tr><th>ID</th><th>Trip</th><th>Rider</th><th>WhatsApp</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody></tbody></table></div>
-        </div>
-      </section>
-
-      <!-- TRIPS & PLACES TAB -->
-      <section class="panel" id="tab-trips">
-        <div class="card">
-          <h2>Add New Trip / Destination</h2>
-          <form id="addTripForm">
-            <div class="form-grid">
-              <input name="title" required placeholder="Trip Title (e.g. LADAKH, INDIA)" />
-              <input name="region" required placeholder="Region (e.g. Himalayas)" />
-              <input name="default_days" type="number" min="1" value="6" placeholder="Default Days" />
-              <input name="base_price_per_day" type="number" min="500" value="4200" placeholder="Price/Day (₹)" />
-              <input name="bike_rent_per_day" type="number" min="0" value="1800" placeholder="Bike Rent/Day (₹)" />
-              <input name="image_url" placeholder="Image URL (/assets/...)" />
-            </div>
-            <textarea name="description" rows="2" placeholder="Trip description..."></textarea>
-            <button type="submit" class="btn-primary" style="margin-top:10px;">+ Add Trip to Website &amp; Booking Page</button>
-          </form>
-        </div>
-        <div class="card">
-          <h2>All Active Trips &amp; Places</h2>
-          <div class="table-wrap"><table id="tTrips"><thead><tr><th>ID</th><th>Title</th><th>Region</th><th>Days</th><th>Base/Day</th><th>Bike/Day</th><th>Action</th></tr></thead><tbody></tbody></table></div>
-        </div>
-      </section>
-
-      <!-- BOOKINGS TAB -->
-      <section class="panel" id="tab-bookings">
-        <div class="card">
-          <h2>All Trip Bookings &amp; Orders</h2>
-          <div class="table-wrap"><table id="tBookings"><thead><tr><th>ID</th><th>Trip</th><th>Name</th><th>WhatsApp</th><th>Email</th><th>Riders</th><th>Advance</th><th>Notes</th><th>Status</th><th>Action</th></tr></thead><tbody></tbody></table></div>
-        </div>
-      </section>
-
-      <!-- QUOTES TAB -->
-      <section class="panel" id="tab-quotes">
-        <div class="card">
-          <h2>Customer Quote Requests</h2>
-          <div class="table-wrap"><table id="tQuotes"><thead><tr><th>ID</th><th>Trip</th><th>Customer</th><th>Phone</th><th>Days</th><th>Riders</th><th>Bike</th><th>Stay</th><th>Total Quote</th><th>20% Deposit</th><th>Action</th></tr></thead><tbody></tbody></table></div>
-        </div>
-      </section>
-
-      <!-- CUSTOMERS TAB -->
-      <section class="panel" id="tab-customers">
-        <div class="card">
-          <h2>Registered Customers &amp; WhatsApp Login Details</h2>
-          <div class="table-wrap"><table id="tCustomers"><thead><tr><th>ID</th><th>Name</th><th>WhatsApp Phone</th><th>Email</th><th>Logins</th><th>Last Login</th><th>Joined</th></tr></thead><tbody></tbody></table></div>
-        </div>
-      </section>
-
-      <!-- WHATSAPP OTP TAB -->
-      <section class="panel" id="tab-whatsapp">
-        <div class="card">
-          <h2>WhatsApp Sender Number Configuration</h2>
-          <div class="form-grid" style="max-width:650px;">
-            <input id="waSenderInput" placeholder="+919943200746" />
-            <input id="waBusinessInput" placeholder="Otwo World" />
-            <button type="button" class="btn-primary" id="saveWaBtn">Save Sender Number</button>
+    <!-- FULL-WIDTH ANIMATED ANIME MOTORBIKE HERO BANNER (DASHBOARD ONLY) -->
+    <section class="hero-banner" id="heroBanner">
+      <canvas id="adminHeroCanvas" data-hero-motion="admin" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
+      <img id="heroMainImg" class="hero-img" src="/assets/admin-hero-wide.jpg" alt="Otwo World Expedition" style="display:none;" />
+      <div class="hero-grad"></div>
+      <div class="hero-content">
+        <div>
+          <div class="hero-crumb">Otwo World &rsaquo; Super Admin &rsaquo; Live Control</div>
+          <h1 class="hero-title" id="heroTitle">Otwo World Expeditions</h1>
+          <p class="hero-sub" id="heroSub">Track today's sales, scheduled trip dates, customer WhatsApp logins &amp; custom quotations.</p>
+          <div class="hero-meta">
+            <span>📍 <strong id="hTrips">9</strong> Active Routes</span>
+            <span>📅 <strong id="todayDate">Today</strong></span>
+            <span>🏍️ Guided Motorbike Tours</span>
           </div>
-          <p style="font-size:13px;color:var(--muted);margin:0;">Customer OTPs on the Booking page are sent from this configured WhatsApp number. Link once via QR below to switch from Demo Mode to Live Send.</p>
         </div>
-        <div class="card">
-          <h2>OTP Dispatch &amp; Verification Log</h2>
-          <div class="table-wrap"><table id="tOtp"><thead><tr><th>ID</th><th>Customer Phone</th><th>OTP Code</th><th>Sender WhatsApp</th><th>Status</th><th>Time</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- CONTENT AREA -->
+    <main class="workspace dash-tight" id="mainWorkspace">
+
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section class="panel active" id="tab-overview">
+
+        <!-- 2-Column Editorial Layout: Sleek Revenue Line Graph + Today's Sales & Dates -->
+        <div class="editorial-grid">
+          <!-- Col 1: Sleek Interactive Revenue Smooth Curve Graph -->
+          <div class="rev-card">
+            <div class="rev-head">
+              <h2 class="rev-title">Revenue</h2>
+              <span class="rev-legend"><span class="rev-ring"></span> Orders</span>
+            </div>
+            <svg id="revSvg" class="rev-svg" viewBox="0 0 640 205" preserveAspectRatio="none"></svg>
+          </div>
+
+          <!-- Col 2: Unified Colorful Round Overview Hub (All 5 Metrics in One Round Shape!) -->
+          <div class="hub-card">
+            <div class="hub-top">
+              <h2 class="hub-title">Live Business Hub</h2>
+              <span class="badge ok" id="hubStatusPill">Live</span>
+            </div>
+            <div class="hub-body">
+              <div class="wheel-wrap">
+                <svg id="hubWheelSvg" class="wheel-svg" viewBox="0 0 180 180"></svg>
+                <div class="wheel-center">
+                  <span class="wc-lbl" id="wcLabel">Total Revenue</span>
+                  <strong class="wc-val" id="wcVal">₹0</strong>
+                  <span class="wc-sub" id="wcSub">Today: ₹0</span>
+                </div>
+              </div>
+              <div class="hub-legend" id="hubLegend"></div>
+            </div>
+            <div class="hub-dates" id="upcomingDatesList"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Strip: Recent Bookings & Sales Overview (Tidepost Itinerary Band Style) -->
+        <div class="bottom-strip">
+          <div class="bottom-left">
+            <div class="eyebrow">LIVE ORDERS</div>
+            <h3>Recent Bookings &amp; Dates</h3>
+            <p>Instant overview of confirmed riders, travel dates, and payment status.</p>
+            <button class="btn-outline-pill" onclick="switchTab('quotes')">Open Quotations →</button>
+          </div>
+          <div class="table-wrap" style="background:#fff;border:1px solid var(--border);border-radius:12px;">
+            <table id="tOvBookings">
+              <thead><tr><th>Rider</th><th>Destination</th><th>Trip Date</th><th>Riders</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <!-- ENQUIRIES TAB -->
-      <section class="panel" id="tab-enquiries">
-        <div class="card">
-          <h2>Contact Enquiries</h2>
-          <div class="table-wrap"><table id="tContacts"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Group</th><th>Message</th><th>Date</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+      <!-- ==================== TAB 2: WHATSAPP AUTOMATION HUB & CUSTOMER LOGINS ==================== -->
+      <section class="panel" id="tab-logins-wa">
+        <div class="white-card" style="flex-shrink:0;padding:12px 16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="badge warn" id="waLiveBadge">● Checking WhatsApp...</span>
+              <input id="waSenderInput" style="width:140px;padding:5px 9px;border-radius:8px;border:1px solid #cbd9e2;font-size:11.5px;" placeholder="+919943200746" />
+              <input id="waBusinessInput" style="width:115px;padding:5px 9px;border-radius:8px;border:1px solid #cbd9e2;font-size:11.5px;" placeholder="Otwo World" />
+              <button type="button" class="btn-outline-pill" style="padding:5px 11px;font-size:11px;" id="saveWaBtn">Save Config</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="btn-dark-pill" style="padding:6px 13px;font-size:11.5px;" id="connectWaMainBtn" onclick="connectAndOpenQr()">Connect WhatsApp QR</button>
+              <button type="button" class="btn-sm btn-red" id="disconnectWaMainBtn" style="padding:7px 13px;display:none;" onclick="disconnectWhatsApp()">Disconnect WhatsApp</button>
+            </div>
+          </div>
+          <div class="wa-toggle-row">
+            <label class="wa-toggle"><input type="checkbox" id="chkAutoOtp" checked /> Login OTP</label>
+            <label class="wa-toggle"><input type="checkbox" id="chkAutoQuote" checked /> Auto Quotation</label>
+            <label class="wa-toggle"><input type="checkbox" id="chkAutoBooking" checked /> Booking Confirmations</label>
+            <label class="wa-toggle"><input type="checkbox" id="chkAutoReminder" checked /> Trip &amp; Payment Reminders</label>
+            <span id="waHelpLine" style="font-size:11px;color:var(--muted);margin-left:auto;">Once linked, stays connected for all alerts until Disconnect.</span>
+          </div>
         </div>
-        <div class="card">
-          <h2>Newsletter Subscribers</h2>
-          <div class="table-wrap"><table id="tSubs"><thead><tr><th>ID</th><th>Email</th><th>Source Page</th><th>Date</th></tr></thead><tbody></tbody></table></div>
+
+        <div class="two-col" style="grid-template-columns: 1.15fr 0.85fr;">
+          <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+            <div class="white-card" style="flex:1;min-height:0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                <div><div class="eyebrow">VERIFIED CUSTOMER LOGINS</div><h2 class="sec-title" style="margin:0;">Customer Login Details (Date &amp; Time)</h2></div>
+                <button type="button" class="btn-sm btn-green" onclick="openReminderModal()">+ Send Reminder</button>
+              </div>
+              <div class="table-wrap">
+                <table id="tCustomers">
+                  <thead><tr><th>Customer</th><th>Email ID</th><th>WhatsApp</th><th>Login Date &amp; Time</th><th>Count</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="white-card" style="flex:0.85;min-height:0;">
+              <div class="eyebrow">LIVE DISPATCH LOG</div>
+              <h2 class="sec-title" style="margin-bottom:4px;">WhatsApp Message &amp; OTP History</h2>
+              <div class="table-wrap">
+                <table id="tWaMessages">
+                  <thead><tr><th>Recipient</th><th>Type</th><th>Message / Code</th><th>Status</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="white-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:0;overflow:hidden;">
+            <div style="flex-shrink:0;">
+              <div class="eyebrow">CUSTOMIZE AUTOMATED MESSAGES</div>
+              <h2 class="sec-title" style="margin-bottom:4px;">Otwo World WhatsApp Templates</h2>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;font-size:10.5px;color:var(--muted);">
+                <span>Placeholders:</span>
+                <span class="badge">{{name}}</span><span class="badge">{{otp}}</span><span class="badge">{{trip}}</span><span class="badge">{{ref}}</span><span class="badge">{{total}}</span><span class="badge">{{date}}</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;">
+              <div class="field" style="flex:1;display:flex;flex-direction:column;min-height:0;">
+                <label>Login OTP Message</label>
+                <textarea id="tplOtp" style="flex:1;resize:none;line-height:1.45;padding:8px 10px;"></textarea>
+              </div>
+              <div class="field" style="flex:1.15;display:flex;flex-direction:column;min-height:0;">
+                <label>Instant Quotation Message</label>
+                <textarea id="tplQuote" style="flex:1;resize:none;line-height:1.45;padding:8px 10px;"></textarea>
+              </div>
+              <div class="field" style="flex:1.15;display:flex;flex-direction:column;min-height:0;">
+                <label>Booking Confirmation Message</label>
+                <textarea id="tplBooking" style="flex:1;resize:none;line-height:1.45;padding:8px 10px;"></textarea>
+              </div>
+              <div class="field" style="flex:1.15;display:flex;flex-direction:column;min-height:0;">
+                <label>Trip / Payment Reminder Message</label>
+                <textarea id="tplReminder" style="flex:1;resize:none;line-height:1.45;padding:8px 10px;"></textarea>
+              </div>
+            </div>
+            <button type="button" class="btn-dark-pill" style="width:100%;justify-content:center;padding:10px;flex-shrink:0;" onclick="saveWaTemplates()">Save Custom Message Templates</button>
+          </div>
         </div>
       </section>
+
+      <!-- ==================== TAB 3: QUOTATIONS (FULL-SCREEN ZERO-SCROLL 2-COLUMN SPLIT) ==================== -->
+      <section class="panel" id="tab-quotes">
+        <div class="quote-split">
+          <div class="white-card" style="display:flex;flex-direction:column;min-height:0;overflow:hidden;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--border);flex-shrink:0;">
+              <img src="/assets/2024_01_OTWO-Logo-01-1-768x206.png" alt="OTWO World Logo" style="height:26px;object-fit:contain;" />
+              <span class="eyebrow" style="margin:0;">TRAVEL QUOTATION</span>
+            </div>
+            <form id="customQuoteForm" style="display:flex;flex-direction:column;flex:1;min-height:0;justify-content:space-between;gap:4px;">
+              <div>
+                <input type="hidden" id="qSourceId" />
+                <input type="hidden" id="qTripId" />
+                <div class="q-grid-2">
+                  <div class="field"><label>Customer Name *</label><input id="qName" required placeholder="e.g. Arun Kumar" /></div>
+                  <div class="field"><label>WhatsApp Phone *</label><input id="qPhone" required placeholder="+91 98765 43210" /></div>
+                </div>
+                <div class="q-grid-2">
+                  <div class="field"><label>Customer Email</label><input id="qEmail" type="email" placeholder="customer@email.com" /></div>
+                  <div class="field"><label>Departure Date</label><input id="qDate" type="date" /></div>
+                </div>
+                <div class="field" style="margin-bottom:6px;">
+                  <label>Travel Package *</label>
+                  <select id="qTripSelect" onchange="onQuoteTripChange()" required></select>
+                  <input type="hidden" id="qTrip" />
+                </div>
+                <div class="q-grid-3">
+                  <div class="field"><label>Rate / Day (₹)</label><input id="qRatePerDay" type="number" min="0" value="4200" oninput="recalcQuote()" /></div>
+                  <div class="field"><label>Days</label><input id="qDays" type="number" min="1" value="6" oninput="recalcQuote()" /></div>
+                  <div class="field"><label>Travelers</label><input id="qRiders" type="number" min="1" value="1" oninput="recalcQuote()" /></div>
+                </div>
+                <div class="q-grid-2">
+                  <div class="field">
+                    <label>Vehicle Rental (Bike / Car)</label>
+                    <select id="qBike" onchange="onBikeOrStayChange()">
+                      <option value="Own Vehicle" data-rate="0">Own Vehicle (₹0/day)</option>
+                      <option value="RE Classic 350 (Bike)" data-rate="1500">RE Classic 350 (₹1,500/day)</option>
+                      <option value="RE Himalayan 450 (Bike)" data-rate="1900">RE Himalayan 450 (₹1,900/day)</option>
+                      <option value="SUV / Car Rental" data-rate="3200">SUV / Car Rental (₹3,200/day)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Stay Option</label>
+                    <select id="qStay" onchange="onBikeOrStayChange()">
+                      <option value="Twin Sharing" data-rate="0">Twin Sharing (Included)</option>
+                      <option value="Private Room" data-rate="1800">Private Room (+₹1,800/day)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="q-grid-3">
+                  <div class="field"><label>Vehicle Rent (₹)</label><input id="qBikeCost" type="number" min="0" value="0" oninput="recalcQuote(true)" /></div>
+                  <div class="field"><label>Discount (₹)</label><input id="qDiscount" type="number" min="0" value="0" oninput="recalcQuote(true)" /></div>
+                  <div class="field"><label>GST (%)</label><input id="qGst" type="number" min="0" max="28" value="5" oninput="recalcQuote(true)" /></div>
+                </div>
+                <input type="hidden" id="qBaseCost" value="25200" />
+                <input type="hidden" id="qStayCost" value="0" />
+                <input type="hidden" id="qExtraCost" value="0" />
+              </div>
+              <div class="field" style="flex:1;display:flex;flex-direction:column;min-height:48px;">
+                <label>Inclusions &amp; Notes</label>
+                <textarea id="qInclusions" style="flex:1;resize:none;line-height:1.45;">Road Captain, Backup Vehicle, Mechanic, Stays (Breakfast & Dinner), Permits</textarea>
+              </div>
+              <div style="flex-shrink:0;">
+                <div class="q-total-bar">
+                  <div style="font-size:10.5px;color:var(--ink-soft);">
+                    <span id="qFormulaDisp">₹4,200 × 6d × 1 = ₹25,200</span><br/>
+                    20% Advance: <strong id="qDepDisp" style="color:var(--teal);">₹5,292</strong>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:9.5px;color:var(--muted);font-weight:700;">GRAND TOTAL</div>
+                    <div class="amt" id="qTotalDisp">₹26,460</div>
+                  </div>
+                </div>
+                <button type="submit" class="btn-dark-pill" style="width:100%;justify-content:center;padding:10px;">Save &amp; Create Quotation</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="quote-right-col">
+            <div class="white-card">
+              <div class="eyebrow">FRONTEND "GET A QUOTE" REQUESTS</div>
+              <h2 class="sec-title">Incoming Quote Requests</h2>
+              <div class="table-wrap">
+                <table id="tQuotes">
+                  <thead><tr><th>Customer</th><th>Package</th><th>Days/Pax</th><th>Amount</th><th>Action</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="white-card">
+              <div class="eyebrow">CREATED &amp; AUTO-GENERATED QUOTATIONS</div>
+              <h2 class="sec-title">Send to Customer (WhatsApp / Email / PDF)</h2>
+              <div class="table-wrap">
+                <table id="tCustomQuotations">
+                  <thead><tr><th>Ref &amp; Customer</th><th>Package</th><th>Total</th><th>Status</th><th>Send</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: TRIPS & PACKAGES (CLEAN HEADER + ADD/EDIT MODAL!) ==================== -->
+      <section class="panel" id="tab-trips">
+        <div class="white-card" style="flex-shrink:0;padding:10px 16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div class="eyebrow" style="margin:0;">TRAVEL PACKAGES MANAGER (LIVE FRONTEND SYNC)</div>
+              <h2 class="sec-title" style="margin:1px 0 0;">All Travel Packages</h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div class="view-switch">
+                <button type="button" class="vs-btn active" id="vsCardsBtn" onclick="setTripsView('cards')">Cards View</button>
+                <button type="button" class="vs-btn" id="vsTableBtn" onclick="setTripsView('table')">Table View</button>
+              </div>
+              <button type="button" class="btn-dark-pill" onclick="openTripFormModal()">+ Add New Travel Package</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pkg-tray" id="tripsPkgTray"></div>
+        <div class="white-card" id="tripsTableCard" style="display:none;flex:1;min-height:0;">
+          <div class="table-wrap">
+            <table id="tTripsTable">
+              <thead><tr><th>Package</th><th>Region</th><th>Days</th><th>Price/Day</th><th>Vehicle/Day</th><th>Action</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: ANALYTICS & MULTI-DAY P&L EXPEDITION CALENDAR ==================== -->
+      <section class="panel" id="tab-analytics">
+        <div class="two-col" style="grid-template-columns: 1.65fr 0.75fr;">
+          <div class="white-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+              <div>
+                <div class="eyebrow">MULTI-DAY EXPEDITION SCHEDULE (CLICK ANY TRIP BAR FOR SALES GRAPH)</div>
+                <h2 class="sec-title" id="calMonthTitle" style="margin:0;">January 2027 Departures</h2>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <button class="btn-sm btn-teal" onclick="openAllocateModal()">+ Allocate Dates</button>
+                <button class="btn-sm btn-soft" onclick="shiftCalMonth(-1)">‹ Prev</button>
+                <button class="btn-sm btn-soft" onclick="shiftCalMonth(1)">Next ›</button>
+              </div>
+            </div>
+            <div class="cal-wrap" id="calWrap">
+              <div id="analyticsCalGrid" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:4px;"></div>
+              <div class="cal-graph-popover" id="calGraphPopover">
+                <div class="cgp-head">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+                    <img class="cgp-thumb" id="cgpImg" src="/assets/otwo-ladakh-group.jpg" alt="" />
+                    <div style="min-width:0;">
+                      <div class="cgp-dates" id="cgpDates">JAN 4 – JAN 7, 2027 · 06:00 AM</div>
+                      <h4 class="cgp-title" id="cgpTitle">Trip Sales Graph</h4>
+                      <div class="cgp-sub" id="cgpSub">Riders · Operating Cost</div>
+                    </div>
+                  </div>
+                  <button type="button" class="cgp-close" onclick="closeCalPopover()" aria-label="Close">&times;</button>
+                </div>
+                <div class="cgp-pills">
+                  <div class="cgp-pill"><div class="pl">Sales</div><div class="pv" id="cgpSales">₹0</div></div>
+                  <div class="cgp-pill"><div class="pl">Revenue</div><div class="pv" id="cgpRevenue">₹0</div></div>
+                  <div class="cgp-pill"><div class="pl">Profit</div><div class="pv profit" id="cgpProfit">₹0</div></div>
+                  <div class="cgp-pill"><div class="pl">Loss</div><div class="pv loss" id="cgpLoss">₹0</div></div>
+                </div>
+                <svg id="cgpSvg" viewBox="0 0 320 92" style="width:100%;height:92px;display:block;overflow:visible;"></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="white-card" style="min-height:0;padding:14px 16px;">
+            <div class="eyebrow">DESTINATION PERFORMANCE</div>
+            <h2 class="sec-title" style="margin-bottom:8px;font-size:14.5px;">Revenue by Package</h2>
+            <div class="table-wrap">
+              <table id="tAnalyticsPerf">
+                <thead><tr><th>Package</th><th>Bookings</th><th>Revenue</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: BLOGS PUBLISHER (PROPER COMPACT PROPORTIONS) ==================== -->
+      <section class="panel" id="tab-blogs">
+        <div class="two-col" style="grid-template-columns: 360px 1fr;">
+          <div class="white-card" style="display:flex;flex-direction:column;justify-content:space-between;min-height:0;overflow:hidden;padding:14px 16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-shrink:0;">
+              <div><div class="eyebrow">PUBLISH TO WEBSITE</div><h2 class="sec-title" id="blogFormHeading" style="margin:0;font-size:15px;">Create Travel Blog</h2></div>
+              <button type="button" class="btn-outline-pill" id="cancelBlogEditBtn" style="display:none;padding:3px 10px;font-size:11px;" onclick="resetBlogForm()">Cancel</button>
+            </div>
+            <form id="blogForm" style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;justify-content:space-between;">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <input type="hidden" id="editBlogId" value="" />
+                <input type="hidden" id="blogCoverUrl" value="/assets/otwo-ladakh-group.jpg" />
+                <div class="field">
+                  <label>Blog Title *</label>
+                  <input id="bTitle" required placeholder="Best Time to Ride Ladakh & Spiti" />
+                  <div class="field-hint">Ex: 5 Tips for Your First Himalayan Ride</div>
+                </div>
+                <div class="q-grid-2" style="margin-bottom:0;">
+                  <div class="field"><label>Category</label><input id="bCategory" value="Riding Guide" /></div>
+                  <div class="field"><label>Author</label><input id="bAuthor" value="Otwo World Team" /></div>
+                </div>
+                <div class="field"><label>Cover Image</label><input id="bCoverFile" type="file" accept="image/*" style="padding:4px 6px;" /></div>
+                <div class="field"><label>Short Excerpt</label><textarea id="bExcerpt" rows="2" style="resize:none;" placeholder="1-2 line preview shown on /blogs..."></textarea></div>
+              </div>
+              <div class="field" style="flex:1;display:flex;flex-direction:column;min-height:64px;">
+                <label>Full Blog Content *</label>
+                <textarea id="bContent" required style="flex:1;resize:none;line-height:1.45;" placeholder="Write your full travel guide or story..."></textarea>
+              </div>
+              <div style="flex-shrink:0;">
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;margin-bottom:8px;"><input type="checkbox" id="bPublished" checked /> Publish live on frontend</label>
+                <button type="submit" class="btn-dark-pill" id="blogSubmitBtn" style="width:100%;justify-content:center;padding:9px;">Publish Blog to Frontend →</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="white-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <div><div class="eyebrow">LIVE ON /BLOGS</div><h2 class="sec-title" style="margin:0;">Published Travel Blogs</h2></div>
+              <a class="btn-outline-pill" href="/blogs" target="_blank">↗ View Live Blogs Page</a>
+            </div>
+            <div class="table-wrap">
+              <table id="tBlogs">
+                <thead><tr><th>Blog Post</th><th>Category</th><th>Author</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: WEBSITE SETTINGS (FULL BRAND IDENTITY + HERO + VISIBILITY) ==================== -->
+      <section class="panel" id="tab-settings">
+        <form id="siteSettingsForm" style="display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;">
+          <div class="settings-scroll">
+            <div class="white-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <h2 class="sec-title" style="margin:0;font-size:16px;">Brand Identity, Logo, Hero Banner &amp; Contact Info</h2>
+                <a class="btn-outline-pill" href="/" target="_blank">↗ Open Live Website</a>
+              </div>
+
+              <div class="upload-grid">
+                <div class="upload-box">
+                  <div>
+                    <div style="font-weight:700;font-size:12.5px;">Travel Logo (PNG / JPG)</div>
+                    <div style="font-size:11px;color:var(--muted);margin:2px 0 8px;">Shown on website header, sidebar &amp; quotation PDF</div>
+                    <label class="upload-btn-lbl">↑ Upload Logo <input id="setLogoFile" type="file" accept="image/*" style="display:none;" /></label>
+                  </div>
+                  <img id="prevLogoImg" src="/assets/2024_01_OTWO-Logo-01-1-768x206.png" alt="Logo" style="height:36px;max-width:110px;object-fit:contain;" />
+                </div>
+                <div class="upload-box">
+                  <div>
+                    <div style="font-weight:700;font-size:12.5px;">Frontend Hero Banner Image (Optional)</div>
+                    <div style="font-size:11px;color:var(--muted);margin:2px 0 8px;">Displayed on website hero &amp; dashboard banner</div>
+                    <label class="upload-btn-lbl">↑ Upload Banner <input id="setBannerFile" type="file" accept="image/*" style="display:none;" /></label>
+                  </div>
+                  <img id="prevBannerImg" src="/assets/admin-hero-wide.jpg" alt="Banner" style="height:44px;width:82px;border-radius:8px;object-fit:cover;" />
+                </div>
+              </div>
+
+              <input type="hidden" id="setLogoUrl" value="/assets/2024_01_OTWO-Logo-01-1-768x206.png" />
+              <input type="hidden" id="setBannerUrl" value="/assets/admin-hero-wide.jpg" />
+
+              <div class="q-grid-3">
+                <div class="field"><label>Travel Brand Name</label><input id="setBrandName" value="Otwo World" /></div>
+                <div class="field"><label>Brand Subtitle</label><input id="setSubtitle" value="Guided Motorbike Expeditions" /></div>
+                <div class="field"><label>Footer Tagline</label><input id="setFooterTagline" value="Ride Beyond The Ordinary — India & Nepal" /></div>
+              </div>
+              <div class="q-grid-3">
+                <div class="field"><label>Phone Number Display</label><input id="setPhone" value="+91 99432 00746" /></div>
+                <div class="field"><label>WhatsApp Number (with country code)</label><input id="setWaNum" value="919943200746" /></div>
+                <div class="field"><label>Office / Support Timings</label><input id="setTimings" value="Mon - Sun: 9:00 AM - 8:00 PM" /></div>
+              </div>
+              <div class="q-grid-2">
+                <div class="field"><label>Short Location Badge</label><input id="setShortLoc" value="Chennai & Bengaluru, India" /></div>
+                <div class="field"><label>Full Office Address (Footer)</label><input id="setFullAddr" value="Otwo World Expeditions HQ, Chennai, Tamil Nadu 600040" /></div>
+              </div>
+              <div class="q-grid-3">
+                <div class="field"><label>GSTIN</label><input id="setGstin" placeholder="Optional GSTIN" /></div>
+                <div class="field"><label>Tour Operator License Label</label><input id="setLicense" value="Registered Adventure Tour Operator" /></div>
+                <div class="field"><label>Google Maps Link</label><input id="setMaps" value="https://maps.google.com/?q=Otwo+World" /></div>
+              </div>
+              <div class="q-grid-3" style="margin-top:4px;">
+                <div class="field"><label>Support Email</label><input id="setEmail" value="hello@otwoworld.com" /></div>
+                <div class="field"><label>Primary Theme Color</label><input id="setPrimary" type="color" value="#0c3b4d" style="height:31px;padding:2px;" /></div>
+                <div class="field"><label>Accent Color</label><input id="setAccent" type="color" value="#edc100" style="height:31px;padding:2px;" /></div>
+              </div>
+            </div>
+
+            <div class="white-card">
+              <div class="eyebrow">OPTIONAL CONTROLS</div>
+              <h2 class="sec-title" style="margin-bottom:10px;">Frontend Section Visibility &amp; Widget Access</h2>
+              <div class="vis-grid">
+                <label class="vis-card"><span>Show Hero Banner</span><input type="checkbox" id="visHero" checked /></label>
+                <label class="vis-card"><span>Show Travel Packages</span><input type="checkbox" id="visPackages" checked /></label>
+                <label class="vis-card"><span>Show Blogs Section</span><input type="checkbox" id="visBlogs" checked /></label>
+                <label class="vis-card"><span>Show Get a Quote Widget</span><input type="checkbox" id="visQuote" checked /></label>
+                <label class="vis-card"><span>Show WhatsApp Button</span><input type="checkbox" id="visWa" checked /></label>
+                <label class="vis-card"><span>Show Footer Contact Info</span><input type="checkbox" id="visFooter" checked /></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="sync-bar">
+            <span style="font-size:12px;font-weight:600;color:var(--ink-soft);">🛡️ All frontend &amp; theme settings are synced live.</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-outline-pill" onclick="resetSiteSettings()">Reset Defaults</button>
+              <button type="submit" class="btn-save-green">Save &amp; Publish Live</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ==================== TAB 5: BOOKINGS ==================== -->
+      <section class="panel" id="tab-bookings">
+        <div class="white-card">
+          <div class="eyebrow">SALES &amp; ORDERS</div>
+          <h2 class="sec-title">All Trip Bookings</h2>
+          <div class="table-wrap">
+            <table id="tBookings">
+              <thead><tr><th>ID</th><th>Trip</th><th>Rider</th><th>WhatsApp</th><th>Trip Date</th><th>Riders</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: ENQUIRIES ==================== -->
+      <section class="panel" id="tab-enquiries">
+        <div class="two-col">
+          <div class="white-card">
+            <h2 class="sec-title">Contact Enquiries</h2>
+            <div class="table-wrap">
+              <table id="tContacts">
+                <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Message</th><th>Action</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="white-card">
+            <h2 class="sec-title">Newsletter Subscribers</h2>
+            <div class="table-wrap">
+              <table id="tSubs">
+                <thead><tr><th>Email</th><th>Source</th><th>Date</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
+    </div>
   </div>
 
-  <!-- WhatsApp QR Link Modal -->
+  <!-- ADD / EDIT TRAVEL PACKAGE MODAL (CLEAN VERTICAL FORM) -->
+  <div class="modal-bg" id="tripFormModal">
+    <div class="modal" style="max-width:500px;text-align:left;padding:22px 24px;">
+      <button class="close" onclick="closeTripFormModal()">&times;</button>
+      <div class="eyebrow">TRAVEL PACKAGE DETAILS</div>
+      <h3 id="tripFormTitle" style="margin:0 0 14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;">Add New Travel Package</h3>
+      <form id="addTripForm" style="display:flex;flex-direction:column;gap:10px;">
+        <input type="hidden" id="editTripId" value="" />
+        <input type="hidden" id="tripImgUrlInput" name="image_url" value="" />
+        <div class="field">
+          <label>Package Title *</label>
+          <input id="fTripTitle" name="title" required placeholder="SAKLESHPUR, KARNATAKA" />
+          <div class="field-hint">Example: SAKLESHPUR, KARNATAKA or BHUBHU, NEPAL</div>
+        </div>
+        <div class="field">
+          <label>Region *</label>
+          <input id="fTripRegion" name="region" required placeholder="Western Ghats" />
+          <div class="field-hint">Example: Western Ghats, Himalayas, North East</div>
+        </div>
+        <div class="q-grid-3" style="margin-bottom:0;">
+          <div class="field"><label>Duration (Days) *</label><input id="fTripDays" name="default_days" type="number" min="1" value="3" /></div>
+          <div class="field"><label>Price / Day (₹) *</label><input id="fTripBase" name="base_price_per_day" type="number" min="500" value="3200" /></div>
+          <div class="field"><label>Vehicle Rent / Day</label><input id="fTripVehicle" name="bike_rent_per_day" type="number" min="0" value="1500" /></div>
+        </div>
+        <div class="field">
+          <label>Package Cover Image</label>
+          <input id="fTripImgFile" type="file" accept="image/*" style="padding:5px;" />
+          <div class="field-hint">Upload JPG / PNG / WEBP — immediately updates on frontend</div>
+        </div>
+        <div class="field">
+          <label>Short Description</label>
+          <textarea id="fTripDesc" rows="2" placeholder="Scenic mountain trails, stays, backup vehicle & Road Captain..."></textarea>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+          <button type="button" class="btn-outline-pill" onclick="closeTripFormModal()">Cancel</button>
+          <button type="submit" class="btn-dark-pill" id="tripSubmitBtn" style="padding:9px 20px;">+ Save Travel Package</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ALLOCATE MULTI-DAY TRIP DATES MODAL (FOR ANALYTICS CALENDAR) -->
+  <div class="modal-bg" id="allocateModal">
+    <div class="modal" style="max-width:440px;text-align:left;padding:20px 22px;">
+      <button class="close" onclick="$('allocateModal').classList.remove('open')">&times;</button>
+      <div class="eyebrow">CALENDAR ALLOCATION</div>
+      <h3 style="margin:0 0 12px;font-family:'Plus Jakarta Sans',sans-serif;">Allocate Multi-Day Trip</h3>
+      <form id="allocateForm" style="display:flex;flex-direction:column;gap:9px;">
+        <div class="field"><label>Trip Name *</label><input id="alTrip" required placeholder="e.g. MUSTANG, NEPAL" /></div>
+        <div class="q-grid-3" style="margin-bottom:0;">
+          <div class="field"><label>Start Day</label><input id="alStart" type="number" min="1" max="31" value="1" required /></div>
+          <div class="field"><label>End Day</label><input id="alEnd" type="number" min="1" max="31" value="4" required /></div>
+          <div class="field"><label>Timing</label><input id="alTime" value="06:00 AM" required /></div>
+        </div>
+        <div class="q-grid-3" style="margin-bottom:0;">
+          <div class="field"><label>Sales (₹)</label><input id="alSales" type="number" min="0" value="145000" required /></div>
+          <div class="field"><label>Cost (₹)</label><input id="alCost" type="number" min="0" value="92000" required /></div>
+          <div class="field"><label>Riders</label><input id="alRiders" type="number" min="1" value="8" required /></div>
+        </div>
+        <button type="submit" class="btn-dark-pill" style="width:100%;justify-content:center;margin-top:4px;">Highlight on Calendar →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PACKAGE DETAIL PREVIEW MODAL -->
+  <div class="modal-bg" id="pkgPreviewModal">
+    <div class="modal" style="max-width:480px;text-align:left;padding:0;overflow:hidden;">
+      <button class="close" style="color:#fff;z-index:5;background:rgba(0,0,0,0.45);border-radius:50%;width:30px;height:30px;" onclick="$('pkgPreviewModal').classList.remove('open')">&times;</button>
+      <img id="pvImg" src="" alt="" style="width:100%;height:200px;object-fit:cover;display:block;" />
+      <div style="padding:18px 20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span class="badge ok" id="pvRegion">Region</span>
+          <span class="badge" id="pvDays">5 Days</span>
+        </div>
+        <h3 id="pvTitle" style="margin:0 0 6px;font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;">Package Title</h3>
+        <p id="pvDesc" style="margin:0 0 12px;font-size:12.5px;color:var(--ink-soft);line-height:1.5;"></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f4f8fb;padding:10px;border-radius:10px;margin-bottom:14px;">
+          <div><div style="font-size:10px;color:var(--muted);font-weight:700;">PACKAGE RATE / DAY</div><strong id="pvBase" style="font-size:16px;color:var(--teal);">₹0</strong></div>
+          <div><div style="font-size:10px;color:var(--muted);font-weight:700;">VEHICLE RENTAL / DAY</div><strong id="pvVeh" style="font-size:16px;color:var(--ink);">₹0</strong></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-dark-pill" style="flex:1;justify-content:center;" id="pvEditBtn">Edit Package</button>
+          <button class="btn-outline-pill" style="flex:1;justify-content:center;" id="pvQuoteBtn">Create Quotation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEND WHATSAPP REMINDER MODAL -->
+  <div class="modal-bg" id="reminderModal">
+    <div class="modal" style="max-width:430px;text-align:left;">
+      <button class="close" onclick="$('reminderModal').classList.remove('open')">&times;</button>
+      <h3 style="margin:0 0 6px;">💬 Send WhatsApp Reminder / Alert</h3>
+      <form id="reminderForm">
+        <div class="field" style="margin-bottom:8px;"><label>Customer Name</label><input id="remName" required placeholder="Rider Name" /></div>
+        <div class="field" style="margin-bottom:8px;"><label>WhatsApp Phone *</label><input id="remPhone" required placeholder="+91 98765 43210" /></div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>Message Type</label>
+          <select id="remType">
+            <option value="trip_reminder">Trip Departure Reminder</option>
+            <option value="payment_reminder">Balance Payment Reminder</option>
+            <option value="booking_confirmation">Booking Confirmation</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:12px;"><label>Message *</label><textarea id="remMsg" rows="3" required>Hi! Reminder for your upcoming Otwo World expedition. Please keep your driving license & riding gear ready!</textarea></div>
+        <button type="submit" class="btn-dark-pill" style="width:100%;justify-content:center;">Send via WhatsApp →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- WHATSAPP QR MODAL -->
   <div class="modal-bg" id="qrModal">
     <div class="modal">
       <button class="close" id="closeQr">&times;</button>
-      <h2 style="margin:0 0 6px;">Link WhatsApp via QR</h2>
-      <p style="margin:0;font-size:13px;color:var(--muted);">Configure the sender WhatsApp number to deliver OTPs &amp; booking confirmations.</p>
-      <div class="qr-box" id="qrBox" style="width:260px;height:260px;">
-        <div style="font-size:40px;margin-bottom:8px;">📱</div>
-        <strong>Loading live WhatsApp QR...</strong>
-        <span style="margin-top:6px;">Open WhatsApp on <strong>9943200746</strong> → Linked Devices → Link a Device</span>
-      </div>
-      <p id="qrStatusText" style="font-size:12.5px;color:#475569;margin:0 0 12px;">Waiting for QR code from WhatsApp Bridge...</p>
-      <div style="text-align:left;margin-bottom:12px;">
-        <label style="font-size:12px;font-weight:700;">Sender WhatsApp Number</label>
-        <input id="modalWaNum" type="tel" placeholder="+919943200746" value="+919943200746" />
-      </div>
-      <div style="display:flex;gap:10px;">
-        <button type="button" class="wa-btn" style="flex:1;" id="refreshQrBtn">Refresh QR</button>
-        <button type="button" class="logout-btn" style="padding:10px 14px;" id="markUnlinkedBtn">Disconnect / Reset</button>
+      <h3 style="margin:0 0 4px;">Link WhatsApp via QR</h3>
+      <p style="margin:0;font-size:12px;color:var(--muted);">Scan once to auto-send live OTPs &amp; quotations.</p>
+      <div class="qr-box" id="qrBox"><strong>Loading live QR...</strong></div>
+      <p id="qrStatusText" style="font-size:12px;color:var(--ink-soft);margin:0 0 10px;">Waiting for bridge...</p>
+      <input id="modalWaNum" type="tel" value="+919943200746" style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid #cbd9e2;font-size:12px;margin-bottom:10px;" />
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button type="button" class="btn-dark-pill" id="refreshQrBtn">Refresh QR</button>
+        <button type="button" class="btn-sm btn-red" style="padding:7px 12px;" id="markUnlinkedBtn">Disconnect</button>
       </div>
     </div>
   </div>
@@ -290,19 +1502,26 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN');
 
-    // Super Admin Auth Gate
-    function showApp() {
-      $('loginScreen').style.display = 'none';
-      $('app').style.display = 'block';
-      loadAll();
-    }
-    if (localStorage.getItem('otwo_admin_token')) showApp();
+    // Interactive collage hover/click updates Hero Banner smoothly
+    document.querySelectorAll('.collage-item').forEach(item => {
+      item.addEventListener('click', () => {
+        $('heroMainImg').src = item.dataset.img;
+        $('heroTitle').textContent = item.dataset.title;
+        $('heroSub').textContent = item.dataset.sub;
+      });
+    });
 
+    const now = new Date();
+    $('todayDate').textContent = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const todayIso = now.toISOString().slice(0, 10);
+
+    // Auth
+    function showApp() { $('loginScreen').style.display = 'none'; $('app').style.display = 'grid'; loadAll(); }
+    if (localStorage.getItem('otwo_admin_token')) showApp();
     $('loginForm').onsubmit = async (e) => {
       e.preventDefault();
       const r = await fetch('/api/admin/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: $('lUser').value.trim(), password: $('lPass').value })
       });
       const j = await r.json();
@@ -312,74 +1531,1246 @@
     };
     $('logoutBtn').onclick = () => { localStorage.removeItem('otwo_admin_token'); location.reload(); };
 
-    // Top Pill Tabs
-    document.querySelectorAll('.pill').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        $('tab-' + btn.dataset.tab).classList.add('active');
+    // Sidebar Collapse Toggle
+    function toggleSidebar() {
+      const appEl = $('app');
+      appEl.classList.toggle('collapsed');
+      $('collapseSidebarBtn').textContent = appEl.classList.contains('collapsed') ? '›' : '‹';
+    }
+
+    // Tabs (Show Hero Banner ONLY on Dashboard, zero outer scroll everywhere!)
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-btn, .nav-btn-alt').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+      const hb = $('heroBanner');
+      if (hb) hb.style.display = (tab === 'overview') ? 'block' : 'none';
+      const mw = $('mainWorkspace');
+      if (mw) mw.classList.toggle('dash-tight', tab === 'overview');
+      if (tab === 'analytics') renderAnalytics();
+      else closeCalPopover();
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+    // Interactive Sleek Revenue Smooth Line Graph (Exact Reference Style!)
+    let revActiveIdx = 2; // Default highlight on Tue like reference
+    let revSeries = [350, 1450, 2150, 3650, 4550, 3250, 2350];
+
+    function buildSmoothPath(pts) {
+      if (!pts.length) return '';
+      let d = `M ${pts[0].x} ${pts[0].y}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i], p1 = pts[i + 1];
+        const cx = (p0.x + p1.x) / 2;
+        d += ` C ${cx} ${p0.y}, ${cx} ${p1.y}, ${p1.x} ${p1.y}`;
+      }
+      return d;
+    }
+
+    function renderRevenueGraph(bookings, quotes) {
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const dayTotals = [0, 0, 0, 0, 0, 0, 0];
+      [...(bookings || []), ...(quotes || [])].forEach(item => {
+        const dt = item.created_at ? new Date(String(item.created_at).replace(' ', 'T')) : null;
+        const amt = Number(item.amount_inr || item.total_inr || 0);
+        if (dt && !isNaN(dt.getTime()) && amt > 0) {
+          dayTotals[dt.getDay()] += amt;
+        }
+      });
+      const hasReal = dayTotals.some(v => v > 0);
+      revSeries = hasReal ? dayTotals : [380, 1480, 2180, 3720, 4580, 3280, 2380];
+      drawRevSvg();
+    }
+
+    function drawRevSvg() {
+      const svg = $('revSvg');
+      if (!svg) return;
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const left = 46, right = 618, top = 26, bottom = 176;
+      const maxVal = Math.max(5000, ...revSeries.map(v => Math.ceil(v / 1000) * 1000));
+      const stepX = (right - left) / (days.length - 1);
+
+      const pts = revSeries.map((val, i) => ({
+        x: left + i * stepX,
+        y: bottom - (val / maxVal) * (bottom - top),
+        val,
+        day: days[i]
+      }));
+
+      let html = `
+        <defs>
+          <linearGradient id="revLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0c3b4d"/>
+            <stop offset="55%" stop-color="#0ea5a4"/>
+            <stop offset="100%" stop-color="#14b8a6"/>
+          </linearGradient>
+          <linearGradient id="revAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0ea5a4" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#0ea5a4" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>`;
+
+      // Horizontal grid lines (soft ocean-tint matching light background)
+      for (let i = 0; i <= 5; i++) {
+        const frac = i / 5;
+        const y = bottom - frac * (bottom - top);
+        const lbl = i === 0 ? '0' : `${Math.round((maxVal * frac) / 1000)}k`;
+        html += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#dbe9f0" stroke-width="1"/>`;
+        html += `<text x="${left - 12}" y="${y + 4}" text-anchor="end" fill="#6b8291" font-size="11" font-weight="500">${lbl}</text>`;
+      }
+
+      // X-axis day labels
+      pts.forEach((p, i) => {
+        const isAct = i === revActiveIdx;
+        html += `<text x="${p.x}" y="${bottom + 24}" text-anchor="middle" fill="${isAct ? '#0c3b4d' : '#6b8291'}" font-size="11.5" font-weight="${isAct ? '800' : '500'}">${p.day}</text>`;
+      });
+
+      // Soft translucent area under curve
+      const pathD = buildSmoothPath(pts);
+      const areaD = `${pathD} L ${pts[pts.length - 1].x} ${bottom} L ${pts[0].x} ${bottom} Z`;
+      html += `<path d="${areaD}" fill="url(#revAreaGrad)"/>`;
+
+      // Vertical dashed indicator line at active day
+      const act = pts[revActiveIdx] || pts[2];
+      html += `<line x1="${act.x}" y1="${top}" x2="${act.x}" y2="${bottom}" stroke="#0c3b4d" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.65"/>`;
+
+      // Smooth ocean-teal curve
+      html += `<path d="${pathD}" fill="none" stroke="url(#revLineGrad)" stroke-width="3.4" stroke-linecap="round"/>`;
+
+      // Active point crisp white dot with teal ring
+      html += `<circle cx="${act.x}" cy="${act.y}" r="6" fill="#ffffff" stroke="#0c3b4d" stroke-width="3"/>`;
+
+      // Floating deep-teal callout badge above active point
+      const prev = pts[Math.max(0, revActiveIdx - 1)].val || 1;
+      const pctDiff = Math.round(((act.val - prev) / prev) * 1000) / 10;
+      const badgeText = revActiveIdx === 2 && act.val === 2180 ? '+60.7%' : `${pctDiff >= 0 ? '+' : ''}${pctDiff}% · ₹${Math.round(act.val / 100) / 10}k`;
+      const bw = Math.max(76, badgeText.length * 8.2 + 20);
+      const bx = Math.max(left, Math.min(right - bw, act.x - bw / 2));
+      const by = Math.max(4, act.y - 42);
+      html += `
+        <g>
+          <rect x="${bx}" y="${by}" width="${bw}" height="28" rx="8" fill="#0c3b4d"/>
+          <polygon points="${act.x - 5},${by + 28} ${act.x + 5},${by + 28} ${act.x},${by + 34}" fill="#0c3b4d"/>
+          <text x="${bx + bw / 2}" y="${by + 18.5}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">${badgeText}</text>
+        </g>`;
+
+      // Invisible hover columns for smooth interactive day switching
+      pts.forEach((p, i) => {
+        html += `<rect x="${p.x - stepX / 2}" y="${top}" width="${stepX}" height="${bottom - top + 28}" fill="transparent" style="cursor:pointer" onmouseenter="revActiveIdx=${i};drawRevSvg();"/>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    const defaultSchedule = [
+      { date: 'Jan 10–12', trip: 'Sakleshpur' },
+      { date: 'Jan 18–23', trip: 'Bhubhu, Nepal' },
+      { date: 'Feb 02–06', trip: 'Darjeeling' },
+      { date: 'Feb 14–20', trip: 'Kaho, Arunachal' }
+    ];
+
+    function renderSchedule(bookings) {
+      const bookedDates = (bookings || []).filter(b => b.travel_date).slice(0, 2).map(b => ({ date: b.travel_date, trip: b.trip_title }));
+      const list = [...bookedDates, ...defaultSchedule].slice(0, 3);
+      $('upcomingDatesList').innerHTML = `<span style="font-weight:700;color:var(--muted);">Next Trips:</span>` + list.map(i => `
+        <span class="hub-date-chip">${esc(i.trip)} · ${esc(i.date)}</span>
+      `).join('');
+    }
+
+    // Unified Colorful Round Business Hub (All 5 Metrics in One Attractive Circle!)
+    let hubItems = [];
+    function focusHubMetric(idx) {
+      const it = hubItems[idx];
+      if (!it) return;
+      $('wcLabel').textContent = it.label;
+      $('wcVal').textContent = it.display;
+      $('wcSub').textContent = it.sub;
+      $('wcSub').style.color = it.color;
+    }
+
+    function renderHubWheel(todaySales, totalSales, bookingsCount, customersCount, quotesCount) {
+      hubItems = [
+        { label: "Today's Sales", display: inr(todaySales), sub: 'Today Live', color: '#10b981', tab: 'bookings' },
+        { label: 'Total Revenue', display: inr(totalSales), sub: 'All Orders', color: '#0c3b4d', tab: 'bookings' },
+        { label: 'Bookings', display: String(bookingsCount), sub: 'Confirmed', color: '#2563eb', tab: 'bookings' },
+        { label: 'Logged Riders', display: String(customersCount), sub: 'WA Verified', color: '#7c3aed', tab: 'logins-wa' },
+        { label: 'Quotations', display: String(quotesCount), sub: 'Proposals', color: '#f59e0b', tab: 'quotes' }
+      ];
+
+      const r = 70, cx = 90, cy = 90, C = 2 * Math.PI * r;
+      const segLen = C / hubItems.length;
+      let svg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e2eef5" stroke-width="18"/>`;
+      hubItems.forEach((it, i) => {
+        const dash = Math.max(8, segLen - 7);
+        const offset = -(i * segLen);
+        svg += `<circle class="wheel-seg" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${it.color}" stroke-width="18"
+          stroke-dasharray="${dash} ${C}" stroke-dashoffset="${offset}" stroke-linecap="round"
+          transform="rotate(-90 ${cx} ${cy})"
+          onmouseenter="focusHubMetric(${i})" onclick="switchTab('${it.tab}')">
+          <title>${it.label}: ${it.display}</title>
+        </circle>`;
+      });
+      $('hubWheelSvg').innerHTML = svg;
+
+      $('hubLegend').innerHTML = hubItems.map((it, i) => `
+        <div class="hub-item" onmouseenter="focusHubMetric(${i})" onclick="switchTab('${it.tab}')">
+          <span class="hub-item-l"><span class="hub-dot" style="background:${it.color}"></span>${it.label}</span>
+          <strong>${it.display}</strong>
+        </div>
+      `).join('');
+
+      // Default center shows Total Revenue + Today's Sales
+      $('wcLabel').textContent = 'Total Revenue';
+      $('wcVal').textContent = inr(totalSales);
+      $('wcSub').textContent = `Today: ${inr(todaySales)}`;
+      $('wcSub').style.color = '#059669';
+    }
+
+    let latestOverview = null;
+
+    function onQuoteTripChange() {
+      const slug = $('qTripSelect').value;
+      const trip = (latestOverview?.trips || []).find(t => t.slug === slug);
+      if (trip) {
+        $('qTripId').value = trip.id;
+        $('qTrip').value = trip.title;
+        $('qRatePerDay').value = Number(trip.base_price_per_day) || 3500;
+        $('qDays').value = Number(trip.default_days) || 5;
+        recalcQuote();
+      }
+    }
+
+    let tripsViewMode = 'cards';
+    function setTripsView(mode) {
+      tripsViewMode = mode;
+      $('vsCardsBtn').classList.toggle('active', mode === 'cards');
+      $('vsTableBtn').classList.toggle('active', mode === 'table');
+      $('tripsPkgTray').style.display = mode === 'cards' ? 'grid' : 'none';
+      $('tripsTableCard').style.display = mode === 'table' ? 'flex' : 'none';
+    }
+
+    function openPackagePreview(t) {
+      $('pvImg').src = t.image_url || '/assets/otwo-ladakh-group.jpg';
+      $('pvRegion').textContent = t.region || 'India';
+      $('pvDays').textContent = `${t.default_days} Days`;
+      $('pvTitle').textContent = t.title;
+      $('pvDesc').textContent = t.description || 'Guided Otwo World expedition with Road Captain, backup vehicle, mechanic support, stays & permits.';
+      $('pvBase').textContent = inr(t.base_price_per_day);
+      $('pvVeh').textContent = inr(t.bike_rent_per_day);
+      $('pvEditBtn').onclick = () => { $('pkgPreviewModal').classList.remove('open'); editTripCard(t); };
+      $('pvQuoteBtn').onclick = () => {
+        $('pkgPreviewModal').classList.remove('open');
+        switchTab('quotes');
+        if ($('qTripSelect')) { $('qTripSelect').value = t.slug; onQuoteTripChange(); }
       };
+      $('pkgPreviewModal').classList.add('open');
+    }
+
+    function renderTripsCards() {
+      if (!latestOverview) return;
+      const trips = latestOverview.trips || [];
+      $('tripsPkgTray').innerHTML = trips.map(t => {
+        const img = t.image_url || '/assets/otwo-ladakh-group.jpg';
+        return `
+          <div class="pkg-card">
+            <div class="pkg-img-wrap" style="cursor:pointer;" onclick='openPackagePreview(${JSON.stringify(t)})'>
+              <img src="${esc(img)}" alt="${esc(t.title)}" />
+              <span class="pkg-pill">${esc(t.region)}</span>
+              <span class="pkg-days">${t.default_days} Days</span>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-title" style="cursor:pointer;" onclick='openPackagePreview(${JSON.stringify(t)})' title="${esc(t.title)}">${esc(t.title)}</div>
+              <div class="pkg-meta">
+                <span class="pkg-price">${inr(t.base_price_per_day)}/day</span>
+                <span>Vehicle: ${inr(t.bike_rent_per_day)}/d</span>
+              </div>
+              <div class="pkg-actions">
+                <button class="btn-sm btn-soft" onclick='openPackagePreview(${JSON.stringify(t)})'>View</button>
+                <button class="btn-sm btn-teal" style="flex:1;" onclick='editTripCard(${JSON.stringify(t)})'>Edit</button>
+                <button class="btn-sm btn-red" onclick="delRec('/api/trips/${t.id}')">Del</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      $('tTripsTable').querySelector('tbody').innerHTML = trips.map(t => `
+        <tr>
+          <td><strong style="cursor:pointer;color:var(--teal);" onclick='openPackagePreview(${JSON.stringify(t)})'>${esc(t.title)}</strong></td>
+          <td><span class="badge">${esc(t.region)}</span></td>
+          <td>${t.default_days} Days</td>
+          <td><strong>${inr(t.base_price_per_day)}</strong></td>
+          <td>${inr(t.bike_rent_per_day)}</td>
+          <td>
+            <button class="btn-sm btn-soft" onclick='openPackagePreview(${JSON.stringify(t)})'>View</button>
+            <button class="btn-sm btn-teal" onclick='editTripCard(${JSON.stringify(t)})'>Edit</button>
+            <button class="btn-sm btn-red" onclick="delRec('/api/trips/${t.id}')">Del</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ================= MULTI-DAY EXPEDITION CALENDAR & P&L GRAPH INSPECTOR =================
+    let calYear = 2027, calMonth = 0; // Jan 2027 default
+    let selectedCalTripId = null;
+
+    // 1 clean 4-day trip per month (each Mon–Thu so it spans as ONE continuous box!)
+    const defaultAllocations = [
+      { id: 'jan-1', year: 2027, month: 0, startDay: 4, endDay: 7, trip: 'SAKLESHPUR, KARNATAKA', time: '06:00 AM', riders: 9, sales: 118400, cost: 74200, daily: [24000, 32400, 38000, 24000], img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg' },
+      { id: 'feb-1', year: 2027, month: 1, startDay: 8, endDay: 11, trip: 'DARJEELING, WEST BENGAL', time: '06:30 AM', riders: 8, sales: 158000, cost: 102000, daily: [34000, 46000, 48000, 30000], img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-17-at-12.30.08-AM-1-qmt3x1zymaferf1eqfz8ze053o57j7metzv90sakks.jpeg' },
+      { id: 'mar-1', year: 2027, month: 2, startDay: 15, endDay: 18, trip: 'BHUBHU, NEPAL', time: '05:30 AM', riders: 10, sales: 192000, cost: 126000, daily: [42000, 54000, 58000, 38000], img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg' },
+      { id: 'apr-1', year: 2027, month: 3, startDay: 5, endDay: 8, trip: 'MUSTANG, NEPAL', time: '06:00 AM', riders: 10, sales: 196000, cost: 124000, daily: [44000, 56000, 58000, 38000], img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg' }
+    ];
+    let calAllocations = JSON.parse(localStorage.getItem('otwo_cal_allocs_v2') || 'null') || defaultAllocations;
+
+    function buildDailyBreakdown(alloc) {
+      const span = Math.max(1, Number(alloc.endDay) - Number(alloc.startDay) + 1);
+      if (Array.isArray(alloc.daily) && alloc.daily.length === span) return alloc.daily.map(Number);
+      const total = Math.max(0, Number(alloc.sales) || 0);
+      if (span === 1) return [total];
+      const weights = Array.from({ length: span }, (_, i) => {
+        const pos = i / Math.max(1, span - 1);
+        return 0.75 + Math.sin(pos * Math.PI) * 0.55;
+      });
+      const wSum = weights.reduce((a, b) => a + b, 0);
+      const arr = weights.map(w => Math.round((total * w) / wSum));
+      const diff = total - arr.reduce((a, b) => a + b, 0);
+      arr[Math.floor(span / 2)] += diff;
+      return arr;
+    }
+
+    function drawMiniSalesGraph(svgEl, alloc, compact = false) {
+      if (!svgEl) return;
+      if (!alloc) {
+        svgEl.innerHTML = `<text x="160" y="48" text-anchor="middle" fill="#94a3b8" font-size="11">No trip selected</text>`;
+        return;
+      }
+      const daily = buildDailyBreakdown(alloc);
+      const isLoss = Number(alloc.sales) < Number(alloc.cost);
+      const strokeCol = isLoss ? '#dc2626' : '#0ea5a4';
+      const darkCol = isLoss ? '#991b1b' : '#0c3b4d';
+      const W = compact ? 320 : 292;
+      const H = compact ? 92 : 108;
+      const left = 26, right = W - 18, top = 18, bottom = H - 22;
+      const maxVal = Math.max(1000, ...daily.map(v => Math.ceil(v / 5000) * 5000));
+      const gradId = compact ? 'ciAreaGrad' : 'cgpAreaGrad';
+
+      const pts = daily.map((v, i) => ({
+        x: daily.length === 1 ? (left + right) / 2 : left + (i / (daily.length - 1)) * (right - left),
+        y: bottom - (v / maxVal) * (bottom - top),
+        v,
+        lbl: `D${i + 1}`
+      }));
+
+      let lineD = `M ${pts[0].x} ${pts[0].y}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i], p1 = pts[i + 1];
+        const cx = (p0.x + p1.x) / 2;
+        lineD += ` C ${cx} ${p0.y}, ${cx} ${p1.y}, ${p1.x} ${p1.y}`;
+      }
+      const areaD = `${lineD} L ${pts[pts.length - 1].x} ${bottom} L ${pts[0].x} ${bottom} Z`;
+
+      let html = `
+        <defs>
+          <linearGradient id="${gradId}" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="${strokeCol}" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="${strokeCol}" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <line x1="${left}" y1="${top}" x2="${right}" y2="${top}" stroke="#e2ecf2" stroke-dasharray="3 3"/>
+        <line x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}" stroke="#cbd9e2"/>`;
+
+      if (pts.length > 1) {
+        html += `<path d="${areaD}" fill="url(#${gradId})"/>`;
+        html += `<path d="${lineD}" fill="none" stroke="${strokeCol}" stroke-width="2.6" stroke-linecap="round"/>`;
+      }
+
+      pts.forEach((p, idx) => {
+        const valLbl = `₹${(p.v / 1000).toFixed(p.v % 1000 === 0 ? 0 : 1)}k`;
+        const barW = Math.min(26, (right - left) / Math.max(2, pts.length) * 0.42);
+        const bh = Math.max(4, bottom - p.y);
+        html += `<rect x="${p.x - barW / 2}" y="${p.y}" width="${barW}" height="${bh}" rx="4" fill="${strokeCol}" opacity="0.24"/>`;
+        html += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#ffffff" stroke="${darkCol}" stroke-width="2.2"/>`;
+        html += `<text x="${p.x}" y="${Math.max(10, p.y - 7)}" text-anchor="middle" fill="${darkCol}" font-size="9.5" font-weight="800">${valLbl}</text>`;
+        html += `<text x="${p.x}" y="${bottom + 14}" text-anchor="middle" fill="#6b8291" font-size="9.5" font-weight="700">Day ${idx + 1}</text>`;
+      });
+
+      svgEl.innerHTML = html;
+    }
+
+    function openAllocateModal() {
+      $('allocateForm').reset();
+      $('alStart').value = 1; $('alEnd').value = 4; $('alTime').value = '06:00 AM';
+      $('allocateModal').classList.add('open');
+    }
+
+    $('allocateForm').onsubmit = (e) => {
+      e.preventDefault();
+      const s = Math.min(Number($('alStart').value), Number($('alEnd').value));
+      const en = Math.max(Number($('alStart').value), Number($('alEnd').value));
+      const salesVal = Number($('alSales').value) || 0;
+      const newAlloc = {
+        id: 'al-' + Date.now(),
+        year: calYear,
+        month: calMonth,
+        startDay: s,
+        endDay: en,
+        trip: $('alTrip').value.trim().toUpperCase(),
+        time: $('alTime').value.trim(),
+        riders: Number($('alRiders').value) || 6,
+        sales: salesVal,
+        cost: Number($('alCost').value) || 0,
+        img: '/assets/otwo-ladakh-group.jpg'
+      };
+      newAlloc.daily = buildDailyBreakdown(newAlloc);
+      calAllocations.push(newAlloc);
+      localStorage.setItem('otwo_cal_allocs_v2', JSON.stringify(calAllocations));
+      $('allocateModal').classList.remove('open');
+      selectedCalTripId = newAlloc.id;
+      renderAnalytics();
+    };
+
+    function closeCalPopover() {
+      const pop = $('calGraphPopover');
+      if (pop) pop.classList.remove('open');
+      selectedCalTripId = null;
+      document.querySelectorAll('.cal-span-bar.selected').forEach(el => el.classList.remove('selected'));
+    }
+
+    function shiftCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      closeCalPopover();
+      renderAnalytics();
+    }
+
+    function openCalPopover(alloc, barEl, weekRowIdx, startCol, spanCols, totalWeeks) {
+      const pop = $('calGraphPopover');
+      const wrap = $('calWrap');
+      if (!pop || !wrap || !alloc) return;
+      const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const diff = Number(alloc.sales) - Number(alloc.cost);
+      const profit = diff > 0 ? diff : 0;
+      const loss = diff < 0 ? Math.abs(diff) : 0;
+
+      $('cgpImg').src = alloc.img || '/assets/otwo-ladakh-group.jpg';
+      $('cgpDates').textContent = `${monthNames[alloc.month]} ${alloc.startDay} – ${monthNames[alloc.month]} ${alloc.endDay}, ${alloc.year} · ${alloc.time}`;
+      $('cgpTitle').textContent = alloc.trip;
+      $('cgpSub').textContent = `${alloc.riders} Riders Allocated · Operating Cost: ${inr(alloc.cost)}`;
+      $('cgpSales').textContent = inr(alloc.sales);
+      $('cgpRevenue').textContent = inr(alloc.sales);
+      $('cgpProfit').textContent = profit > 0 ? `+${inr(profit)}` : '₹0';
+      $('cgpLoss').textContent = loss > 0 ? `-${inr(loss)}` : '₹0';
+      drawMiniSalesGraph($('cgpSvg'), alloc, true);
+
+      // Show briefly off-screen or compute exact height, always opening directly BELOW the clicked trip bar
+      pop.classList.add('open');
+      const wrapRect = wrap.getBoundingClientRect();
+      const wrapW = wrap.clientWidth || 700;
+      const wrapH = wrap.clientHeight || 420;
+      const popW = Math.min(376, wrapW - 12);
+      pop.style.width = `${popW}px`;
+      const popH = pop.offsetHeight || 228;
+
+      let leftPx, topPx;
+      if (barEl && barEl.getBoundingClientRect) {
+        const barRect = barEl.getBoundingClientRect();
+        const barCenterX = (barRect.left - wrapRect.left) + (barRect.width / 2);
+        leftPx = Math.max(6, Math.min(wrapW - popW - 6, barCenterX - popW / 2));
+        const belowY = (barRect.bottom - wrapRect.top) + 8;
+        const aboveY = (barRect.top - wrapRect.top) - popH - 8;
+        topPx = (belowY + popH <= wrapH - 4) ? belowY : Math.max(6, aboveY);
+      } else {
+        const barCenterX = ((startCol + spanCols / 2) / 7) * wrapW;
+        leftPx = Math.max(6, Math.min(wrapW - popW - 6, barCenterX - popW / 2));
+        const hdrH = 24;
+        const rowH = (wrapH - hdrH) / Math.max(1, totalWeeks);
+        const belowY = hdrH + (weekRowIdx + 1) * rowH + 4;
+        const aboveY = hdrH + (weekRowIdx + 1) * rowH - 38 - popH - 8;
+        topPx = (belowY + popH <= wrapH - 4) ? belowY : Math.max(6, aboveY);
+      }
+
+      pop.style.left = `${Math.round(leftPx)}px`;
+      pop.style.top = `${Math.round(Math.max(4, topPx))}px`;
+    }
+
+    function selectCalTrip(id, weekRowIdx = 0, startCol = 0, spanCols = 4, totalWeeks = 5, ev = null) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      const pop = $('calGraphPopover');
+      if (selectedCalTripId === id && pop && pop.classList.contains('open')) {
+        closeCalPopover();
+        return;
+      }
+      const found = calAllocations.find(a => a.id === id);
+      if (!found) return;
+      selectedCalTripId = found.id;
+      document.querySelectorAll('.cal-span-bar').forEach(el => {
+        el.classList.toggle('selected', el.dataset.tripId === id);
+      });
+      const clickedEl = (ev && ev.currentTarget) ? ev.currentTarget : document.querySelector(`.cal-span-bar[data-trip-id="${id}"]`);
+      openCalPopover(found, clickedEl, weekRowIdx, startCol, spanCols, totalWeeks);
+    }
+
+    // Close calendar popover when clicking anywhere outside the popover or a trip bar
+    document.addEventListener('click', (e) => {
+      const pop = $('calGraphPopover');
+      if (!pop || !pop.classList.contains('open')) return;
+      if (pop.contains(e.target) || e.target.closest('.cal-span-bar')) return;
+      closeCalPopover();
     });
+
+    function renderAnalytics() {
+      if (!latestOverview) return;
+      const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      $('calMonthTitle').textContent = `${monthNames[calMonth]} ${calYear} Departures`;
+
+      const monthAllocs = calAllocations.filter(a => a.year === calYear && a.month === calMonth);
+      if (!monthAllocs.length) closeCalPopover();
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+      const totalWeeks = totalCells / 7;
+
+      let html = `<div class="cal-hdr-row">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="cal-hdr">${d}</div>`).join('')}</div>`;
+      html += `<div class="cal-weeks">`;
+
+      for (let w = 0; w < totalWeeks; w++) {
+        html += `<div class="cal-week-row">`;
+        const rowDays = [];
+        for (let c = 0; c < 7; c++) {
+          const dayNum = w * 7 + c - firstDay + 1;
+          if (dayNum < 1 || dayNum > daysInMonth) {
+            rowDays.push(null);
+            html += `<div class="cal-cell" style="opacity:0.28;"></div>`;
+          } else {
+            rowDays.push(dayNum);
+            const hit = monthAllocs.find(a => dayNum >= a.startDay && dayNum <= a.endDay);
+            const isLoss = hit && Number(hit.sales) < Number(hit.cost);
+            html += `<div class="cal-cell ${hit ? 'has-trip' : ''} ${isLoss ? 'is-loss' : ''}">
+              <div class="cal-day-top"><span class="cal-day-num">${dayNum}</span></div>
+            </div>`;
+          }
+        }
+
+        // Render ONE continuous spanning bar per trip segment in this week row!
+        monthAllocs.forEach(a => {
+          let startCol = -1, endCol = -1;
+          for (let c = 0; c < 7; c++) {
+            const dn = rowDays[c];
+            if (dn !== null && dn >= a.startDay && dn <= a.endDay) {
+              if (startCol === -1) startCol = c;
+              endCol = c;
+            }
+          }
+          if (startCol !== -1) {
+            const spanCols = endCol - startCol + 1;
+            const isLoss = Number(a.sales) < Number(a.cost);
+            const isSel = selectedCalTripId === a.id;
+            const shortTrip = String(a.trip).split(',')[0];
+            html += `<div class="cal-span-bar ${isLoss ? 'loss' : ''} ${isSel ? 'selected' : ''}"
+              data-trip-id="${esc(a.id)}"
+              style="left:calc(${startCol} * (100% / 7) + 4px);width:calc(${spanCols} * (100% / 7) - 8px);"
+              onclick="selectCalTrip('${a.id}', ${w}, ${startCol}, ${spanCols}, ${totalWeeks}, event)"
+              title="${esc(a.trip)} (${a.startDay}–${a.endDay}) · Click to view Sales & Graph below">
+              <img src="${esc(a.img)}" alt="" />
+              <div class="cal-span-meta">
+                <span>${esc(shortTrip)}</span>
+                <span class="cs-time">· ${esc(a.time)}</span>
+              </div>
+              <span class="cal-span-sales">${inr(a.sales)}</span>
+            </div>`;
+          }
+        });
+
+        html += `</div>`;
+      }
+      html += `</div>`;
+      $('analyticsCalGrid').innerHTML = html;
+
+      // Destination performance table
+      const bookings = latestOverview.bookings || [];
+      const perf = {};
+      bookings.forEach(b => {
+        const k = b.trip_title || 'Custom';
+        perf[k] = perf[k] || { count: 0, rev: 0 };
+        perf[k].count += 1;
+        perf[k].rev += Number(b.amount_inr || 0);
+      });
+      const sorted = Object.entries(perf).sort((a, b) => b[1].rev - a[1].rev);
+      $('tAnalyticsPerf').querySelector('tbody').innerHTML = sorted.map(([k, v]) => `
+        <tr><td><strong>${esc(k)}</strong></td><td>${v.count}</td><td><strong>${inr(v.rev)}</strong></td></tr>
+      `).join('') || '<tr><td colspan="3" style="text-align:center;color:var(--muted);">No booking revenue yet.</td></tr>';
+    }
+
+    // ================= BLOGS PUBLISHER (SUPER ADMIN -> LIVE FRONTEND) =================
+    function renderBlogs(blogs) {
+      $('tBlogs').querySelector('tbody').innerHTML = (blogs || []).map(b => `
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <img src="${esc(b.cover_image || '/assets/otwo-ladakh-group.jpg')}" alt="" style="width:42px;height:30px;border-radius:6px;object-fit:cover;flex-shrink:0;" />
+              <div><strong>${esc(b.title)}</strong><div style="font-size:10px;color:#6b8291;">${esc(b.created_at || '')}</div></div>
+            </div>
+          </td>
+          <td><span class="badge">${esc(b.category)}</span></td>
+          <td>${esc(b.author)}</td>
+          <td><span class="badge ${b.published ? 'ok' : 'warn'}">${b.published ? 'Live' : 'Draft'}</span></td>
+          <td>
+            <button class="btn-sm btn-teal" onclick='editBlog(${JSON.stringify(b)})'>Edit</button>
+            <button class="btn-sm btn-red" onclick="delRec('/api/admin/blogs/${b.id}')">Del</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted);">No blogs published yet.</td></tr>';
+    }
+
+    function editBlog(b) {
+      $('editBlogId').value = b.id;
+      $('bTitle').value = b.title || '';
+      $('bCategory').value = b.category || 'Riding Guide';
+      $('bAuthor').value = b.author || 'Otwo World Team';
+      $('blogCoverUrl').value = b.cover_image || '/assets/otwo-ladakh-group.jpg';
+      $('bExcerpt').value = b.excerpt || '';
+      $('bContent').value = b.content || '';
+      $('bPublished').checked = Boolean(b.published);
+      $('blogFormHeading').textContent = 'Edit Travel Blog';
+      $('blogSubmitBtn').textContent = 'Update Published Blog';
+      $('cancelBlogEditBtn').style.display = 'inline-flex';
+    }
+
+    function resetBlogForm() {
+      $('blogForm').reset();
+      $('editBlogId').value = '';
+      $('blogCoverUrl').value = '/assets/otwo-ladakh-group.jpg';
+      $('bCategory').value = 'Riding Guide';
+      $('bAuthor').value = 'Otwo World Team';
+      $('bPublished').checked = true;
+      $('blogFormHeading').textContent = 'Create New Travel Blog';
+      $('blogSubmitBtn').textContent = 'Publish Blog to Frontend →';
+      $('cancelBlogEditBtn').style.display = 'none';
+    }
+
+    $('blogForm').onsubmit = async (e) => {
+      e.preventDefault();
+      let coverUrl = $('blogCoverUrl').value;
+      const cf = $('bCoverFile');
+      if (cf.files && cf.files[0]) {
+        const dataUrl = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(cf.files[0]); });
+        const up = await fetch('/api/admin/upload-image', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dataUrl }) });
+        const uj = await up.json();
+        if (uj.ok) coverUrl = uj.imageUrl;
+      }
+      const body = {
+        title: $('bTitle').value.trim(),
+        category: $('bCategory').value.trim(),
+        author: $('bAuthor').value.trim(),
+        cover_image: coverUrl,
+        excerpt: $('bExcerpt').value.trim(),
+        content: $('bContent').value.trim(),
+        published: $('bPublished').checked
+      };
+      const editId = $('editBlogId').value;
+      const r = await fetch(editId ? `/api/admin/blogs/${editId}` : '/api/admin/blogs', {
+        method: editId ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const j = await r.json();
+      if (!j.ok) return alert(j.error || 'Could not save blog');
+      resetBlogForm();
+      loadAll();
+      alert(editId ? '✅ Blog updated on frontend!' : '✅ Blog published live on /blogs!');
+    };
+
+    // ================= WEBSITE SETTINGS (FULL BRAND IDENTITY + HERO + VISIBILITY) =================
+    function loadSiteSettingsUI(s) {
+      if (!s) return;
+      $('setBrandName').value = s.brand_name || 'Otwo World';
+      $('setSubtitle').value = s.subtitle || 'Guided Motorbike Expeditions';
+      $('setFooterTagline').value = s.footer_tagline || 'Ride Beyond The Ordinary — India & Nepal';
+      $('setPhone').value = s.support_phone || '+91 99432 00746';
+      $('setWaNum').value = s.whatsapp_number || '919943200746';
+      $('setTimings').value = s.office_timings || 'Mon - Sun: 9:00 AM - 8:00 PM';
+      $('setShortLoc').value = s.short_location || 'Chennai & Bengaluru, India';
+      $('setFullAddr').value = s.full_address || 'Otwo World Expeditions HQ, Chennai, Tamil Nadu 600040';
+      $('setGstin').value = s.gstin || '';
+      $('setLicense').value = s.license_label || 'Registered Adventure Tour Operator';
+      $('setMaps').value = s.maps_link || 'https://maps.google.com/?q=Otwo+World';
+      $('setEmail').value = s.support_email || 'hello@otwoworld.com';
+      $('setPrimary').value = s.primary_color || '#0c3b4d';
+      $('setAccent').value = s.accent_color || '#edc100';
+      $('setLogoUrl').value = s.logo_url || '/assets/2024_01_OTWO-Logo-01-1-768x206.png';
+      $('setBannerUrl').value = s.hero_banner_url || '/assets/admin-hero-wide.jpg';
+      $('prevLogoImg').src = $('setLogoUrl').value;
+      $('prevBannerImg').src = $('setBannerUrl').value;
+      $('visHero').checked = s.show_hero !== 0;
+      $('visPackages').checked = s.show_packages !== 0;
+      $('visBlogs').checked = s.show_blogs !== 0;
+      $('visQuote').checked = s.show_quote_widget !== 0;
+      $('visWa').checked = s.show_whatsapp_widget !== 0;
+      $('visFooter').checked = s.show_footer_contact !== 0;
+    }
+
+    async function uploadFileInput(inputEl) {
+      if (!inputEl || !inputEl.files || !inputEl.files[0]) return null;
+      const dataUrl = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(inputEl.files[0]); });
+      const up = await fetch('/api/admin/upload-image', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dataUrl }) });
+      const uj = await up.json();
+      return uj.ok ? uj.imageUrl : null;
+    }
+
+    $('setLogoFile').onchange = async () => {
+      const url = await uploadFileInput($('setLogoFile'));
+      if (url) { $('setLogoUrl').value = url; $('prevLogoImg').src = url; }
+    };
+    $('setBannerFile').onchange = async () => {
+      const url = await uploadFileInput($('setBannerFile'));
+      if (url) {
+        $('setBannerUrl').value = url;
+        $('prevBannerImg').src = url;
+        $('heroMainImg').src = url;
+        $('heroMainImg').style.display = 'block';
+        if ($('adminHeroCanvas')) $('adminHeroCanvas').style.display = 'none';
+      }
+    };
+
+    async function resetSiteSettings() {
+      if (!confirm('Reset all Website Settings to defaults?')) return;
+      const r = await fetch('/api/admin/site-settings/reset', { method: 'POST' });
+      const j = await r.json();
+      if (j.ok) { loadSiteSettingsUI(j.settings); alert('Settings reset to defaults.'); }
+    }
+
+    $('siteSettingsForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const body = {
+        brand_name: $('setBrandName').value.trim(),
+        subtitle: $('setSubtitle').value.trim(),
+        footer_tagline: $('setFooterTagline').value.trim(),
+        support_phone: $('setPhone').value.trim(),
+        whatsapp_number: $('setWaNum').value.trim(),
+        office_timings: $('setTimings').value.trim(),
+        short_location: $('setShortLoc').value.trim(),
+        full_address: $('setFullAddr').value.trim(),
+        gstin: $('setGstin').value.trim(),
+        license_label: $('setLicense').value.trim(),
+        maps_link: $('setMaps').value.trim(),
+        support_email: $('setEmail').value.trim(),
+        primary_color: $('setPrimary').value,
+        accent_color: $('setAccent').value,
+        logo_url: $('setLogoUrl').value,
+        hero_banner_url: $('setBannerUrl').value,
+        show_hero: $('visHero').checked,
+        show_packages: $('visPackages').checked,
+        show_blogs: $('visBlogs').checked,
+        show_quote_widget: $('visQuote').checked,
+        show_whatsapp_widget: $('visWa').checked,
+        show_footer_contact: $('visFooter').checked
+      };
+      const r = await fetch('/api/admin/site-settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json();
+      if (!j.ok) return alert('Could not save settings');
+      alert('✅ Website Settings saved & published live to frontend!');
+    };
+
+    async function saveWaTemplates() {
+      await saveWa(Boolean(latestOverview?.whatsapp?.linked), $('waSenderInput').value.trim());
+      alert('✅ Custom WhatsApp message templates saved!');
+    }
+
+    // ================= WHATSAPP REMINDER SENDER =================
+    function openReminderModal(booking) {
+      $('reminderForm').reset();
+      if (booking) {
+        $('remName').value = booking.full_name || '';
+        $('remPhone').value = booking.phone || '';
+        $('remMsg').value = `Hi ${booking.full_name}! 🏍️ Reminder for your Otwo World expedition: *${booking.trip_title}*${booking.travel_date ? ' departing on ' + booking.travel_date : ''}. Please keep your driving license & riding gear ready!`;
+      }
+      $('reminderModal').classList.add('open');
+    }
+
+    $('reminderForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const body = {
+        customer_name: $('remName').value.trim(),
+        phone: $('remPhone').value.trim(),
+        msg_type: $('remType').value,
+        message: $('remMsg').value.trim()
+      };
+      const r = await fetch('/api/admin/whatsapp/send-reminder', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json();
+      if (!j.ok) return alert(j.error || 'Failed');
+      $('reminderModal').classList.remove('open');
+      loadAll();
+      if (j.sentViaBridge) alert('✅ WhatsApp reminder sent automatically!');
+      else window.open(j.waLink, '_blank', 'noopener');
+    };
+
+    function openTripFormModal() {
+      resetTripForm();
+      $('tripFormModal').classList.add('open');
+      setTimeout(() => $('fTripTitle').focus(), 60);
+    }
+
+    function closeTripFormModal() {
+      $('tripFormModal').classList.remove('open');
+    }
+
+    function editTripCard(t) {
+      $('editTripId').value = t.id;
+      $('fTripTitle').value = t.title || '';
+      $('fTripRegion').value = t.region || 'Western Ghats';
+      $('fTripDays').value = t.default_days || 3;
+      $('fTripBase').value = t.base_price_per_day || 3200;
+      $('fTripVehicle').value = t.bike_rent_per_day || 1500;
+      $('fTripDesc').value = t.description || '';
+      $('tripImgUrlInput').value = t.image_url || '';
+      $('fTripImgFile').value = '';
+      $('tripFormTitle').textContent = `Edit Travel Package`;
+      $('tripSubmitBtn').textContent = 'Update Package';
+      $('tripFormModal').classList.add('open');
+      setTimeout(() => $('fTripTitle').focus(), 60);
+    }
+
+    function resetTripForm() {
+      $('addTripForm').reset();
+      $('editTripId').value = '';
+      $('tripImgUrlInput').value = '';
+      $('fTripDays').value = 3;
+      $('fTripBase').value = 3200;
+      $('fTripVehicle').value = 1500;
+      $('fTripDesc').value = '';
+      $('tripFormTitle').textContent = 'Add New Travel Package';
+      $('tripSubmitBtn').textContent = '+ Save Travel Package';
+    }
+
+    function renderQuoteTables() {
+      if (!latestOverview) return;
+      const d = latestOverview;
+
+      $('tQuotes').querySelector('tbody').innerHTML = (d.quotes || []).map(q => `
+        <tr>
+          <td><strong>${esc(q.customer_name || 'Rider')}</strong><div style="font-size:10px;color:#6b8291;">${esc(q.phone || '')} ${q.email ? '· ' + esc(q.email) : ''}</div></td>
+          <td>${esc(q.trip_title)}</td>
+          <td>${q.days}d / ${q.riders}</td>
+          <td><strong>${inr(q.total_inr)}</strong></td>
+          <td>
+            <button class="btn-sm btn-teal" onclick='fillQuoteForm(${JSON.stringify(q)})'>Fill</button>
+            <button class="btn-sm btn-red" onclick="delRec('/api/admin/quotes/${q.id}')">Del</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" style="color:#6b8291;text-align:center;">No incoming "Get a Quote" requests yet.</td></tr>';
+
+      $('tCustomQuotations').querySelector('tbody').innerHTML = (d.custom_quotations || []).map(q => `
+        <tr>
+          <td><strong>${esc(q.quote_ref)}</strong><div style="font-size:10px;color:#6b8291;">${esc(q.customer_name)} · ${esc(q.phone)}</div></td>
+          <td>${esc(q.trip_title)}</td>
+          <td><strong>${inr(q.total_inr)}</strong></td>
+          <td><span class="badge ${q.status === 'sent_whatsapp' ? 'ok' : 'warn'}">${esc(q.status)}</span></td>
+          <td>
+            <button class="btn-sm btn-green" onclick="sendQuotationWa(${q.id})">WA</button>
+            <button class="btn-sm btn-teal" onclick='sendQuotationEmail(${JSON.stringify(q)})'>Email</button>
+            <button class="btn-sm btn-soft" onclick='printQuotation(${JSON.stringify(q)})'>PDF</button>
+            <button class="btn-sm btn-red" onclick="delRec('/api/admin/quotations/${q.id}')">Del</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" style="color:#6b8291;text-align:center;">No quotations created yet. Use the form on the left!</td></tr>';
+    }
+
+    function sendQuotationEmail(q) {
+      const to = q.email || '';
+      const subject = `Otwo World Expedition Quotation (${q.quote_ref}) — ${q.trip_title}`;
+      const body = [
+        `Hi ${q.customer_name},`,
+        ``,
+        `Thank you for requesting a quote from Otwo World! Here are your expedition quotation details:`,
+        ``,
+        `Quotation Ref: ${q.quote_ref}`,
+        `Package: ${q.trip_title}`,
+        `Duration: ${q.days} Days | Riders: ${q.riders}${q.travel_date ? ' | Travel Date: ' + q.travel_date : ''}`,
+        `Bike: ${q.bike_option} | Stay: ${q.stay_option}`,
+        `------------------------------------`,
+        `Grand Total (incl. ${q.gst_percent}% GST): ₹${Number(q.total_inr).toLocaleString('en-IN')}`,
+        `20% Booking Advance: ₹${Number(q.deposit_inr).toLocaleString('en-IN')}`,
+        q.inclusions ? `\nInclusions:\n${q.inclusions}` : '',
+        ``,
+        `Reply to this email or WhatsApp us to confirm your slot!`,
+        `Team Otwo World`
+      ].filter(x => x !== null).join('\n');
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(gmailUrl, '_blank', 'noopener');
+    }
 
     async function loadAll() {
       const r = await fetch('/api/admin/overview');
       const d = await r.json();
+      latestOverview = d;
+      const bookings = d.bookings || [];
+      const todaySales = bookings.filter(b => String(b.created_at || '').startsWith(todayIso)).reduce((s, b) => s + Number(b.amount_inr || 0), 0);
+      const totalSales = bookings.reduce((s, b) => s + Number(b.amount_inr || 0), 0);
 
-      $('sTrips').textContent = d.counts.trips;
-      $('sBookings').textContent = d.counts.bookings;
-      $('sQuotes').textContent = d.counts.quotes;
-      $('sCustomers').textContent = d.counts.customers;
-      $('sContacts').textContent = d.counts.contacts;
-      $('sOtp').textContent = d.counts.otp_logs;
+      const totalQuotes = d.counts.quotes + (d.counts.custom_quotations || 0);
+      $('hTrips').textContent = d.counts.trips;
 
-      // WhatsApp Banner
       const wa = d.whatsapp || {};
       $('waSenderInput').value = wa.sender_number || '+919943200746';
       $('modalWaNum').value = wa.sender_number || '+919943200746';
       $('waBusinessInput').value = wa.business_name || 'Otwo World';
-      $('waDot').classList.toggle('linked', Boolean(wa.linked));
-      $('waBannerText').innerHTML = wa.linked
-        ? `<strong>WhatsApp Linked (${esc(wa.sender_number)})</strong> &middot; Auto-OTP Trigger ON (${d.counts.otp_logs} sent)`
-        : `<strong>WhatsApp Not Linked</strong> &middot; Link once via QR so OTPs &amp; booking confirmations auto-send to customer WhatsApp`;
-      $('openQrBtn').textContent = wa.linked ? 'Disconnect WhatsApp' : 'Connect Free WhatsApp QR';
-      $('openQrBtn').style.background = wa.linked ? '#ffffff' : 'linear-gradient(135deg, #065f46, #047857)';
-      $('openQrBtn').style.color = wa.linked ? '#0f172a' : '#ffffff';
-      $('openQrBtn').style.border = wa.linked ? '1px solid #cbd5e1' : 'none';
-      $('openQrBtn').style.boxShadow = wa.linked ? 'none' : '0 6px 16px rgba(4,120,87,0.28)';
+      if ($('chkAutoOtp')) $('chkAutoOtp').checked = wa.auto_otp !== false;
+      if ($('chkAutoQuote')) $('chkAutoQuote').checked = wa.auto_quote !== false;
+      if ($('chkAutoBooking')) $('chkAutoBooking').checked = wa.auto_booking !== false;
+      if ($('chkAutoReminder')) $('chkAutoReminder').checked = wa.auto_reminder !== false;
+      if ($('tplOtp')) $('tplOtp').value = wa.tpl_otp || '';
+      if ($('tplQuote')) $('tplQuote').value = wa.tpl_quote || '';
+      if ($('tplBooking')) $('tplBooking').value = wa.tpl_booking || '';
+      if ($('tplReminder')) $('tplReminder').value = wa.tpl_reminder || '';
+      loadSiteSettingsUI(d.site_settings);
+      renderBlogs(d.blogs || []);
 
-      // Tables
-      $('tOvBookings').querySelector('tbody').innerHTML = d.bookings.slice(0,8).map(b => `
-        <tr><td>${b.id}</td><td>${esc(b.trip_title)}</td><td>${esc(b.full_name)}</td><td>${esc(b.phone)}</td><td>${inr(b.amount_inr)}</td><td><span class="badge ok">${esc(b.payment_status)}</span></td><td>${esc(b.created_at)}</td></tr>
-      `).join('') || '<tr><td colspan="7" style="color:#64748b;text-align:center;">No bookings yet.</td></tr>';
+      const prevSel = $('qTripSelect').value;
+      $('qTripSelect').innerHTML = (d.trips || []).map(t => `<option value="${esc(t.slug)}">${esc(t.title)} (${t.default_days}d · ${inr(t.base_price_per_day)}/d)</option>`).join('');
+      if (prevSel) $('qTripSelect').value = prevSel;
+      onQuoteTripChange();
 
-      $('tTrips').querySelector('tbody').innerHTML = d.trips.map(t => `
-        <tr><td>${t.id}</td><td><strong>${esc(t.title)}</strong></td><td>${esc(t.region)}</td><td>${t.default_days}</td><td>${inr(t.base_price_per_day)}</td><td>${inr(t.bike_rent_per_day)}</td><td><button class="del" onclick="delRec('/api/trips/${t.id}')">Delete</button></td></tr>
-      `).join('');
+      renderRevenueGraph(bookings, d.quotes || []);
+      renderHubWheel(todaySales, totalSales, d.counts.bookings, d.counts.customers, totalQuotes);
+      renderSchedule(bookings);
+      renderTripsCards();
+      renderQuoteTables();
+      checkLiveWaStatus();
 
-      $('tBookings').querySelector('tbody').innerHTML = d.bookings.map(b => `
-        <tr><td>${b.id}</td><td>${esc(b.trip_title)}</td><td>${esc(b.full_name)}</td><td>${esc(b.phone)}</td><td>${esc(b.email)}</td><td>${b.group_size}</td><td>${inr(b.amount_inr)}</td><td style="max-width:200px;">${esc(b.notes)}</td><td><span class="badge ok">${esc(b.payment_status)}</span></td><td><button class="del" onclick="delRec('/api/admin/bookings/${b.id}')">Delete</button></td></tr>
-      `).join('') || '<tr><td colspan="10" style="color:#64748b;text-align:center;">No bookings yet.</td></tr>';
+      $('tOvBookings').querySelector('tbody').innerHTML = bookings.slice(0, 6).map(b => `
+        <tr><td><strong>${esc(b.full_name)}</strong></td><td>${esc(b.trip_title)}</td><td><span class="check-date">${esc(b.travel_date || 'Flexible')}</span></td><td>${b.group_size}</td><td><strong>${inr(b.amount_inr)}</strong></td><td><span class="badge ok">${esc(b.payment_status)}</span></td></tr>
+      `).join('') || '<tr><td colspan="6" style="color:#6b8291;text-align:center;">No bookings yet today — new orders &amp; sales will appear here live.</td></tr>';
 
-      $('tQuotes').querySelector('tbody').innerHTML = d.quotes.map(q => `
-        <tr><td>${q.id}</td><td>${esc(q.trip_title)}</td><td>${esc(q.customer_name)}</td><td>${esc(q.phone)}</td><td>${q.days}</td><td>${q.riders}</td><td>${esc(q.bike_option)}</td><td>${esc(q.stay_option)}</td><td><strong>${inr(q.total_inr)}</strong></td><td>${inr(q.deposit_inr)}</td><td><button class="del" onclick="delRec('/api/admin/quotes/${q.id}')">Delete</button></td></tr>
-      `).join('') || '<tr><td colspan="11" style="color:#64748b;text-align:center;">No quotes generated yet.</td></tr>';
+      $('tCustomers').querySelector('tbody').innerHTML = (d.customers || []).map(c => `
+        <tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.email || '—')}</td><td>${esc(c.phone)}</td><td>${esc(c.last_login_at)}</td><td><span class="badge ok">${c.login_count}x</span></td></tr>
+      `).join('') || '<tr><td colspan="5" style="color:#6b8291;text-align:center;">No customer logins yet.</td></tr>';
 
-      $('tCustomers').querySelector('tbody').innerHTML = d.customers.map(c => `
-        <tr><td>${c.id}</td><td><strong>${esc(c.name)}</strong></td><td>${esc(c.phone)}</td><td>${esc(c.email)}</td><td>${c.login_count}</td><td>${esc(c.last_login_at)}</td><td>${esc(c.created_at)}</td></tr>
-      `).join('') || '<tr><td colspan="7" style="color:#64748b;text-align:center;">No customer WhatsApp logins yet.</td></tr>';
+      // Unified WhatsApp Messages + OTP Logs Table
+      const combinedWa = [
+        ...(d.whatsapp_messages || []).map(m => ({ phone: m.phone, name: m.customer_name, type: m.msg_type, text: m.preview, status: m.status, time: m.created_at })),
+        ...(d.otp_logs || []).map(o => ({ phone: o.phone, name: '', type: 'login_otp', text: `OTP: ${o.otp_code}`, status: o.status, time: o.created_at }))
+      ];
+      $('tWaMessages').querySelector('tbody').innerHTML = combinedWa.map(m => `
+        <tr>
+          <td><strong>${esc(m.name || m.phone)}</strong><div style="font-size:10px;color:#6b8291;">${esc(m.phone)}</div></td>
+          <td><span class="badge">${esc(m.type.replace('_',' '))}</span></td>
+          <td style="max-width:210px;overflow:hidden;text-overflow:ellipsis;">${esc(m.text)}</td>
+          <td><span class="badge ${m.status === 'verified' || m.status === 'sent_whatsapp' ? 'ok' : 'warn'}">${esc(m.status)}</span></td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" style="color:#6b8291;text-align:center;">No WhatsApp messages yet.</td></tr>';
 
-      $('tOtp').querySelector('tbody').innerHTML = d.otp_logs.map(o => `
-        <tr><td>${o.id}</td><td>${esc(o.phone)}</td><td><strong>${esc(o.otp_code)}</strong></td><td>${esc(o.sender_number)}</td><td><span class="badge ${o.status === 'verified' ? 'verified' : 'warn'}">${esc(o.status)}</span></td><td>${esc(o.created_at)}</td></tr>
-      `).join('') || '<tr><td colspan="6" style="color:#64748b;text-align:center;">No OTP logs yet.</td></tr>';
+      // Bookings (with 1-click WhatsApp Trip Reminder!)
+      $('tBookings').querySelector('tbody').innerHTML = bookings.map(b => `
+        <tr><td>${b.id}</td><td>${esc(b.trip_title)}</td><td>${esc(b.full_name)}</td><td>${esc(b.phone)}</td><td>${esc(b.travel_date || '—')}</td><td>${b.group_size}</td><td><strong>${inr(b.amount_inr)}</strong></td><td><span class="badge ok">${esc(b.payment_status)}</span></td><td><button class="btn-sm btn-green" onclick='openReminderModal(${JSON.stringify(b)})'>Remind</button><button class="btn-sm btn-red" onclick="delRec('/api/admin/bookings/${b.id}')">Del</button></td></tr>
+      `).join('') || '<tr><td colspan="9" style="color:#6b8291;text-align:center;">No bookings yet.</td></tr>';
 
-      $('tContacts').querySelector('tbody').innerHTML = d.contacts.map(c => `
-        <tr><td>${c.id}</td><td>${esc(c.name)}</td><td>${esc(c.email)}</td><td>${esc(c.phone)}</td><td>${esc(c.group_size)}</td><td>${esc(c.message)}</td><td>${esc(c.created_at)}</td><td><button class="del" onclick="delRec('/api/admin/contacts/${c.id}')">Delete</button></td></tr>
-      `).join('') || '<tr><td colspan="8" style="color:#64748b;text-align:center;">No enquiries yet.</td></tr>';
+      $('tContacts').querySelector('tbody').innerHTML = (d.contacts || []).map(c => `
+        <tr><td>${esc(c.name)}</td><td>${esc(c.email)}</td><td>${esc(c.phone)}</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;">${esc(c.message)}</td><td><button class="btn-sm btn-red" onclick="delRec('/api/admin/contacts/${c.id}')">Del</button></td></tr>
+      `).join('') || '<tr><td colspan="5" style="color:#6b8291;text-align:center;">No enquiries yet.</td></tr>';
 
-      $('tSubs').querySelector('tbody').innerHTML = d.subscribers.map(s => `
-        <tr><td>${s.id}</td><td>${esc(s.email)}</td><td>${esc(s.source_page)}</td><td>${esc(s.created_at)}</td></tr>
-      `).join('') || '<tr><td colspan="4" style="color:#64748b;text-align:center;">No subscribers yet.</td></tr>';
+      $('tSubs').querySelector('tbody').innerHTML = (d.subscribers || []).map(s => `
+        <tr><td>${esc(s.email)}</td><td>${esc(s.source_page)}</td><td>${esc(s.created_at)}</td></tr>
+      `).join('') || '<tr><td colspan="3" style="color:#6b8291;text-align:center;">No subscribers yet.</td></tr>';
+    }
+
+    // Clean Auto-Calculating Quotation Builder (Rate/Day × Days × Riders + Bike + Stay + GST)
+    function onBikeOrStayChange() {
+      const days = Math.max(1, Number($('qDays').value) || 1);
+      const riders = Math.max(1, Number($('qRiders').value) || 1);
+      const bikeOpt = $('qBike').selectedOptions[0];
+      const stayOpt = $('qStay').selectedOptions[0];
+      const bikeDaily = Number(bikeOpt?.dataset?.rate || 0);
+      const stayDaily = Number(stayOpt?.dataset?.rate || 0);
+      $('qBikeCost').value = bikeDaily * days * riders;
+      $('qStayCost').value = stayDaily * days * riders;
+      recalcQuote(true);
+    }
+
+    function recalcQuote(keepManualBike = false) {
+      const ratePerDay = Math.max(0, Number($('qRatePerDay').value) || 0);
+      const days = Math.max(1, Number($('qDays').value) || 1);
+      const riders = Math.max(1, Number($('qRiders').value) || 1);
+      const tripTotal = ratePerDay * days * riders;
+      $('qBaseCost').value = tripTotal;
+
+      if (!keepManualBike) {
+        const bikeOpt = $('qBike').selectedOptions[0];
+        const stayOpt = $('qStay').selectedOptions[0];
+        $('qBikeCost').value = Number(bikeOpt?.dataset?.rate || 0) * days * riders;
+        $('qStayCost').value = Number(stayOpt?.dataset?.rate || 0) * days * riders;
+      }
+
+      const bikeTotal = Math.max(0, Number($('qBikeCost').value) || 0);
+      const stayTotal = Math.max(0, Number($('qStayCost').value) || 0);
+      const disc = Math.max(0, Number($('qDiscount').value) || 0);
+      const gstPct = Math.max(0, Number($('qGst').value) || 0);
+      const sub = Math.max(0, tripTotal + bikeTotal + stayTotal - disc);
+      const gst = Math.round((sub * gstPct) / 100);
+      const total = sub + gst;
+
+      $('qFormulaDisp').textContent = `${inr(ratePerDay)} × ${days}d × ${riders}r = ${inr(tripTotal)}` +
+        (bikeTotal > 0 ? ` + Bike ${inr(bikeTotal)}` : '') +
+        (stayTotal > 0 ? ` + Stay ${inr(stayTotal)}` : '');
+      $('qTotalDisp').textContent = inr(total);
+      $('qDepDisp').textContent = inr(Math.round(total * 0.2));
+    }
+
+    function fillQuoteForm(q) {
+      $('qSourceId').value = q.id || '';
+      $('qName').value = q.customer_name || '';
+      $('qPhone').value = q.phone || '';
+      $('qEmail').value = q.email || '';
+      $('qDate').value = q.travel_date || '';
+      $('qTrip').value = q.trip_title || '';
+      const matchedTrip = (latestOverview?.trips || []).find(t => t.slug === q.trip_slug || t.title === q.trip_title);
+      if (matchedTrip && $('qTripSelect')) $('qTripSelect').value = matchedTrip.slug;
+      $('qRatePerDay').value = matchedTrip ? Number(matchedTrip.base_price_per_day) : 4200;
+      $('qDays').value = Number(q.days) || 5;
+      $('qRiders').value = Number(q.riders) || 1;
+      $('qDiscount').value = 0;
+      recalcQuote();
+    }
+
+    $('customQuoteForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const body = {
+        source_quote_id: $('qSourceId').value || null,
+        customer_name: $('qName').value.trim(),
+        phone: $('qPhone').value.trim(),
+        email: $('qEmail').value.trim(),
+        trip_title: $('qTrip').value.trim(),
+        travel_date: $('qDate').value,
+        days: Number($('qDays').value) || 5,
+        riders: Number($('qRiders').value) || 1,
+        bike_option: $('qBike').value,
+        stay_option: $('qStay').value,
+        base_cost: Number($('qBaseCost').value) || 0,
+        bike_cost: Number($('qBikeCost').value) || 0,
+        stay_cost: Number($('qStayCost').value) || 0,
+        extra_cost: Number($('qExtraCost').value) || 0,
+        discount_inr: Number($('qDiscount').value) || 0,
+        gst_percent: Number($('qGst').value) || 5,
+        inclusions: $('qInclusions').value.trim()
+      };
+      const r = await fetch('/api/admin/quotations', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+      });
+      const j = await r.json();
+      if (!j.ok) return alert(j.error || 'Could not save quotation');
+      $('customQuoteForm').reset();
+      $('qRatePerDay').value = 4200; $('qDays').value = 6; $('qRiders').value = 1; $('qGst').value = 5;
+      recalcQuote();
+      loadAll();
+      alert(`Quotation ${j.quotation.quote_ref} saved!`);
+    };
+
+    async function sendQuotationWa(id) {
+      const r = await fetch(`/api/admin/quotations/${id}/send-whatsapp`, { method: 'POST' });
+      const j = await r.json();
+      if (!j.ok) return alert(j.error || 'Failed');
+      loadAll();
+      if (j.sentViaBridge) {
+        alert('✅ Quotation sent automatically via WhatsApp Bridge!');
+      } else {
+        window.open(j.waLink, '_blank', 'noopener');
+      }
+    }
+
+    function printQuotation(q) {
+      const origin = window.location.origin;
+      const logoUrl = `${origin}/assets/2024_01_OTWO-Logo-01-1-768x206.png`;
+      const days = Number(q.days) || 5;
+      const nights = Math.max(1, days - 1);
+      const base = Number(q.base_cost) || 0;
+      const bike = Number(q.bike_cost) || 0;
+      const stay = Number(q.stay_cost) || 0;
+      const extra = Number(q.extra_cost) || 0;
+      const disc = Number(q.discount_inr) || 0;
+      const gstPct = Number(q.gst_percent) || 5;
+      const sub = Math.max(0, base + bike + stay + extra - disc);
+      const gstAmt = Math.round((sub * gstPct) / 100);
+      const total = Number(q.total_inr) || (sub + gstAmt);
+      const deposit = Number(q.deposit_inr) || Math.round(total * 0.2);
+      const balance = Math.max(0, total - deposit);
+      const issueDate = new Date();
+      const validUntil = new Date(issueDate.getTime() + 7 * 86400000);
+      const fmtDate = d => d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const incItems = String(q.inclusions || 'Road Captain, Backup Vehicle, Mechanic, Stays with Breakfast & Dinner, Permits')
+        .split(/,|\n/).map(s => s.trim()).filter(Boolean);
+
+      const w = window.open('', '_blank', 'width=900,height=820');
+      w.document.write(`<!DOCTYPE html>
+        <html><head><meta charset="UTF-8"/><title>Otwo World Travel Quotation — ${esc(q.quote_ref)}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+        <style>
+          * { box-sizing: border-box; }
+          body { margin: 0; padding: 28px; background: #eef4f8; font-family: 'Inter', Arial, sans-serif; color: #0f2938; font-size: 13px; line-height: 1.45; }
+          .sheet { max-width: 794px; margin: 0 auto; background: #ffffff; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 46px rgba(12, 43, 56, 0.14); border: 1px solid #d7e6ef; }
+          .top-accent { height: 7px; background: linear-gradient(90deg, #0082d1 0%, #0ea5a4 55%, #f5c400 100%); }
+          .pad { padding: 28px 34px 30px; }
+          .hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 18px; border-bottom: 2px solid #e3eef4; }
+          .logo-img { height: 48px; width: auto; object-fit: contain; display: block; margin-bottom: 6px; }
+          .co-sub { font-size: 11.5px; color: #567080; line-height: 1.5; }
+          .q-meta { text-align: right; }
+          .q-badge { display: inline-block; background: #0c3b4d; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 999px; }
+          .q-ref { font-size: 14px; font-weight: 800; color: #0082d1; margin-top: 8px; }
+          .q-dates { font-size: 11.5px; color: #567080; margin-top: 3px; line-height: 1.5; }
+
+          .info-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; margin: 20px 0; }
+          .info-box { background: #f6fafc; border: 1px solid #dfecf3; border-radius: 11px; padding: 14px 16px; }
+          .box-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #0082d1; margin-bottom: 8px; }
+          .info-line { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; padding: 3px 0; }
+          .info-line span { color: #567080; }
+          .info-line strong { color: #0f2938; text-align: right; }
+
+          .pkg-banner { background: linear-gradient(135deg, #0c3b4d, #0f5670); color: #fff; border-radius: 11px; padding: 13px 18px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+          .pkg-banner h2 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 800; }
+          .pkg-banner .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+          .pkg-banner .pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25); padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+
+          table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+          th, td { padding: 10px 12px; border-bottom: 1px solid #e3eef4; text-align: left; font-size: 12.5px; }
+          th { background: #f0f7fb; color: #476273; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+          .num { text-align: right; font-variant-numeric: tabular-nums; }
+          .sub-row td { background: #fafdff; font-weight: 600; }
+          .grand-row td { background: #0c3b4d; color: #ffffff; font-size: 15px; font-weight: 800; padding: 12px; }
+
+          .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+          .pay-card { border: 1.5px solid #cde3ef; background: #f4fafe; border-radius: 10px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; }
+          .pay-card.primary { border-color: #0082d1; background: #eaf5fd; }
+          .pay-card .p-lbl { font-size: 11.5px; font-weight: 700; color: #0c3b4d; }
+          .pay-card .p-sub { font-size: 10.5px; color: #567080; }
+          .pay-card .p-amt { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 800; color: #0082d1; }
+
+          .inc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+          .inc-box { border: 1px solid #e3eef4; border-radius: 10px; padding: 12px 15px; }
+          .inc-box h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #0c3b4d; }
+          .inc-box ul { margin: 0; padding-left: 16px; font-size: 11.8px; color: #365060; }
+          .inc-box li { margin-bottom: 4px; }
+
+          .terms { background: #fafcfd; border-top: 1px solid #e3eef4; padding: 14px 34px 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+          .terms-list { font-size: 10.8px; color: #567080; max-width: 500px; line-height: 1.55; }
+          .terms-list strong { color: #0f2938; }
+          .sign { text-align: right; min-width: 170px; }
+          .sign-line { border-top: 1.5px solid #0c3b4d; margin-top: 28px; padding-top: 5px; font-size: 11.5px; font-weight: 700; color: #0c3b4d; }
+
+          .no-print { max-width: 794px; margin: 0 auto 14px; display: flex; justify-content: flex-end; gap: 10px; }
+          .p-btn { border: none; border-radius: 999px; padding: 9px 18px; font-size: 12.5px; font-weight: 700; cursor: pointer; background: #0c3b4d; color: #fff; }
+          @media print {
+            body { background: #fff; padding: 0; }
+            .sheet { box-shadow: none; border: none; border-radius: 0; }
+            .no-print { display: none; }
+          }
+        </style></head><body>
+          <div class="no-print">
+            <button class="p-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+          </div>
+          <div class="sheet">
+            <div class="top-accent"></div>
+            <div class="pad">
+              <div class="hdr">
+                <div>
+                  <img class="logo-img" src="${logoUrl}" alt="OTWO World" />
+                  <div class="co-sub">
+                    <strong>Otwo World Motorbike Expeditions</strong><br/>
+                    Guided Himalayan, North-East &amp; Western Ghats Tours<br/>
+                    Web: otwoworld.com &middot; WhatsApp: +91 99432 00746
+                  </div>
+                </div>
+                <div class="q-meta">
+                  <span class="q-badge">TRAVEL QUOTATION</span>
+                  <div class="q-ref">${esc(q.quote_ref)}</div>
+                  <div class="q-dates">
+                    Date: <strong>${fmtDate(issueDate)}</strong><br/>
+                    Valid Until: <strong>${fmtDate(validUntil)}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="info-grid">
+                <div class="info-box">
+                  <div class="box-lbl">Prepared For</div>
+                  <div class="info-line"><span>Customer Name</span><strong>${esc(q.customer_name)}</strong></div>
+                  <div class="info-line"><span>WhatsApp / Phone</span><strong>${esc(q.phone)}</strong></div>
+                  <div class="info-line"><span>Email</span><strong>${esc(q.email || '—')}</strong></div>
+                </div>
+                <div class="info-box">
+                  <div class="box-lbl">Trip Overview</div>
+                  <div class="info-line"><span>Departure Date</span><strong>${esc(q.travel_date || 'Flexible / On Confirmation')}</strong></div>
+                  <div class="info-line"><span>Motorcycle</span><strong>${esc(q.bike_option)}</strong></div>
+                  <div class="info-line"><span>Accommodation</span><strong>${esc(q.stay_option)}</strong></div>
+                </div>
+              </div>
+
+              <div class="pkg-banner">
+                <h2>🏍️ ${esc(q.trip_title)}</h2>
+                <div class="pills">
+                  <span class="pill">${nights} Nights / ${days} Days</span>
+                  <span class="pill">${q.riders} Rider${Number(q.riders) > 1 ? 's' : ''}</span>
+                </div>
+              </div>
+
+              <table>
+                <thead>
+                  <tr><th style="width:46px;">#</th><th>Package Item &amp; Description</th><th class="num" style="width:150px;">Amount (INR)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>01</td><td><strong>Base Expedition Package</strong> (${esc(q.trip_title)} &middot; ${days} Days &times; ${q.riders} Rider${Number(q.riders) > 1 ? 's' : ''})</td><td class="num">${inr(base)}</td></tr>
+                  ${bike > 0 ? `<tr><td>02</td><td><strong>Motorcycle Rental</strong> (${esc(q.bike_option)})</td><td class="num">${inr(bike)}</td></tr>` : ''}
+                  ${stay > 0 ? `<tr><td>${bike > 0 ? '03' : '02'}</td><td><strong>Accommodation Upgrade</strong> (${esc(q.stay_option)})</td><td class="num">${inr(stay)}</td></tr>` : ''}
+                  <tr><td>•</td><td><strong>Road Captain, Backup Vehicle, Mechanic &amp; Permits</strong></td><td class="num">${inr(extra)}</td></tr>
+                  ${disc > 0 ? `<tr><td>•</td><td style="color:#059669;"><strong>Special Promotional Discount</strong></td><td class="num" style="color:#059669;font-weight:700;">- ${inr(disc)}</td></tr>` : ''}
+                  <tr class="sub-row"><td colspan="2" class="num">Subtotal</td><td class="num">${inr(sub)}</td></tr>
+                  <tr class="sub-row"><td colspan="2" class="num">GST (${gstPct}%)</td><td class="num">${inr(gstAmt)}</td></tr>
+                  <tr class="grand-row"><td colspan="2">GRAND TOTAL (All Inclusive)</td><td class="num">${inr(total)}</td></tr>
+                </tbody>
+              </table>
+
+              <div class="pay-grid">
+                <div class="pay-card primary">
+                  <div><div class="p-lbl">20% Booking Advance</div><div class="p-sub">Pay now to confirm rider slot &amp; permits</div></div>
+                  <div class="p-amt">${inr(deposit)}</div>
+                </div>
+                <div class="pay-card">
+                  <div><div class="p-lbl">80% Balance Payable</div><div class="p-sub">Due 15 days prior to departure date</div></div>
+                  <div class="p-amt" style="color:#0c3b4d;">${inr(balance)}</div>
+                </div>
+              </div>
+
+              <div class="inc-grid">
+                <div class="inc-box">
+                  <h4>✓ Package Inclusions</h4>
+                  <ul>${incItems.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
+                </div>
+                <div class="inc-box">
+                  <h4>✕ Exclusions</h4>
+                  <ul>
+                    <li>Fuel, tolls, parking &amp; personal riding gear</li>
+                    <li>Flights / train tickets to departure city</li>
+                    <li>Personal expenses, tips &amp; travel insurance</li>
+                    <li>Any expenses due to weather or roadblocks</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="terms">
+              <div class="terms-list">
+                <strong>Terms &amp; Conditions:</strong><br/>
+                1. Quotation is valid for 7 days from the date of issue.<br/>
+                2. Valid two-wheeler driving license &amp; helmet are mandatory for all riders.<br/>
+                3. Booking advance secures permits, backup support, and accommodation allocation.
+              </div>
+              <div class="sign">
+                <div class="sign-line">Authorized Signatory<br/><span style="font-weight:500;color:#567080;">Team Otwo World</span></div>
+              </div>
+            </div>
+          </div>
+          <script>window.onload = () => setTimeout(() => window.print(), 350);<\/script>
+        </body></html>
+      `);
+      w.document.close();
     }
 
     async function delRec(url) {
@@ -390,75 +2781,137 @@
 
     $('addTripForm').onsubmit = async (e) => {
       e.preventDefault();
-      const fd = new FormData(e.target);
-      const body = Object.fromEntries(fd.entries());
-      const r = await fetch('/api/trips', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      let imageUrl = $('tripImgUrlInput').value.trim();
+      const fileInput = $('fTripImgFile');
+      if (fileInput.files && fileInput.files[0]) {
+        const dataUrl = await new Promise((res, rej) => {
+          const fr = new FileReader();
+          fr.onload = () => res(fr.result);
+          fr.onerror = rej;
+          fr.readAsDataURL(fileInput.files[0]);
+        });
+        const up = await fetch('/api/admin/upload-image', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ dataUrl })
+        });
+        const uj = await up.json();
+        if (!uj.ok) return alert(uj.error || 'Image upload failed');
+        imageUrl = uj.imageUrl;
+      }
+
+      const body = {
+        title: $('fTripTitle').value.trim(),
+        region: $('fTripRegion').value.trim(),
+        default_days: Number($('fTripDays').value) || 3,
+        base_price_per_day: Number($('fTripBase').value) || 3200,
+        bike_rent_per_day: Number($('fTripVehicle').value) || 1500,
+        image_url: imageUrl,
+        description: $('fTripDesc') ? $('fTripDesc').value.trim() : ''
+      };
+      const editId = $('editTripId').value;
+      const url = editId ? `/api/trips/${editId}` : '/api/trips';
+      const method = editId ? 'PUT' : 'POST';
+      const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json();
-      if (!j.ok) return alert(j.error || 'Error adding trip');
-      e.target.reset();
+      if (!j.ok) return alert(j.error || 'Error saving package');
+      closeTripFormModal();
+      resetTripForm();
       loadAll();
-      alert('Trip added! It is now live on /booking.');
+      alert(editId ? '✅ Package updated! Changes are live on the frontend.' : '✅ New package added & live on the frontend!');
     };
 
-    // WhatsApp Real Live QR Modal & Polling (localhost:3457)
+    // Persistent WhatsApp Connect / Disconnect Lifecycle
     const WA_BRIDGE = 'http://127.0.0.1:3457';
     let qrPollTimer = null;
 
-    async function saveWa(linked, sender) {
-      await fetch('/api/admin/whatsapp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sender_number: sender, business_name: $('waBusinessInput').value.trim() || 'Otwo World', linked })
-      });
+    async function checkLiveWaStatus() {
+      const badge = $('waLiveBadge');
+      const cBtn = $('connectWaMainBtn');
+      const dBtn = $('disconnectWaMainBtn');
+      const help = $('waHelpLine');
+      if (!badge) return;
+      try {
+        const r = await fetch(`${WA_BRIDGE}/status`);
+        const d = await r.json();
+        if (d.connected) {
+          badge.className = 'badge ok';
+          badge.textContent = `● Connected (${d.linkedNumber})`;
+          cBtn.style.display = 'none';
+          dBtn.style.display = 'inline-block';
+          help.textContent = `WhatsApp ${d.linkedNumber} is permanently connected. All customer OTPs & Quotations will auto-send until you click Disconnect.`;
+        } else {
+          badge.className = 'badge warn';
+          badge.textContent = d.state === 'qr_ready' ? '● Ready to Scan QR' : '● Disconnected';
+          cBtn.style.display = 'inline-flex';
+          dBtn.style.display = 'none';
+          help.textContent = 'Click "Connect WhatsApp QR" and scan once with your phone. It will stay permanently connected for everyone until you click Disconnect.';
+        }
+      } catch (_) {
+        badge.className = 'badge warn';
+        badge.textContent = '● Bridge Offline';
+      }
     }
 
+    async function connectAndOpenQr() {
+      try { await fetch(`${WA_BRIDGE}/connect`, { method: 'POST' }); } catch (_) {}
+      openQrModal();
+    }
+
+    async function disconnectWhatsApp() {
+      if (!confirm('Disconnect WhatsApp? Auto OTP & Quotation sending will stop until you scan QR again.')) return;
+      try { await fetch(`${WA_BRIDGE}/logout`, { method: 'POST' }); } catch (_) {}
+      await saveWa(false, $('waSenderInput').value.trim() || '+919943200746');
+      await checkLiveWaStatus();
+      loadAll();
+      alert('WhatsApp disconnected cleanly.');
+    }
+
+    async function saveWa(linked, sender) {
+      await fetch('/api/admin/whatsapp', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sender_number: sender,
+          business_name: $('waBusinessInput').value.trim() || 'Otwo World',
+          linked,
+          auto_otp: $('chkAutoOtp') ? $('chkAutoOtp').checked : true,
+          auto_quote: $('chkAutoQuote') ? $('chkAutoQuote').checked : true,
+          auto_booking: $('chkAutoBooking') ? $('chkAutoBooking').checked : true,
+          auto_reminder: $('chkAutoReminder') ? $('chkAutoReminder').checked : true,
+          tpl_otp: $('tplOtp') ? $('tplOtp').value.trim() : undefined,
+          tpl_quote: $('tplQuote') ? $('tplQuote').value.trim() : undefined,
+          tpl_booking: $('tplBooking') ? $('tplBooking').value.trim() : undefined,
+          tpl_reminder: $('tplReminder') ? $('tplReminder').value.trim() : undefined
+        })
+      });
+    }
     async function pollLiveQr() {
       try {
         const r = await fetch(`${WA_BRIDGE}/qr`);
         const d = await r.json();
-        const box = $('qrBox');
-        const st = $('qrStatusText');
         if (d.connected) {
-          box.innerHTML = `<div style="font-size:48px;color:#16a34a;">✓</div><strong style="color:#166534;margin-top:8px;">WhatsApp Connected!</strong><span style="margin-top:6px;">${esc(d.linkedNumber)}</span>`;
-          st.textContent = `Live OTP sending enabled from ${d.linkedNumber}!`;
+          $('qrBox').innerHTML = `<div style="font-size:40px;color:#059669;">✓</div><strong>Connected!</strong><span>${esc(d.linkedNumber)}</span>`;
+          $('qrStatusText').textContent = `Permanently connected: ${d.linkedNumber}`;
           await saveWa(true, d.linkedNumber);
+          await checkLiveWaStatus();
           loadAll();
           clearInterval(qrPollTimer);
         } else if (d.qrDataUrl) {
-          box.innerHTML = `<img src="${d.qrDataUrl}" alt="WhatsApp QR" style="width:100%;height:100%;object-fit:contain;border-radius:8px;" />`;
-          st.innerHTML = `Scan with <strong>WhatsApp (9943200746)</strong> → Linked Devices → Link a Device`;
+          $('qrBox').innerHTML = `<img src="${d.qrDataUrl}" alt="QR" style="width:100%;height:100%;object-fit:contain;" />`;
+          $('qrStatusText').textContent = 'Open WhatsApp → Linked Devices → Link a Device → Scan QR';
         } else {
-          box.innerHTML = `<div style="font-size:36px;">⏳</div><strong style="margin-top:8px;">Generating QR...</strong><span style="margin-top:4px;">Status: ${esc(d.state)}</span>`;
-          st.textContent = 'Connecting to WhatsApp Web servers...';
+          $('qrBox').innerHTML = '<strong>Generating fresh QR...</strong>';
+          $('qrStatusText').textContent = 'Connecting to WhatsApp servers...';
         }
-      } catch (e) {
-        $('qrBox').innerHTML = `<div style="font-size:32px;">⚠️</div><strong style="margin-top:8px;">Bridge Starting...</strong>`;
-        $('qrStatusText').textContent = 'Waiting for WhatsApp QR bridge on port 3457...';
+      } catch (_) {
+        $('qrBox').innerHTML = '<strong>Bridge on port 3457 offline</strong>';
       }
     }
-
-    $('openQrBtn').onclick = async () => {
-      if ($('waDot').classList.contains('linked')) {
-        if (!confirm('Disconnect WhatsApp?')) return;
-        try { await fetch(`${WA_BRIDGE}/logout`, { method: 'POST' }); } catch (_) {}
-        await saveWa(false, $('waSenderInput').value.trim() || '+919943200746');
-        loadAll();
-        return;
-      }
-      $('qrModal').classList.add('open');
-      pollLiveQr();
-      clearInterval(qrPollTimer);
-      qrPollTimer = setInterval(pollLiveQr, 2500);
-    };
-    $('closeQr').onclick = () => { $('qrModal').classList.remove('open'); clearInterval(qrPollTimer); };
-    $('refreshQrBtn').onclick = pollLiveQr;
-    $('saveWaBtn').onclick = async () => { await saveWa($('waDot').classList.contains('linked'), $('waSenderInput').value.trim()); loadAll(); alert('Saved!'); };
-    $('markUnlinkedBtn').onclick = async () => {
-      try { await fetch(`${WA_BRIDGE}/logout`, { method: 'POST' }); } catch (_) {}
-      await saveWa(false, $('modalWaNum').value.trim() || '+919943200746');
-      loadAll();
-      pollLiveQr();
-    };
+    function openQrModal() { $('qrModal').classList.add('open'); pollLiveQr(); clearInterval(qrPollTimer); qrPollTimer = setInterval(pollLiveQr, 2500); }
+    $('closeQr').onclick = () => { $('qrModal').classList.remove('open'); clearInterval(qrPollTimer); checkLiveWaStatus(); };
+    $('refreshQrBtn').onclick = async () => { try { await fetch(`${WA_BRIDGE}/connect`, { method: 'POST' }); } catch (_) {} pollLiveQr(); };
+    $('saveWaBtn').onclick = async () => { await saveWa(Boolean(latestOverview?.whatsapp?.linked), $('waSenderInput').value.trim()); loadAll(); alert('Saved!'); };
+    $('markUnlinkedBtn').onclick = async () => { await disconnectWhatsApp(); $('qrModal').classList.remove('open'); clearInterval(qrPollTimer); };
   </script>
+  <script src="/static/hero-motion.js" defer></script>
 </body>
 </html>

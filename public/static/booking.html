@@ -578,18 +578,24 @@
     }
     $('tripSelect').addEventListener('change', refreshHero);
 
-    // GET QUOTE -> Saves in SQLite (Rust) & opens Proposal Modal
+    // GET QUOTE -> Saves in SQLite, reflects in Super Admin Quotations & auto-dispatches to Phone/Email
     $('quoteBtn').onclick = async () => {
       const t = getSelectedTrip();
       if (!t) return;
       const days = Number($('daysRange').value);
+      const custName = $('nameInput').value.trim() || (currentSession?.name || '');
+      const custPhone = $('phoneInput').value.trim() || (currentSession?.phone || '');
+      const custEmail = $('emailInput').value.trim() || (currentSession?.email || '');
+      const travelDate = ($('dateInput') && $('dateInput').value) ? $('dateInput').value : '';
       const r = await fetch('/api/quotes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           trip_slug: t.slug,
-          customer_name: $('nameInput').value.trim(),
-          phone: $('phoneInput').value.trim(),
+          customer_name: custName,
+          phone: custPhone,
+          email: custEmail,
+          travel_date: travelDate,
           days, riders,
           bike_option: selectedBike,
           stay_option: selectedStay
@@ -597,6 +603,7 @@
       });
       const j = await r.json();
       if (!j.ok) return toast(j.error || 'Could not generate quote', true);
+      if (j.whatsappSent) toast('Quotation sent to your WhatsApp!');
 
       const b = j.breakdown;
       lastQuote = { id: j.quoteId, title: j.tripTitle, days, riders, total: b.totalInr, deposit: b.depositInr, city: $('citySelect').value };
@@ -667,7 +674,14 @@
       const j = await r.json();
       if (!j.ok) return toast(j.error || 'OTP failed', true);
       $('otpStep2').style.display = 'block';
-      toast(j.whatsappSent ? `OTP sent to WhatsApp ${phone}!` : j.message);
+      if (j.whatsappSent) {
+        toast(`OTP sent to WhatsApp ${phone}!`);
+      } else if (j.demoOtp) {
+        $('otpCodeInput').value = j.demoOtp;
+        toast(`WhatsApp QR not linked yet — Demo OTP: ${j.demoOtp} (auto-filled)`);
+      } else {
+        toast(j.message);
+      }
     };
 
     $('verifyOtpBtn').onclick = async () => {
@@ -688,6 +702,26 @@
       finalizeBooking();
     };
 
+    // Live Frontend Sync with Super Admin → Website Settings
+    async function applySiteSettings() {
+      try {
+        const r = await fetch('/api/site-settings');
+        const j = await r.json();
+        if (!j.ok || !j.settings) return;
+        const s = j.settings;
+        if (s.brand_name) document.title = `Custom Trip & Quote Builder — ${s.brand_name}`;
+        if (s.primary_color) document.documentElement.style.setProperty('--navy', s.primary_color);
+        if (s.accent_color) {
+          document.documentElement.style.setProperty('--gold', s.accent_color);
+          document.documentElement.style.setProperty('--gold-hi', s.accent_color);
+        }
+        if (s.logo_url) {
+          document.querySelectorAll('header img, .nav-logo img').forEach(img => { img.src = s.logo_url; });
+        }
+      } catch (_) {}
+    }
+
+    applySiteSettings();
     updateUserBadge();
     loadTrips();
   </script>
