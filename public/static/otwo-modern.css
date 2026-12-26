@@ -299,34 +299,47 @@ img { display: block; max-width: 100%; }
   .om-lux-card { aspect-ratio: 4 / 3; }
 }
 
-/* ---------- Travel With Otwo (Clean Framed Real Group Photo) ---------- */
-.om-travel-sec { background: #FFFFFF; padding: clamp(48px, 6vw, 76px) 0; text-align: center; }
+/* ---------- Travel With Otwo (Single-Screen Trust-Building Real Group Frame) ---------- */
+.om-travel-sec { background: #FFFFFF; padding: 38px 0 42px; text-align: center; }
 .om-travel-title {
-  margin: 0 0 28px; font-family: var(--font-serif); font-size: clamp(28px, 3.4vw, 42px);
+  margin: 0 0 6px; font-family: var(--font-serif); font-size: clamp(26px, 3vw, 36px);
   font-weight: 600; letter-spacing: -0.015em; color: #141414;
 }
+.om-travel-sub {
+  margin: 0 auto 20px; max-width: 620px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 500; line-height: 1.5;
+  color: #57524A;
+}
 .om-group-frame {
-  max-width: 820px; margin: 0 auto 26px; padding: 12px;
-  background: #FFFFFF; border: 1px solid #E5E0D8; border-radius: 22px;
-  box-shadow: 0 22px 54px rgba(20, 20, 20, 0.09);
+  max-width: 720px; margin: 0 auto 18px; padding: 10px;
+  background: #FFFFFF; border: 1px solid #E5E0D8; border-radius: 18px;
+  box-shadow: 0 18px 44px rgba(20, 20, 20, 0.08);
 }
 .om-group-frame-inner {
-  position: relative; aspect-ratio: 16 / 10; border-radius: 13px; overflow: hidden;
+  position: relative; height: clamp(240px, 36vh, 330px); border-radius: 11px; overflow: hidden;
   background: #1a1a1a;
 }
 .om-group-frame-inner img {
-  width: 100%; height: 100%; object-fit: cover; object-position: center 74%;
+  width: 100%; height: 100%; object-fit: cover; object-position: center 62%;
   display: block;
+}
+.om-travel-foot {
+  display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
+}
+.om-travel-trust {
+  font-family: var(--font-head); font-size: 12px; font-weight: 600; color: #57524A;
+  letter-spacing: 0.03em;
 }
 .om-join-btn {
   display: inline-flex; align-items: center; justify-content: center;
-  padding: 11px 30px; border-radius: 999px;
-  background: #141414; color: #FFFFFF;
-  font-family: var(--font-head); font-size: 13px; font-weight: 700;
+  padding: 10px 26px; border-radius: 999px;
+  background: linear-gradient(135deg, #E06324 0%, #B84214 100%); color: #FFFFFF;
+  font-family: var(--font-head); font-size: 12px; font-weight: 700;
   letter-spacing: 0.08em; text-transform: uppercase;
-  transition: background 0.22s var(--ease), color 0.22s, transform 0.22s var(--ease);
+  box-shadow: 0 8px 20px rgba(200, 75, 23, 0.28);
+  transition: transform 0.22s var(--ease), box-shadow 0.22s;
 }
-.om-join-btn:hover { background: #C84B17; color: #FFFFFF; transform: translateY(-2px); }
+.om-join-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(200, 75, 23, 0.42); }
 .om-video-box {
   position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
   box-shadow: 0 14px 36px rgba(0,0,0,0.16); background: #0d0d0d;
