@@ -103,17 +103,17 @@
       });
     }
 
-    // Full-Page Living Multi-Scene Cinematic Motion Background on all 9 Itinerary Pages (ZERO YouTube = ZERO |< || >| icons ever!)
+    // Full-Page Living Multi-Scene Crisp HD Motion Background on all 9 Itinerary Pages (ZERO blurry thumbnails, ZERO YouTube!)
     const ITIN_SCENES = {
-      '/mustang-nepal':         ['/assets/2024_04_gs4skqpuhhk41-scaled.jpg', '/assets/hero-ride-snow.jpg', '/assets/prep-expedition-bike.jpg', '/assets/2024_04_62c4e8b87c9c992f021a00f221942692.jpg'],
-      '/bhubhu-nepal':          ['/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg', '/assets/prep-expedition-bike.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg'],
-      '/darjeeling-west-bengal':['/assets/elementor_thumbs_WhatsApp-Image-2024-04-17-at-12.30.08-AM-1-qmt3x1zymaferf1eqfz8ze053o57j7metzv90sakks.jpeg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', '/assets/hero-ride-snow.jpg'],
-      '/cherrapunji-meghalaya': ['/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg'],
-      '/kaho-arunachal-pradesh':['/assets/2024_04_1636477717_evjc847vgaelyp2.jpg', '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', '/assets/prep-expedition-bike.jpg'],
-      '/majuli-assam':          ['/assets/elementor_thumbs_1567509923_illlll-qmvkmc7ej7sj12m779ao82p8cyuu9lqiva5varkw4s.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg'],
-      '/kaziranga-assam':       ['/assets/elementor_thumbs_WhatsApp-Image-2024-04-17-at-1.10.08-AM-5-qmt5t7aq3vpsho1uswfir6x7jc97l85u7akjkz91gs.jpeg', '/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/2024_04_120151129044132192259-1536x1024-1.jpg'],
-      '/sakleshpur-karnataka':  ['/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg', '/assets/hero-ride-valley.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg'],
-      '/masinagudi-tamil-nadu': ['/assets/elementor_thumbs_R-7-qmw005q3a3xhm05ua5ecttjcgv5chjd3cfpxmwfc18.jpeg', '/assets/2024_04_120151129044132192259-1536x1024-1.jpg', '/assets/hero-ride-valley.jpg']
+      '/mustang-nepal':         ['/assets/2024_04_Things-to-do-in-Mustang-Nepal-1.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', '/assets/hero-ride-snow.jpg', '/assets/prep-expedition-bike.jpg'],
+      '/bhubhu-nepal':          ['/assets/dest-hero-ladakh.jpg', '/assets/prep-expedition-bike.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg'],
+      '/darjeeling-west-bengal':['/assets/dest-hero-alps.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', '/assets/dest-hero-valley.jpg'],
+      '/cherrapunji-meghalaya': ['/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', '/assets/dest-hero-valley.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg'],
+      '/kaho-arunachal-pradesh':['/assets/2024_04_walong-market-sudipta-sagar-kalita-scaled-1.jpg', '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', '/assets/dest-hero-valley.jpg'],
+      '/majuli-assam':          ['/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/dest-hero-road.jpg', '/assets/2024_04_120151129044132192259-1536x1024-1.jpg'],
+      '/kaziranga-assam':       ['/assets/2024_04_120151129044132192259-1536x1024-1.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/dest-hero-valley.jpg'],
+      '/sakleshpur-karnataka':  ['/assets/dest-hero-valley.jpg', '/assets/hero-ride-valley.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg'],
+      '/masinagudi-tamil-nadu': ['/assets/2024_04_MASINAGUDI.jpg', '/assets/hero-ride-valley.jpg', '/assets/2024_04_120151129044132192259-1536x1024-1.jpg']
     };
     const matchedScenes = ITIN_SCENES[path];
     if (matchedScenes && !document.getElementById('omLiveBgWrap')) {
@@ -124,7 +124,7 @@
       const frames = matchedScenes.map((src, i) => {
         const div = document.createElement('div');
         div.style.cssText = 'position:absolute;inset:0;transition:opacity 1.4s ease;opacity:' + (i === 0 ? '1' : '0') + ';';
-        div.innerHTML = `<img src="${src}" alt="" style="width:100%;height:100%;object-fit:cover;animation:omExpGlide 14s ease-in-out infinite alternate;" />`;
+        div.innerHTML = `<img src="${src}" alt="" style="width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(1.08);animation:omExpGlide 14s ease-in-out infinite alternate;" />`;
         bgWrap.appendChild(div);
         return div;
       });
