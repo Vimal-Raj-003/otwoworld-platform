@@ -151,7 +151,7 @@
   </section>
 
   <script>
-    (function () {
+    document.addEventListener('DOMContentLoaded', function () {
       // ===== CLEAN CONTINUOUS 4K FRONT-VIEW MOTORCYCLE RIDING HERO =====
       const scenes = Array.from(document.querySelectorAll('#omRideStage .om-ride-scene'));
       let rCur = 0, rTimer = null;
@@ -249,7 +249,7 @@
         a.innerHTML = `<div class="om-trip-img"><img src="${g.img}" alt="${g.title}" loading="lazy"/></div><div class="om-trip-body"><h3>${g.title}</h3><p>${g.desc}</p><div class="om-trip-btns"><a href="/${g.slug}" class="om-tbtn om-tbtn-outline">View Itinerary</a></div></div>`;
         gg.appendChild(a);
       });
-    })();
+    });
   </script>
 
   <section class="om-newsletter">
