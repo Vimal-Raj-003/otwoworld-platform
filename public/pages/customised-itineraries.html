@@ -178,14 +178,21 @@
       margin-bottom: 14px;
     }
     .om-ci-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(15,118,110,0.12);
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #f0fdfa 0%, #e0f2fe 100%);
+      border: 1px solid rgba(15,118,110,0.16);
       color: #0F766E;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 6px 14px rgba(15,118,110,0.08);
+    }
+    .om-ci-icon svg {
+      width: 30px;
+      height: 30px;
+      display: block;
     }
     .om-ci-idx {
       font-size: 24px;
@@ -437,7 +444,16 @@
       <div class="om-ci-grid-6">
         <article class="om-ci-card">
           <div class="om-ci-card-top">
-            <div class="om-ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+            <div class="om-ci-icon" aria-hidden="true">
+              <!-- 01: Authentic 25+ Years Experience Award Medal -->
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.5 22.5L9.5 32.5L15 29.8L18 33L18 23.5" fill="#0F766E" opacity="0.22" stroke="#0F766E" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M23.5 22.5L26.5 32.5L21 29.8L18 33L18 23.5" fill="#0F766E" opacity="0.35" stroke="#0F766E" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="18" cy="14" r="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                <circle cx="18" cy="14" r="7.2" fill="#FDE68A" stroke="#B45309" stroke-width="1" stroke-dasharray="2 1.5"/>
+                <text x="18" y="17.2" text-anchor="middle" font-family="Plus Jakarta Sans, Manrope, sans-serif" font-size="8.8" font-weight="800" fill="#0C3B4D">25+</text>
+              </svg>
+            </div>
             <span class="om-ci-idx">01</span>
           </div>
           <h3>25+ Years Experience</h3>
@@ -446,7 +462,15 @@
 
         <article class="om-ci-card">
           <div class="om-ci-card-top">
-            <div class="om-ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+            <div class="om-ci-icon" aria-hidden="true">
+              <!-- 02: Transparent Value (Rupee Price Tag + Verified Check) -->
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 10.5C6 8.567 7.567 7 9.5 7H22.5C24.433 7 26 8.567 26 10.5V27.5L22.5 25.2L19 27.5L16 25.2L13 27.5L9.5 25.2L6 27.5V10.5Z" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.9" stroke-linejoin="round"/>
+                <path d="M12.2 12.2H19.6M12.2 15.2H19.6M15.8 12.2C17.5 12.2 18.4 13.1 18.4 14.7C18.4 16.5 17 17.6 14.5 17.6H12.5L18.4 22.4" stroke="#0C3B4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="26.5" cy="24.5" r="5.5" fill="#10B981" stroke="#FFFFFF" stroke-width="1.8"/>
+                <path d="M24.2 24.5L25.8 26.1L29 22.9" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
             <span class="om-ci-idx">02</span>
           </div>
           <h3>Transparent Value</h3>
@@ -455,7 +479,18 @@
 
         <article class="om-ci-card">
           <div class="om-ci-card-top">
-            <div class="om-ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="om-ci-icon" aria-hidden="true">
+              <!-- 03: Solo or Private Rider Squad -->
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="26.5" cy="12.5" r="3.6" fill="#BAE6FD" stroke="#0C3B4D" stroke-width="1.7"/>
+                <path d="M22.8 26.5V24.2C22.8 21.8 24.5 20.2 26.8 20.2C29.4 20.2 31.2 21.9 31.2 24.4V26.5" fill="#BAE6FD" stroke="#0C3B4D" stroke-width="1.7" stroke-linecap="round"/>
+                <circle cx="9.5" cy="12.5" r="3.6" fill="#BAE6FD" stroke="#0C3B4D" stroke-width="1.7"/>
+                <path d="M4.8 26.5V24.4C4.8 21.9 6.6 20.2 9.2 20.2C11.5 20.2 13.2 21.8 13.2 24.2V26.5" fill="#BAE6FD" stroke="#0C3B4D" stroke-width="1.7" stroke-linecap="round"/>
+                <circle cx="18" cy="11.2" r="4.6" fill="#0F766E" stroke="#0C3B4D" stroke-width="1.8"/>
+                <path d="M15.2 10.6C16.2 9.8 19.8 9.8 20.8 10.6" stroke="#FEF08A" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M10.8 28V24.8C10.8 21.5 13.8 19.2 18 19.2C22.2 19.2 25.2 21.5 25.2 24.8V28H10.8Z" fill="#0F766E" stroke="#0C3B4D" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </div>
             <span class="om-ci-idx">03</span>
           </div>
           <h3>Solo or Private Groups</h3>
@@ -464,7 +499,14 @@
 
         <article class="om-ci-card">
           <div class="om-ci-card-top">
-            <div class="om-ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="om-ci-icon" aria-hidden="true">
+              <!-- 04: Uncompromised Safety (Medical & Support Shield) -->
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 4.5L7 8.8V17.4C7 24.4 11.7 29.8 18 32C24.3 29.8 29 24.4 29 17.4V8.8L18 4.5Z" fill="#CCFBF1" stroke="#0F766E" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M18 8L10.2 11V17.2C10.2 22.2 13.5 26.2 18 28C22.5 26.2 25.8 22.2 25.8 17.2V11L18 8Z" fill="#0F766E"/>
+                <path d="M18 13V22M13.5 17.5H22.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+            </div>
             <span class="om-ci-idx">04</span>
           </div>
           <h3>Uncompromised Safety</h3>
@@ -473,7 +515,16 @@
 
         <article class="om-ci-card">
           <div class="om-ci-card-top">
-            <div class="om-ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></div>
+            <div class="om-ci-icon" aria-hidden="true">
+              <!-- 05: Scouted Mountain Routes + Location Pin -->
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4.5 27.5L12.5 14L17.8 21.5L22.5 15.5L31.5 27.5H4.5Z" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M10.2 17.9L12.5 14L14.9 17.4L12.5 16.5L10.2 17.9Z" fill="#FFFFFF"/>
+                <path d="M12.5 27.5C14.5 25 20.5 25 18 22.4" stroke="#0C3B4D" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2.4 2"/>
+                <path d="M25.5 6C22.46 6 20 8.46 20 11.5C20 15.6 25.5 21 25.5 21C25.5 21 31 15.6 31 11.5C31 8.46 28.54 6 25.5 6Z" fill="#EF4444" stroke="#991B1B" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="25.5" cy="11.3" r="2.1" fill="#FFFFFF"/>
+              </svg>
+            </div>
             <span class="om-ci-idx">05</span>
           </div>
           <h3>Scouted Routes Only</h3>
@@ -482,7 +533,21 @@
 
         <article class="om-ci-card">
           <div class="om-ci-card-top">
-            <div class="om-ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg></div>
+            <div class="om-ci-icon" aria-hidden="true">
+              <!-- 06: Real Adventure Motorcycle Icon -->
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="9" cy="24.5" r="5" fill="#E2E8F0" stroke="#0C3B4D" stroke-width="2.2"/>
+                <circle cx="9" cy="24.5" r="1.6" fill="#0F766E"/>
+                <circle cx="27" cy="24.5" r="5" fill="#E2E8F0" stroke="#0C3B4D" stroke-width="2.2"/>
+                <circle cx="27" cy="24.5" r="1.6" fill="#0F766E"/>
+                <path d="M9 24.5H17.5L22.8 15.8H16.2L12.6 19.2H8.5" stroke="#0C3B4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15.8 14.5C18.2 13.5 21.8 13.8 23.4 15.8L20.5 18.8H14.5L15.8 14.5Z" fill="#0F766E" stroke="#0C3B4D" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M7.5 17.6H13.5L14.5 19.4H8.5L7.5 17.6Z" fill="#334155"/>
+                <path d="M27 24.5L22.5 11.2H25.8" stroke="#0C3B4D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M24.2 13.2L27.5 13.8L26.8 16L24.5 15.6" fill="#F59E0B" stroke="#B45309" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M5.5 23.2L11.8 22.2" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
             <span class="om-ci-idx">06</span>
           </div>
           <h3>Motorcycles &amp; Gear</h3>

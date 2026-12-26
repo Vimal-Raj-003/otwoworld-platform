@@ -28,7 +28,7 @@
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      padding-top: 54px;
+      padding-top: 64px;
       font-family: var(--font-sans);
       background: var(--sand);
       color: var(--ink);
@@ -36,36 +36,39 @@
     }
     a { text-decoration: none; color: inherit; }
 
-    /* Sleek 54px Glassy Header matching the main website */
+    /* Crisp 64px Glassy Header matching the main website */
     .bk-header {
-      position: fixed; top: 0; left: 0; right: 0; height: 54px; z-index: 900;
-      background: rgba(16, 20, 26, 0.86);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 900;
+      background: rgba(14, 21, 30, 0.90);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255,255,255,0.12);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 clamp(18px, 4vw, 56px);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 0 clamp(20px, 4vw, 48px);
     }
+    .bk-logo { display: inline-flex; align-items: center; flex-shrink: 0; line-height: 1; }
     .bk-logo img {
       height: 34px; width: auto; display: block;
       filter: brightness(1.24) contrast(1.08) saturate(1.18) drop-shadow(0 2px 10px rgba(56,189,248,0.32));
     }
-    .bk-nav { display: flex; align-items: center; gap: clamp(12px, 1.8vw, 24px); }
+    .bk-nav { display: flex; align-items: center; gap: clamp(14px, 1.9vw, 26px); }
     .bk-nav a {
-      font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-      color: #F3F4F6; transition: color 0.2s;
+      display: inline-flex; align-items: center; line-height: 1; padding: 6px 0;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #F3F4F6; white-space: nowrap; transition: color 0.2s;
     }
-    .bk-nav a:hover { color: #F28C52; }
-    .bk-user { font-size: 11.5px; font-weight: 700; color: #5EEAD4; }
+    .bk-nav a:hover { color: #5EEAD4; }
+    .bk-user { font-size: 11.5px; font-weight: 700; color: #5EEAD4; white-space: nowrap; }
 
-    /* Pure Top-Left Back Arrow (Zero circle/border) */
+    /* Crisp Top-Left Back Arrow */
     .bk-back {
-      position: fixed; top: 68px; left: clamp(16px, 2.8vw, 32px); z-index: 880;
-      padding: 4px; background: none; border: none; color: #FFFFFF; cursor: pointer;
+      position: fixed; top: 76px; left: clamp(16px, 2.8vw, 32px); z-index: 880;
+      padding: 6px; background: rgba(14, 21, 30, 0.55); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 50%; color: #FFFFFF; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
-      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.55));
-      transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+      transition: color 0.2s var(--ease), background 0.2s var(--ease), transform 0.2s var(--ease);
     }
-    .bk-back:hover { color: #5EEAD4; transform: translateX(-3px); }
+    .bk-back:hover { color: #5EEAD4; background: rgba(14, 21, 30, 0.85); transform: translateX(-2px); }
 
     /* Cinematic Studio Banner Header */
     .bk-hero-band {
@@ -307,18 +310,61 @@
       font-size: 26px; cursor: pointer; color: var(--muted);
     }
     .q-header { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 14px; }
+    .q-modal-sheet {
+      max-width: 680px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 0; border-radius: 18px;
+      border: 1px solid #d5e6ef;
+    }
+    .q-top-bar { height: 6px; background: linear-gradient(90deg, #0082d1 0%, #0ea5a4 55%, #f5c400 100%); }
+    .q-sheet-pad { padding: 22px 26px 24px; }
+    .q-brand-hdr {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+      padding-bottom: 14px; border-bottom: 1.5px solid #e3eef4; margin-bottom: 14px;
+    }
+    .q-brand-logo { height: 38px; width: auto; object-fit: contain; display: block; margin-bottom: 4px; }
+    .q-brand-sub { font-size: 11px; color: var(--muted); line-height: 1.45; }
+    .q-ref-box { text-align: right; padding-right: 34px; }
     .q-badge {
-      display: inline-block; padding: 4px 10px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: #0c3b4d; color: #ffffff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
     }
-    .q-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
-    .q-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
-    .q-row.total { border-bottom: none; border-top: 2px solid var(--ink); margin-top: 8px; padding-top: 14px; font-size: 18px; font-weight: 800; color: var(--ink); }
-    .q-deposit {
-      background: var(--accent-soft); border: 1px solid #F3C4AE; color: var(--accent);
-      border-radius: 12px; padding: 12px 14px; margin: 14px 0 18px;
-      display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700;
+    .q-ref-code { font-size: 13.5px; font-weight: 800; color: #0082d1; margin-top: 6px; }
+    .q-ref-dates { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .q-pkg-bar {
+      background: linear-gradient(135deg, #0c3b4d, #0f5670); color: #ffffff;
+      border-radius: 12px; padding: 13px 16px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
+    .q-pkg-bar h2 { margin: 0; font-family: var(--font-serif); font-size: 20px; color: #ffffff; letter-spacing: -0.01em; }
+    .q-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: rgba(255,255,255,0.92); margin-top: 6px; }
+    .q-meta span { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.22); padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+    .q-client-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: #f6fafc; border: 1px solid #dfecf3; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px;
+      font-size: 11.5px;
+    }
+    .q-client-strip span { display: block; font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #0082d1; margin-bottom: 2px; }
+    .q-client-strip strong { color: var(--ink); font-size: 12px; word-break: break-word; }
+    .q-tbl { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+    .q-tbl th, .q-tbl td { padding: 8px 10px; border-bottom: 1px solid #e3eef4; font-size: 12.5px; text-align: left; }
+    .q-tbl th { background: #f0f7fb; color: #476273; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .q-tbl .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .q-tbl .sub-r td { background: #fafdff; font-weight: 600; }
+    .q-tbl .grand-r td { background: #0c3b4d; color: #ffffff; font-size: 14.5px; font-weight: 800; padding: 11px 10px; }
+    .q-pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .q-pay-card {
+      border: 1.5px solid #cde3ef; background: #f4fafe; border-radius: 10px; padding: 10px 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .q-pay-card.primary { border-color: #0ea5a4; background: #ecfdf5; }
+    .q-pay-card .pl { font-size: 11.5px; font-weight: 800; color: #0c3b4d; }
+    .q-pay-card .ps { font-size: 10px; color: var(--muted); }
+    .q-pay-card .pa { font-size: 16px; font-weight: 800; color: #0f766e; white-space: nowrap; }
+    .q-inc-box {
+      background: #f8fbfd; border: 1px solid #e3eef4; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px;
+    }
+    .q-inc-box h4 { margin: 0 0 6px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #0c3b4d; }
+    .q-inc-list { display: flex; flex-wrap: wrap; gap: 5px 12px; font-size: 11.5px; color: #365060; margin: 0; padding: 0; list-style: none; }
+    .q-inc-list li::before { content: "✓ "; color: #0f766e; font-weight: 800; }
     .q-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .toast {
@@ -347,9 +393,11 @@
     </a>
     <nav class="bk-nav">
       <a href="/">Home</a>
-      <a href="/destinations">Destinations</a>
-      <a href="/customised-itineraries">Customised</a>
-      <a href="/contact-us">Contact</a>
+      <a href="/know-our-story">Our Story</a>
+      <a href="/destinations">Destination Travel</a>
+      <a href="/customised-itineraries">Customised Itineraries</a>
+      <a href="/all-about-motorbiking">Motorbiking Blog</a>
+      <a href="/contact-us">Contact Us</a>
       <span id="navUser" class="bk-user" style="display:none;"></span>
     </nav>
   </header>
@@ -541,30 +589,71 @@
     </div>
   </main>
 
-  <!-- Itemized Quote Proposal Modal (Prices ONLY appear here on clicking Get Instant Quote!) -->
+  <!-- Official Branded Travel Quotation Modal (Synced Live with Super Admin Packages & Format!) -->
   <div class="modal-bg" id="quoteModal">
-    <div class="modal">
-      <button class="close" id="quoteClose">&times;</button>
-      <div class="q-header">
-        <span class="q-badge" id="quoteIdBadge">QUOTE PROPOSAL</span>
-        <h2 style="margin:10px 0 4px;font-family:var(--font-serif);font-size:24px;color:var(--ink);" id="qTripTitle">Your Expedition</h2>
-        <div class="q-meta" id="qMetaLine"></div>
-      </div>
+    <div class="modal q-modal-sheet">
+      <div class="q-top-bar"></div>
+      <button class="close" id="quoteClose" style="top:14px;right:16px;">&times;</button>
+      <div class="q-sheet-pad">
+        <div class="q-brand-hdr">
+          <div>
+            <img class="q-brand-logo" id="qBrandLogo" src="/assets/2024_01_OTWO-Logo-01-1-768x206.png" alt="Otwo World" />
+            <div class="q-brand-sub" id="qBrandSub">Otwo World Expeditions · Guided Motorbike Tours</div>
+          </div>
+          <div class="q-ref-box">
+            <span class="q-badge">OFFICIAL TRAVEL QUOTATION</span>
+            <div class="q-ref-code" id="quoteIdBadge">OTWO-Q-000000</div>
+            <div class="q-ref-dates" id="qValidityLine">Valid for 7 days</div>
+          </div>
+        </div>
 
-      <div class="q-row"><span id="qBaseLabel">Base Package</span><strong id="qBaseVal"></strong></div>
-      <div class="q-row"><span id="qBikeLabel">Motorcycle Rental</span><strong id="qBikeVal"></strong></div>
-      <div class="q-row"><span id="qStayLabel">Room Upgrade</span><strong id="qStayVal"></strong></div>
-      <div class="q-row"><span>Support Vehicle, Mechanic &amp; Permits</span><strong id="qSupportVal"></strong></div>
-      <div class="q-row"><span>GST (5%)</span><strong id="qGstVal"></strong></div>
-      <div class="q-row total"><span>Total Estimated Quote</span><span id="qTotalVal"></span></div>
-      <div class="q-deposit"><span>Booking Advance (20%)</span><span id="qDepositVal"></span></div>
+        <div class="q-pkg-bar">
+          <div>
+            <h2 id="qTripTitle">Your Expedition</h2>
+            <div class="q-meta" id="qMetaLine"></div>
+          </div>
+        </div>
 
-      <div class="q-actions">
-        <button type="button" class="btn btn-outline" onclick="window.print()">Print / PDF</button>
-        <button type="button" class="btn btn-wa" id="quoteWaShare">Share on WhatsApp</button>
+        <div class="q-client-strip">
+          <div><span>Prepared For</span><strong id="qClientName">Rider</strong></div>
+          <div><span>Contact</span><strong id="qClientContact">—</strong></div>
+          <div><span>Travel Schedule</span><strong id="qClientSchedule">Flexible Date</strong></div>
+        </div>
+
+        <table class="q-tbl">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th class="num">Rate / Basis</th>
+              <th class="num">Amount (INR)</th>
+            </tr>
+          </thead>
+          <tbody id="qBreakdownBody"></tbody>
+        </table>
+
+        <div class="q-pay-grid">
+          <div class="q-pay-card primary">
+            <div><div class="pl">20% Booking Advance</div><div class="ps">To lock riders &amp; bikes</div></div>
+            <div class="pa" id="qDepositVal">₹0</div>
+          </div>
+          <div class="q-pay-card">
+            <div><div class="pl">80% Balance Payable</div><div class="ps">7 days before departure</div></div>
+            <div class="pa" style="color:#0c3b4d;" id="qBalanceVal">₹0</div>
+          </div>
+        </div>
+
+        <div class="q-inc-box">
+          <h4>Package Inclusions</h4>
+          <ul class="q-inc-list" id="qInclusionsList"></ul>
+        </div>
+
+        <div class="q-actions">
+          <button type="button" class="btn btn-outline" id="quotePrintPdfBtn">Download / Print Official PDF</button>
+          <button type="button" class="btn btn-wa" id="quoteWaShare">Share on WhatsApp</button>
+        </div>
+        <button type="button" class="btn btn-dark" style="width:100%;margin-top:10px;" id="quoteProceedBook">Confirm Trip With WhatsApp OTP &rarr;</button>
+        <p style="font-size:11px;color:var(--muted);text-align:center;margin:10px 0 0;">Synced live with Otwo World Super Admin · Zero hidden fees · Final itinerary confirmed by your Road Captain.</p>
       </div>
-      <button type="button" class="btn btn-dark" style="width:100%;margin-top:10px;" id="quoteProceedBook">Confirm Trip With WhatsApp OTP &rarr;</button>
-      <p style="font-size:11.5px;color:var(--muted);text-align:center;margin:12px 0 0;">No hidden fees &middot; Final itinerary &amp; permits confirmed by your Road Captain.</p>
     </div>
   </div>
 
@@ -727,11 +816,208 @@
     }
     $('tripSelect').addEventListener('change', refreshHero);
 
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const fmtDateIn = iso => new Date(iso || Date.now()).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
+    function openOfficialQuotationPdf(q) {
+      if (!q) return;
+      const origin = window.location.origin;
+      const brand = q.brand || {};
+      const logoUrl = brand.logoUrl ? (brand.logoUrl.startsWith('http') ? brand.logoUrl : origin + brand.logoUrl) : `${origin}/assets/2024_01_OTWO-Logo-01-1-768x206.png`;
+      const b = q.breakdown;
+      const incItems = (q.inclusions && q.inclusions.length) ? q.inclusions : ['Road Captain, Backup Vehicle, Mechanic, Stays (Breakfast & Dinner), Permits'];
+      const addonsHtml = (q.addons || []).map(a => `
+        <tr>
+          <td><strong>${esc(a.name)}</strong><br/><span style="font-size:11px;color:#567080;">Selected optional add-on</span></td>
+          <td class="num">Included in Quote</td>
+          <td class="num"><strong>${inr(a.amount)}</strong></td>
+        </tr>
+      `).join('');
+
+      const w = window.open('', '_blank', 'width=900,height=840');
+      if (!w) return toast('Please allow popups to download/print the official PDF quotation.', true);
+      w.document.write(`<!DOCTYPE html>
+        <html><head><meta charset="UTF-8"/><title>${esc(brand.name || 'Otwo World')} Travel Quotation — ${esc(q.quoteRef)}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+        <style>
+          * { box-sizing: border-box; }
+          body { margin: 0; padding: 28px; background: #eef4f8; font-family: 'Inter', Arial, sans-serif; color: #0f2938; font-size: 13px; line-height: 1.45; }
+          .sheet { max-width: 794px; margin: 0 auto; background: #ffffff; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 46px rgba(12, 43, 56, 0.14); border: 1px solid #d7e6ef; }
+          .top-accent { height: 7px; background: linear-gradient(90deg, #0082d1 0%, #0ea5a4 55%, #f5c400 100%); }
+          .pad { padding: 28px 34px 30px; }
+          .hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 18px; border-bottom: 2px solid #e3eef4; }
+          .logo-img { height: 48px; width: auto; object-fit: contain; display: block; margin-bottom: 6px; }
+          .co-sub { font-size: 11.5px; color: #567080; line-height: 1.5; }
+          .q-meta { text-align: right; }
+          .q-badge { display: inline-block; background: #0c3b4d; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 999px; }
+          .q-ref { font-size: 14px; font-weight: 800; color: #0082d1; margin-top: 8px; }
+          .q-dates { font-size: 11.5px; color: #567080; margin-top: 3px; line-height: 1.5; }
+          .info-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; margin: 20px 0; }
+          .info-box { background: #f6fafc; border: 1px solid #dfecf3; border-radius: 11px; padding: 14px 16px; }
+          .box-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #0082d1; margin-bottom: 8px; }
+          .info-line { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; padding: 3px 0; }
+          .info-line span { color: #567080; }
+          .info-line strong { color: #0f2938; text-align: right; }
+          .pkg-banner { background: linear-gradient(135deg, #0c3b4d, #0f5670); color: #fff; border-radius: 11px; padding: 13px 18px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; flex-wrap: wrap; }
+          .pkg-banner h2 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 800; }
+          .pkg-banner .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+          .pkg-banner .pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25); padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+          table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+          th, td { padding: 10px 12px; border-bottom: 1px solid #e3eef4; text-align: left; font-size: 12.5px; }
+          th { background: #f0f7fb; color: #476273; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+          .num { text-align: right; font-variant-numeric: tabular-nums; }
+          .sub-row td { background: #fafdff; font-weight: 600; }
+          .grand-row td { background: #0c3b4d; color: #ffffff; font-size: 15px; font-weight: 800; padding: 12px; }
+          .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+          .pay-card { border: 1.5px solid #cde3ef; background: #f4fafe; border-radius: 10px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; }
+          .pay-card.primary { border-color: #0082d1; background: #eaf5fd; }
+          .pay-card .p-lbl { font-size: 11.5px; font-weight: 700; color: #0c3b4d; }
+          .pay-card .p-sub { font-size: 10.5px; color: #567080; }
+          .pay-card .p-amt { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 800; color: #0082d1; }
+          .inc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+          .inc-box { border: 1px solid #e3eef4; border-radius: 10px; padding: 12px 15px; }
+          .inc-box h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #0c3b4d; }
+          .inc-box ul { margin: 0; padding-left: 16px; font-size: 11.8px; color: #365060; }
+          .inc-box li { margin-bottom: 4px; }
+          .terms { background: #fafcfd; border-top: 1px solid #e3eef4; padding: 14px 34px 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+          .terms-list { font-size: 10.8px; color: #567080; max-width: 500px; line-height: 1.55; }
+          .terms-list strong { color: #0f2938; }
+          .sign { text-align: right; min-width: 170px; }
+          .sign-line { border-top: 1.5px solid #0c3b4d; margin-top: 28px; padding-top: 5px; font-size: 11.5px; font-weight: 700; color: #0c3b4d; }
+          .no-print { max-width: 794px; margin: 0 auto 14px; display: flex; justify-content: flex-end; gap: 10px; }
+          .p-btn { border: none; border-radius: 999px; padding: 9px 18px; font-size: 12.5px; font-weight: 700; cursor: pointer; background: #0c3b4d; color: #fff; }
+          @media print { body { background: #fff; padding: 0; } .sheet { box-shadow: none; border: none; } .no-print { display: none !important; } }
+        </style></head><body>
+        <div class="no-print"><button class="p-btn" onclick="window.print()">Print / Save as PDF</button></div>
+        <div class="sheet">
+          <div class="top-accent"></div>
+          <div class="pad">
+            <div class="hdr">
+              <div>
+                <img class="logo-img" src="${esc(logoUrl)}" alt="${esc(brand.name || 'Otwo World')}" />
+                <div class="co-sub">
+                  <strong>${esc(brand.name || 'Otwo World')} Expeditions Pvt. Ltd.</strong><br/>
+                  ${esc(brand.address || 'Curated Motorbike Tours & Customised Travel Itineraries')}<br/>
+                  WhatsApp: ${esc(brand.phone || '+91 99432 00746')} &middot; Email: ${esc(brand.email || 'hello@otwoworld.com')}${brand.gstin ? ` &middot; GSTIN: ${esc(brand.gstin)}` : ''}
+                </div>
+              </div>
+              <div class="q-meta">
+                <div class="q-badge">TRAVEL QUOTATION</div>
+                <div class="q-ref">${esc(q.quoteRef)}</div>
+                <div class="q-dates">
+                  Issue Date: <strong>${fmtDateIn(q.issueDate)}</strong><br/>
+                  Valid Until: <strong>${fmtDateIn(q.validUntil)}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-grid">
+              <div class="info-box">
+                <div class="box-lbl">Prepared For (Traveller)</div>
+                <div class="info-line"><span>Customer Name</span><strong>${esc(q.customerName || 'Rider')}</strong></div>
+                <div class="info-line"><span>WhatsApp / Phone</span><strong>${esc(q.phone || '—')}</strong></div>
+                <div class="info-line"><span>Email Address</span><strong>${esc(q.email || '—')}</strong></div>
+                <div class="info-line"><span>Departure Hub</span><strong>${esc(q.departureCity || 'Chennai (MAA)')}</strong></div>
+              </div>
+              <div class="info-box">
+                <div class="box-lbl">Trip &amp; Expedition Summary</div>
+                <div class="info-line"><span>Duration</span><strong>${q.nights} Nights / ${q.days} Days</strong></div>
+                <div class="info-line"><span>Travel Date</span><strong>${esc(q.travelDate || 'Flexible / To Be Confirmed')}</strong></div>
+                <div class="info-line"><span>No. of Riders</span><strong>${q.riders} Rider(s) · ${esc(q.pace)}</strong></div>
+                <div class="info-line"><span>Bike &amp; Stay</span><strong>${esc(q.bikeLabel)} · ${esc(q.stayLabel)}</strong></div>
+              </div>
+            </div>
+
+            <div class="pkg-banner">
+              <h2>${esc(q.tripTitle)}</h2>
+              <div class="pills">
+                <span class="pill">${esc(q.tripRegion || 'Expedition')}</span>
+                <span class="pill">${q.days} Days / ${q.nights} Nights</span>
+                <span class="pill">${q.riders} Rider(s)</span>
+              </div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:52%;">Package / Service Description</th>
+                  <th class="num">Rate / Basis</th>
+                  <th class="num">Amount (INR)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Base Expedition Package — ${esc(q.tripTitle)}</strong><br/><span style="font-size:11px;color:#567080;">Guided route, Road Captain, curated stays, meals &amp; support</span></td>
+                  <td class="num">${inr(q.ratePerDay)}/d &times; ${q.days}d &times; ${q.riders}r</td>
+                  <td class="num"><strong>${inr(b.basePackage)}</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Motorcycle / Vehicle — ${esc(q.bikeLabel)}</strong><br/><span style="font-size:11px;color:#567080;">${b.bikeRental > 0 ? 'Expedition-prepped motorcycle rental with spares' : 'Rider bringing own motorcycle'}</span></td>
+                  <td class="num">${b.bikeRental > 0 ? `${inr(q.bikeDaily)}/d &times; ${q.days}d &times; ${q.riders}r` : 'Own Bike'}</td>
+                  <td class="num"><strong>${b.bikeRental > 0 ? inr(b.bikeRental) : '₹0'}</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Accommodation — ${esc(q.stayLabel)}</strong><br/><span style="font-size:11px;color:#567080;">${b.stayUpgrade > 0 ? `Private single room upgrade (${q.nights} nights)` : 'Twin sharing boutique stays included in base package'}</span></td>
+                  <td class="num">${b.stayUpgrade > 0 ? `₹1,800/n &times; ${q.nights}n &times; ${q.riders}r` : 'Included'}</td>
+                  <td class="num"><strong>${b.stayUpgrade > 0 ? inr(b.stayUpgrade) : 'Included'}</strong></td>
+                </tr>
+                ${addonsHtml}
+                <tr>
+                  <td><strong>Support Vehicle, Mechanic &amp; Permits</strong><br/><span style="font-size:11px;color:#567080;">Backup sweep van, mechanic, oxygen &amp; medical kit, route permits</span></td>
+                  <td class="num">Complimentary</td>
+                  <td class="num"><strong>Included</strong></td>
+                </tr>
+                <tr class="sub-row"><td colspan="2">Subtotal</td><td class="num">${inr(b.subtotal)}</td></tr>
+                <tr class="sub-row"><td colspan="2">Taxes &amp; GST (${b.gstPercent}%)</td><td class="num">${inr(b.gst5)}</td></tr>
+                <tr class="grand-row"><td colspan="2">GRAND TOTAL PAYABLE (INR)</td><td class="num">${inr(b.totalInr)}</td></tr>
+              </tbody>
+            </table>
+
+            <div class="pay-grid">
+              <div class="pay-card primary">
+                <div><div class="p-lbl">20% Booking Advance</div><div class="p-sub">Payable now to lock slots &amp; motorcycles</div></div>
+                <div class="p-amt">${inr(b.depositInr)}</div>
+              </div>
+              <div class="pay-card">
+                <div><div class="p-lbl">80% Balance Payable</div><div class="p-sub">Due 7 days prior to departure</div></div>
+                <div class="p-amt" style="color:#0c3b4d;">${inr(b.balanceInr)}</div>
+              </div>
+            </div>
+
+            <div class="inc-grid">
+              <div class="inc-box">
+                <h4>Package Inclusions</h4>
+                <ul>${incItems.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+              </div>
+              <div class="inc-box">
+                <h4>Exclusions</h4>
+                <ul>
+                  <li>Airfare / train tickets to expedition start point</li>
+                  <li>Fuel for motorcycles &amp; personal riding gear (unless opted)</li>
+                  <li>Personal expenses, tips, laundry &amp; travel insurance</li>
+                  <li>Extra nights caused by weather or roadblocks</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="terms">
+            <div class="terms-list">
+              <strong>Terms &amp; Cancellation Policy:</strong> Quotation valid for 7 days from issue date. Valid driving license &amp; protective gear mandatory for all riders. 30+ days prior: 100% credit transfer; 15–29 days: 50% refund; &lt;15 days: non-refundable.
+            </div>
+            <div class="sign">
+              <div class="sign-line">For ${esc(brand.name || 'Otwo World')} Expeditions<br/><span style="font-weight:500;color:#567080;font-size:10.5px;">Authorized Signatory</span></div>
+            </div>
+          </div>
+        </div>
+        </body></html>`);
+      w.document.close();
+    }
+
     $('quoteBtn').onclick = async () => {
       const t = getSelectedTrip();
       if (!t) return;
       const days = Number($('daysRange').value);
-      const custName = $('nameInput').value.trim() || (currentSession?.name || '');
+      const custName = $('nameInput').value.trim() || (currentSession?.name || 'Rider');
       const custPhone = $('phoneInput').value.trim() || (currentSession?.phone || '');
       const custEmail = $('emailInput').value.trim() || (currentSession?.email || '');
       const travelDate = ($('dateInput') && $('dateInput').value) ? $('dateInput').value : '';
@@ -744,6 +1030,10 @@
           phone: custPhone,
           email: custEmail,
           travel_date: travelDate,
+          departure_city: $('citySelect').value,
+          pace: selectedPace,
+          addons: getSelectedAddons(),
+          notes: $('notesInput').value.trim(),
           days, riders,
           bike_option: selectedBike,
           stay_option: selectedStay
@@ -751,31 +1041,71 @@
       });
       const j = await r.json();
       if (!j.ok) return toast(j.error || 'Could not generate quote', true);
-      if (j.whatsappSent) toast('Quotation sent to your WhatsApp!');
+      if (j.whatsappSent) toast('Official Quotation sent to your WhatsApp!');
 
       const b = j.breakdown;
-      lastQuote = { id: j.quoteId, title: j.tripTitle, days, riders, total: b.totalInr, deposit: b.depositInr, city: $('citySelect').value };
-      $('quoteIdBadge').textContent = `QUOTE #OTW-${j.quoteId}`;
+      lastQuote = {
+        ...j,
+        id: j.quoteId,
+        title: j.tripTitle,
+        total: b.totalInr,
+        deposit: b.depositInr,
+        city: j.departureCity
+      };
+
+      // Populate Official Branded Travel Quotation Modal (Synced with Super Admin!)
+      if (j.brand && j.brand.logoUrl) $('qBrandLogo').src = j.brand.logoUrl;
+      $('qBrandSub').textContent = `${j.brand?.name || 'Otwo World'} · ${j.brand?.phone || '+91 99432 00746'} · ${j.brand?.email || 'hello@otwoworld.com'}`;
+      $('quoteIdBadge').textContent = j.quoteRef || `OTWO-Q-${j.quoteId}`;
+      $('qValidityLine').textContent = `Issued ${fmtDateIn(j.issueDate)} · Valid until ${fmtDateIn(j.validUntil)}`;
       $('qTripTitle').textContent = j.tripTitle;
-      $('qMetaLine').innerHTML = `<span>${days - 1}N / ${days}D</span><span>${riders} Rider${riders > 1 ? 's' : ''}</span><span>From ${$('citySelect').value}</span><span>${selectedPace}</span>`;
-      $('qBaseLabel').textContent = `Base Package (${days}d \u00D7 ${riders} rider${riders > 1 ? 's' : ''})`;
-      $('qBaseVal').textContent = inr(b.basePackage);
-      $('qBikeLabel').textContent = selectedBike === 'own' ? 'Own Motorcycle' : `Bike Rental (${selectedBike.toUpperCase()})`;
-      $('qBikeVal').textContent = inr(b.bikeRental);
-      $('qStayLabel').textContent = selectedStay === 'private' ? 'Private Single Room Upgrade' : 'Twin Sharing Stay (Included)';
-      $('qStayVal').textContent = inr(b.stayUpgrade);
-      $('qSupportVal').textContent = inr(b.supportAndPermits);
-      $('qGstVal').textContent = inr(b.gst5);
-      $('qTotalVal').textContent = inr(b.totalInr);
+      $('qMetaLine').innerHTML = `<span>${j.nights}N / ${j.days}D</span><span>${j.riders} Rider${j.riders > 1 ? 's' : ''}</span><span>From ${esc(j.departureCity)}</span><span>${esc(j.pace)}</span>`;
+
+      $('qClientName').textContent = j.customerName || 'Rider';
+      $('qClientContact').textContent = [j.phone, j.email].filter(Boolean).join(' · ') || 'Not provided yet';
+      $('qClientSchedule').textContent = `${j.travelDate || 'Flexible Date'} · ${j.bikeLabel}`;
+
+      const rows = [
+        `<tr><td><strong>Base Expedition Package</strong><br/><span style="font-size:11px;color:#567080;">${esc(j.tripTitle)}</span></td><td class="num">${inr(j.ratePerDay)}/d &times; ${j.days}d &times; ${j.riders}r</td><td class="num"><strong>${inr(b.basePackage)}</strong></td></tr>`,
+        `<tr><td><strong>${esc(j.bikeLabel)}</strong></td><td class="num">${b.bikeRental > 0 ? `${inr(j.bikeDaily)}/d &times; ${j.days}d &times; ${j.riders}r` : 'Own Bike'}</td><td class="num"><strong>${b.bikeRental > 0 ? inr(b.bikeRental) : '₹0'}</strong></td></tr>`,
+        `<tr><td><strong>${esc(j.stayLabel)}</strong></td><td class="num">${b.stayUpgrade > 0 ? `₹1,800/n &times; ${j.nights}n &times; ${j.riders}r` : 'Included'}</td><td class="num"><strong>${b.stayUpgrade > 0 ? inr(b.stayUpgrade) : 'Included'}</strong></td></tr>`,
+        ...(j.addons || []).map(a => `<tr><td><strong>${esc(a.name)}</strong></td><td class="num">Add-on</td><td class="num"><strong>${inr(a.amount)}</strong></td></tr>`),
+        `<tr><td><strong>Support Vehicle, Road Captain, Mechanic &amp; Permits</strong></td><td class="num">Complimentary</td><td class="num"><strong>Included</strong></td></tr>`,
+        `<tr class="sub-r"><td colspan="2">Subtotal</td><td class="num">${inr(b.subtotal)}</td></tr>`,
+        `<tr class="sub-r"><td colspan="2">GST (${b.gstPercent || 5}%)</td><td class="num">${inr(b.gst5)}</td></tr>`,
+        `<tr class="grand-r"><td colspan="2">GRAND TOTAL PAYABLE</td><td class="num">${inr(b.totalInr)}</td></tr>`
+      ];
+      $('qBreakdownBody').innerHTML = rows.join('');
       $('qDepositVal').textContent = inr(b.depositInr);
+      $('qBalanceVal').textContent = inr(b.balanceInr);
+      $('qInclusionsList').innerHTML = (j.inclusions || []).map(item => `<li>${esc(item)}</li>`).join('');
+
       $('quoteModal').classList.add('open');
     };
 
+    $('quotePrintPdfBtn').onclick = () => openOfficialQuotationPdf(lastQuote);
     $('quoteClose').onclick = () => $('quoteModal').classList.remove('open');
     $('quoteWaShare').onclick = () => {
       if (!lastQuote) return;
-      const txt = `Otwo World Quote #OTW-${lastQuote.id}\nTrip: ${lastQuote.title}\nDuration: ${lastQuote.days} Days \u00B7 ${lastQuote.riders} Rider(s)\nDeparture: ${lastQuote.city}\nBike: ${selectedBike.toUpperCase()} \u00B7 Stay: ${selectedStay}\nTotal Quote: ${inr(lastQuote.total)}\n20% Advance: ${inr(lastQuote.deposit)}`;
-      window.open(`https://wa.me/919943200746?text=${encodeURIComponent(txt)}`, '_blank');
+      const b = lastQuote.breakdown;
+      const waTarget = (lastQuote.brand && lastQuote.brand.whatsappNumber) ? lastQuote.brand.whatsappNumber : '919943200746';
+      const txt = [
+        `*${lastQuote.brand?.name || 'Otwo World'} — Official Quotation (${lastQuote.quoteRef})*`,
+        `Rider: ${lastQuote.customerName}${lastQuote.phone ? ' (' + lastQuote.phone + ')' : ''}`,
+        `Package: *${lastQuote.title}*`,
+        `Duration: ${lastQuote.nights}N / ${lastQuote.days}D · ${lastQuote.riders} Rider(s)`,
+        `Departure: ${lastQuote.city}${lastQuote.travelDate ? ' · Date: ' + lastQuote.travelDate : ''}`,
+        `Bike: ${lastQuote.bikeLabel} · Stay: ${lastQuote.stayLabel}`,
+        `--------------------------------`,
+        `Base Package (${inr(lastQuote.ratePerDay)}/d): ${inr(b.basePackage)}`,
+        b.bikeRental > 0 ? `${lastQuote.bikeLabel}: ${inr(b.bikeRental)}` : null,
+        b.stayUpgrade > 0 ? `Private Room Upgrade: ${inr(b.stayUpgrade)}` : null,
+        b.addonsTotal > 0 ? `Add-ons: ${inr(b.addonsTotal)}` : null,
+        `GST (${b.gstPercent || 5}%): ${inr(b.gst5)}`,
+        `*Grand Total: ${inr(b.totalInr)}*`,
+        `*20% Advance: ${inr(b.depositInr)}* | Balance: ${inr(b.balanceInr)}`
+      ].filter(Boolean).join('\n');
+      window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
     };
 
     async function finalizeBooking() {

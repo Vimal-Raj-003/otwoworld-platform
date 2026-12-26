@@ -530,59 +530,110 @@ app.post('/api/quotes', async (req, res) => {
   const phone = sanitize(req.body.phone, 40);
   const email = sanitize(req.body.email, 160);
   const travelDate = sanitize(req.body.travel_date, 40);
+  const departureCity = sanitize(req.body.departure_city, 80) || 'Chennai (MAA)';
+  const pace = sanitize(req.body.pace, 60) || 'Balanced Explorer';
+  const userNotes = sanitize(req.body.notes, 400);
+  const rawAddons = Array.isArray(req.body.addons) ? req.body.addons.map(a => sanitize(a, 60)).filter(Boolean) : [];
   const days = clamp(parseInt(req.body.days, 10) || 5, 1, 30);
+  const nights = Math.max(1, days - 1);
   const riders = clamp(parseInt(req.body.riders, 10) || 1, 1, 30);
   const bikeOption = sanitize(req.body.bike_option, 40) || 'own';
   const stayOption = sanitize(req.body.stay_option, 40) || 'sharing';
 
-  const trip = db.prepare(`SELECT title, base_price_per_day, bike_rent_per_day FROM trips WHERE slug = ? LIMIT 1`).get(tripSlug);
+  const trip = db.prepare(`SELECT title, region, base_price_per_day, bike_rent_per_day, description FROM trips WHERE slug = ? LIMIT 1`).get(tripSlug);
+  const siteSettings = db.prepare(`SELECT * FROM site_settings WHERE id = 1`).get() || {};
+  const waCfg = db.prepare(`SELECT * FROM whatsapp_config WHERE id = 1`).get() || {};
+
   const tripTitle = trip ? trip.title : 'Custom Expedition';
+  const tripRegion = trip ? trip.region : 'India & Nepal';
   const basePerDay = trip ? Number(trip.base_price_per_day) : 3500;
   const defaultBikeRent = trip ? Number(trip.bike_rent_per_day) : 1600;
 
   let bikeDaily = 0;
-  if (bikeOption === 'classic350') bikeDaily = Math.max(1200, defaultBikeRent - 200);
-  else if (bikeOption === 'himalayan') bikeDaily = defaultBikeRent;
-  else if (bikeOption === 'bmw310') bikeDaily = defaultBikeRent + 1100;
+  let bikeLabel = 'Own Motorcycle';
+  if (bikeOption === 'classic350') {
+    bikeDaily = Math.max(1000, defaultBikeRent - 200);
+    bikeLabel = 'RE Classic 350';
+  } else if (bikeOption === 'himalayan') {
+    bikeDaily = defaultBikeRent;
+    bikeLabel = 'RE Himalayan 450';
+  } else if (bikeOption === 'bmw310') {
+    bikeDaily = defaultBikeRent + 1000;
+    bikeLabel = 'BMW G 310 GS';
+  }
 
   const baseCost = basePerDay * days * riders;
   const bikeCost = bikeDaily * days * riders;
-  const stayUpgrade = stayOption === 'private' ? 1800 * days * riders : 0;
-  const supportPermits = 0;
-  const subtotal = baseCost + bikeCost + stayUpgrade;
-  const gst = Math.floor((subtotal * 5) / 100);
+  const stayUpgrade = stayOption === 'private' ? 1800 * nights * riders : 0;
+
+  // Calculate transparent optional add-ons pricing
+  const addonItems = [];
+  let extraCost = 0;
+  for (const addon of rawAddons) {
+    if (/riding gear/i.test(addon)) {
+      const amt = 350 * days * riders;
+      extraCost += amt;
+      addonItems.push({ name: 'Riding Gear Kit (Jacket, Gloves, Knee Guards)', amount: amt });
+    } else if (/photographer/i.test(addon)) {
+      const amt = 2500;
+      extraCost += amt;
+      addonItems.push({ name: 'Dedicated Trip Photographer & Reel Pack', amount: amt });
+    } else if (/airport pickup/i.test(addon)) {
+      const amt = 1500;
+      extraCost += amt;
+      addonItems.push({ name: 'Airport / Station Pickup & Drop Transfer', amount: amt });
+    }
+  }
+
+  const gstPercent = 5;
+  const subtotal = baseCost + bikeCost + stayUpgrade + extraCost;
+  const gst = Math.round((subtotal * gstPercent) / 100);
   const totalInr = subtotal + gst;
-  const depositInr = Math.floor((totalInr * 20) / 100);
+  const depositInr = Math.round((totalInr * 20) / 100);
+  const balanceInr = Math.max(0, totalInr - depositInr);
   const quoteRef = `OTWO-Q-${String(Date.now()).slice(-6)}`;
 
-  // Auto-send quotation to customer's WhatsApp if phone is given & bridge is linked
+  const inclusionsList = [
+    'Experienced Otwo Road Captain & Route Marshall',
+    'Backup Support Vehicle & Dedicated On-Ground Mechanic',
+    `${nights} Nights Handpicked Stays (${stayOption === 'private' ? 'Private Single Room' : 'Twin Sharing'}) with Breakfast & Dinner`,
+    'Inner-Line & Protected Area Permits, First-Aid & Oxygen Kit',
+    ...addonItems.map(a => a.name)
+  ];
+  const inclusionsText = inclusionsList.join(', ');
+  const combinedNotes = [
+    `Departure: ${departureCity}`,
+    `Style: ${pace}`,
+    rawAddons.length ? `Add-ons: ${rawAddons.join(', ')}` : null,
+    userNotes ? `Request: ${userNotes}` : null
+  ].filter(Boolean).join(' | ');
+
+  // Auto-send quotation via WhatsApp Bridge using Super Admin's custom template if enabled
   let whatsappSent = false;
-  if (phone && phone.replace(/\D/g, '').length >= 10) {
+  if (waCfg.auto_quote !== 0 && phone && phone.replace(/\D/g, '').length >= 10) {
+    const defaultTpl = `*Otwo World — Official Quotation ({{ref}})*\nHi {{name}}, your quote for *{{trip}}* ({{days}} Days, {{riders}} Riders) is *{{total}}* (20% Advance: {{deposit}}). Reply YES to confirm!`;
+    const renderedHeader = renderWaTemplate(waCfg.tpl_quote || defaultTpl, {
+      ref: quoteRef,
+      name: customerName,
+      trip: tripTitle,
+      days,
+      riders,
+      date: travelDate || 'Flexible',
+      total: `₹${totalInr.toLocaleString('en-IN')}`,
+      deposit: `₹${depositInr.toLocaleString('en-IN')}`
+    });
     const waMsg = [
-      `*Otwo World — Instant Expedition Quotation*`,
-      `Ref: *${quoteRef}*`,
-      `Rider: ${customerName}`,
-      `Package: *${tripTitle}*`,
-      `Duration: ${days} Days | Riders: ${riders}${travelDate ? ` | Date: ${travelDate}` : ''}`,
-      `Bike: ${bikeOption} | Stay: ${stayOption}`,
+      renderedHeader,
       `--------------------------------`,
-      `Base Package: ₹${baseCost.toLocaleString('en-IN')}`,
-      bikeCost > 0 ? `Bike Rental: ₹${bikeCost.toLocaleString('en-IN')}` : null,
-      stayUpgrade > 0 ? `Stay Upgrade: ₹${stayUpgrade.toLocaleString('en-IN')}` : null,
-      `Support & Permits: ₹${supportPermits.toLocaleString('en-IN')}`,
-      `GST (5%): ₹${gst.toLocaleString('en-IN')}`,
+      `Package (${days}d × ${riders}r @ ₹${basePerDay.toLocaleString('en-IN')}/d): ₹${baseCost.toLocaleString('en-IN')}`,
+      bikeCost > 0 ? `${bikeLabel} Rental: ₹${bikeCost.toLocaleString('en-IN')}` : `Motorcycle: Own Bike`,
+      stayUpgrade > 0 ? `Private Room Upgrade (${nights}N): ₹${stayUpgrade.toLocaleString('en-IN')}` : `Stay: Twin Sharing (Included)`,
+      extraCost > 0 ? `Selected Add-ons: ₹${extraCost.toLocaleString('en-IN')}` : null,
+      `GST (${gstPercent}%): ₹${gst.toLocaleString('en-IN')}`,
       `*Grand Total: ₹${totalInr.toLocaleString('en-IN')}*`,
-      `*20% Advance: ₹${depositInr.toLocaleString('en-IN')}*`,
-      `\nReply YES to confirm your slot! 🏍️`
+      `*20% Advance: ₹${depositInr.toLocaleString('en-IN')}* | Balance: ₹${balanceInr.toLocaleString('en-IN')}`
     ].filter(Boolean).join('\n');
-    try {
-      const r = await fetch('http://127.0.0.1:3457/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone, message: waMsg })
-      });
-      if (r.ok) whatsappSent = true;
-    } catch (_) {}
+    whatsappSent = await dispatchWhatsApp(phone, customerName, 'quotation', waMsg);
   }
 
   const info = db.prepare(
@@ -590,39 +641,76 @@ app.post('/api/quotes', async (req, res) => {
   ).run(tripSlug, tripTitle, customerName, phone, email, travelDate, quoteRef, whatsappSent ? 1 : 0, days, riders, bikeOption, stayOption, totalInr, depositInr);
   const quoteId = Number(info.lastInsertRowid);
 
-  // Also reflect directly in custom_quotations so Admin can manage/resend to Phone & Email
-  db.prepare(`
+  // Sync identically into Super Admin's custom_quotations table
+  const cqInfo = db.prepare(`
     INSERT INTO custom_quotations (
       quote_ref, source_quote_id, customer_name, phone, email, trip_title, travel_date,
       days, riders, bike_option, stay_option, base_cost, bike_cost, stay_cost, extra_cost,
       discount_inr, gst_percent, total_inr, deposit_inr, inclusions, notes, status
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 5, ?, ?, ?, ?, ?)
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?)
   `).run(
     quoteRef, quoteId, customerName, phone || '—', email, tripTitle, travelDate,
-    days, riders, bikeOption, stayOption, baseCost, bikeCost, stayUpgrade, supportPermits,
-    totalInr, depositInr,
-    'Road Captain, Backup Vehicle, Mechanic, Stays (Breakfast & Dinner), Permits',
-    'Auto-generated from Frontend Get a Quote',
+    days, riders, bikeLabel, stayOption === 'private' ? 'Private Single Room' : 'Twin Sharing',
+    baseCost, bikeCost, stayUpgrade, extraCost,
+    gstPercent, totalInr, depositInr,
+    inclusionsText,
+    combinedNotes || 'Auto-generated from Frontend Get a Quote',
     whatsappSent ? 'sent_whatsapp' : 'auto_created'
   );
+
+  const issueDate = new Date();
+  const validUntil = new Date(issueDate.getTime() + 7 * 86400000);
 
   res.json({
     ok: true,
     quoteId,
+    customQuotationId: Number(cqInfo.lastInsertRowid),
     quoteRef,
     whatsappSent,
     tripTitle,
+    tripRegion,
     days,
+    nights,
     riders,
+    customerName,
+    phone,
+    email,
+    travelDate,
+    departureCity,
+    pace,
+    bikeOption,
+    bikeLabel,
+    stayOption,
+    stayLabel: stayOption === 'private' ? 'Private Single Room' : 'Twin Sharing Stay',
+    ratePerDay: basePerDay,
+    bikeDaily,
+    addons: addonItems,
+    inclusions: inclusionsList,
+    notes: combinedNotes,
+    issueDate: issueDate.toISOString(),
+    validUntil: validUntil.toISOString(),
+    brand: {
+      name: siteSettings.brand_name || 'Otwo World',
+      subtitle: siteSettings.subtitle || 'Guided Motorbike Expeditions',
+      logoUrl: siteSettings.logo_url || '/assets/2024_01_OTWO-Logo-01-1-768x206.png',
+      phone: siteSettings.support_phone || '+91 99432 00746',
+      whatsappNumber: String(siteSettings.whatsapp_number || '919943200746').replace(/\D/g, ''),
+      email: siteSettings.support_email || 'hello@otwoworld.com',
+      address: siteSettings.full_address || 'Otwo World Expeditions HQ, Chennai, India',
+      gstin: siteSettings.gstin || ''
+    },
     breakdown: {
       basePackage: baseCost,
       bikeRental: bikeCost,
       stayUpgrade,
-      supportAndPermits: supportPermits,
+      addonsTotal: extraCost,
+      supportAndPermits: 0,
       subtotal,
+      gstPercent,
       gst5: gst,
       totalInr,
-      depositInr
+      depositInr,
+      balanceInr
     }
   });
 });
