@@ -7,12 +7,12 @@
   <link rel="icon" href="/assets/2024_01_OTWO-Logo-01-150x150.png" sizes="32x32" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/otwo-modern.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/otwo-modern.css?v=50" />
 </head>
 <body>
   <header class="om-header">
-    <a class="om-logo" href="/"><img src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" /></a>
+    <a class="om-logo" href="/"><img src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" /></a>
     <div class="om-right">
       <nav class="om-nav" aria-label="Primary">
         <a href="/">HOME</a>
@@ -36,116 +36,47 @@
     <a href="/customised-itineraries">CUSTOMISED ITINERARIES</a>
     <a href="/all-about-motorbiking">MOTORBIKING BLOG</a>
     <a href="/contact-us">CONTACT US</a>
-    <a href="/booking">BOOK NOW</a>
+    <a href="/booking">GET QUOTE</a>
   </div>
 
-  <section class="om-page-hero" style="background-image:url('/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg');">
-    <div class="om-page-hero-inner">
-      <span class="om-eyebrow">Destination Travel</span>
-      <h1>DESTINATIONS</h1>
+  <section class="om-page-hero" id="omDestHero" style="position:relative;min-height:380px;overflow:hidden;background:#0d1117;">
+    <div id="omDestHeroStage" style="position:absolute;inset:0;z-index:0;overflow:hidden;"></div>
+    <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,14,18,0.45) 0%,rgba(10,14,18,0.68) 100%);"></div>
+    <div class="om-page-hero-inner" style="position:relative;z-index:2;">
+      <span class="om-eyebrow" id="omDestHeroPlace" style="color:#F28C52;">Destination Travel &middot; Himalayas</span>
+      <h1>Destinations</h1>
       <p>Carefully curated and previously explored unique destinations for you to plan your expeditions or let us design one for you.</p>
     </div>
   </section>
 
-  <section class="om-sec">
+  <section class="om-lux-dest-sec">
     <div class="om-wrap">
-      <div class="om-filters" id="omFilters">
-        <button type="button" class="om-filter-btn active" data-filter="all">All Regions (8)</button>
-        <button type="button" class="om-filter-btn" data-filter="india">India (5)</button>
-        <button type="button" class="om-filter-btn" data-filter="international">International (3)</button>
+      <div class="om-lux-head">
+        <div>
+          <span class="om-lux-eyebrow">13 Curated Regions</span>
+          <h2 class="om-lux-h2"><span class="muted-line">Explore India &amp; Beyond,</span>Choose Your Next Ride.</h2>
+        </div>
+        <div class="om-lux-tabs">
+          <button type="button" class="om-lux-tab active" data-region="all">All Regions (13)</button>
+          <button type="button" class="om-lux-tab" data-region="india">India (5)</button>
+          <button type="button" class="om-lux-tab" data-region="international">International (8)</button>
+        </div>
       </div>
-      <div class="om-dest-grid">
-  <article class="om-dest-card" data-region-cat="india">
-    <img src="/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg" alt="NORTH EAST" loading="lazy" />
-    <div class="om-dest-body">
-      <span class="tag">India Expedition</span>
-      <h3>NORTH EAST</h3>
-      <p>Discover North East India previously known as the Seven Sisters, but with the addition of Sikkim, Eight today. Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland and Tripura each feature snowclad mountains, rocky terrain, waterfalls and scenic landscapes.</p>
-      <a href="/booking?trip=cherrapunji-meghalaya" class="om-btn om-btn-yellow om-btn-sm" style="align-self:flex-start;">Explore / Plan Trip &rarr;</a>
-    </div>
-  </article>
-
-  <article class="om-dest-card" data-region-cat="india">
-    <img src="/assets/2024_12_IMG20231102114358-scaled.jpg" alt="RAJASTHAN" loading="lazy" />
-    <div class="om-dest-body">
-      <span class="tag">India Expedition</span>
-      <h3>RAJASTHAN</h3>
-      <p>Ride through Rajasthan, the largest state in India, known for its rich history, vibrant culture, stunning architecture, and natural beauty — the Land of Kings.</p>
-      <a href="/booking?trip=sakleshpur-karnataka" class="om-btn om-btn-yellow om-btn-sm" style="align-self:flex-start;">Explore / Plan Trip &rarr;</a>
-    </div>
-  </article>
-
-  <article class="om-dest-card" data-region-cat="india">
-    <img src="/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg" alt="WESTERN GHATS" loading="lazy" />
-    <div class="om-dest-body">
-      <span class="tag">India Expedition</span>
-      <h3>WESTERN GHATS</h3>
-      <p>With some of the greenest, hilliest terrain, riding in a biodiversity hotspot like the Western Ghats is the trip of a lifetime.</p>
-      <a href="/booking?trip=sakleshpur-karnataka" class="om-btn om-btn-yellow om-btn-sm" style="align-self:flex-start;">Explore / Plan Trip &rarr;</a>
-    </div>
-  </article>
-
-  <article class="om-dest-card" data-region-cat="india">
-    <img src="/assets/2024_04_gs4skqpuhhk41-scaled.jpg" alt="HIMALAYAS" loading="lazy" />
-    <div class="om-dest-body">
-      <span class="tag">India Expedition</span>
-      <h3>HIMALAYAS</h3>
-      <p>The Himalayas are a once-in-a-lifetime visit, a snowclad mountain range with nature, wilderness, yak pastures, harsh terrain and more, bursting with life and adventure.</p>
-      <a href="/booking?trip=mustang-nepal" class="om-btn om-btn-yellow om-btn-sm" style="align-self:flex-start;">Explore / Plan Trip &rarr;</a>
-    </div>
-  </article>
-
-  <article class="om-dest-card" data-region-cat="international">
-    <img src="/assets/2024_04_1636477717_evjc847vgaelyp2.jpg" alt="SRILANKA" loading="lazy" />
-    <div class="om-dest-body">
-      <span class="tag">International Expedition</span>
-      <h3>SRILANKA</h3>
-      <p>Endless beaches, timeless ruins, unique cultural ethos, majestic elephants, rolling surf and sea, fun trains and rides through colourful places make Sri Lanka irresistible.</p>
-      <a href="/booking?trip=sakleshpur-karnataka" class="om-btn om-btn-yellow om-btn-sm" style="align-self:flex-start;">Explore / Plan Trip &rarr;</a>
-    </div>
-  </article>
-
-  <article class="om-dest-card" data-region-cat="international">
-    <img src="/assets/2024_12_IMG_5107-1536x1024.jpg" alt="THAILAND" loading="lazy" />
-    <div class="om-dest-body">
-      <span class="tag">International Expedition</span>
-      <h3>THAILAND</h3>
-      <p>Virgin forestland, picturesque mountains, lively nightlife, raucous markets and cities with their own unique histories and cultures make Thailand a must-visit riding destination.</p>
-      <a href="/booking?trip=sakleshpur-karnataka" class="om-btn om-btn-yellow om-btn-sm" style="align-self:flex-start;">Explore / Plan Trip &rarr;</a>
-    </div>
-  </article>
-
-  <article class="om-dest-card" data-region-cat="international">
-    <img src="/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg" alt="BHUTAN" loading="lazy" />
-    <div class="om-dest-body">
-      <span class="tag">International Expedition</span>
-      <h3>BHUTAN</h3>
-      <p>Bhutan is a hidden gem in the Himalayas, where ancient traditions, stunning landscapes, and a peaceful way of life await you among majestic dzongs and monasteries.</p>
-      <a href="/booking?trip=sakleshpur-karnataka" class="om-btn om-btn-yellow om-btn-sm" style="align-self:flex-start;">Explore / Plan Trip &rarr;</a>
-    </div>
-  </article>
-
-  <article class="om-dest-card" data-region-cat="india">
-    <img src="/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-3.jpeg" alt="KASHMIR" loading="lazy" />
-    <div class="om-dest-body">
-      <span class="tag">India Expedition</span>
-      <h3>KASHMIR</h3>
-      <p>A scenic valley with snowclad mountains and serene lakes, Kashmir is the paradise of the North. Bike your way to this extraordinary jewel for the ride of a lifetime.</p>
-      <a href="/booking?trip=sakleshpur-karnataka" class="om-btn om-btn-yellow om-btn-sm" style="align-self:flex-start;">Explore / Plan Trip &rarr;</a>
-    </div>
-  </article>
-</div>
+      <div class="om-lux-grid" id="omDestPageGrid"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:16px;" id="omDestMoreWrap">
+        <button type="button" id="omDestMoreBtn" style="background:none;border:none;padding:4px 2px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:0.04em;color:#14171A;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">See More &rarr;</button>
+      </div>
     </div>
   </section>
 
   <section class="om-sec white">
     <div class="om-wrap">
-      <span class="om-eyebrow on-light">Curated Travels</span>
+      <span class="om-eyebrow on-light">Custom Expeditions</span>
       <h2 class="om-h2" style="margin-bottom:22px;">Customize Your Own Destination Tour</h2>
       <div class="om-steps-3">
-        <div class="om-step-card"><div class="om-step-num">01</div><h3>Plan Your Destination</h3><a href="/booking" class="om-btn om-btn-yellow om-btn-sm">Enquire</a></div>
-        <div class="om-step-card"><div class="om-step-num">02</div><h3>Plan Your Group Size</h3><a href="/booking" class="om-btn om-btn-yellow om-btn-sm">Enquire</a></div>
-        <div class="om-step-card"><div class="om-step-num">03</div><h3>Plan Your Budget</h3><a href="/booking" class="om-btn om-btn-yellow om-btn-sm">Enquire</a></div>
+        <div class="om-step-card"><div class="om-step-num">01</div><h3>Plan Your Destination</h3><a href="/booking" class="om-btn om-btn-yellow om-btn-sm">Get Quote</a></div>
+        <div class="om-step-card"><div class="om-step-num">02</div><h3>Plan Your Group Size</h3><a href="/booking" class="om-btn om-btn-yellow om-btn-sm">Get Quote</a></div>
+        <div class="om-step-card"><div class="om-step-num">03</div><h3>Plan Your Duration</h3><a href="/booking" class="om-btn om-btn-yellow om-btn-sm">Get Quote</a></div>
       </div>
     </div>
   </section>
@@ -160,6 +91,138 @@
       </div>
     </div>
   </section>
+
+  <div class="om-dest-exp" id="omDestExp" aria-hidden="true">
+    <div class="om-dest-exp-bg" id="omDestExpBg"></div>
+    <button type="button" class="om-dest-exp-back" id="omDestExpBack" title="Back" aria-label="Back to Destinations">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+    </button>
+    <div class="om-dest-exp-grid">
+      <div class="om-dest-exp-card">
+        <span class="om-dest-exp-tag" id="omDestExpTag">Live Destination View</span>
+        <h2 id="omDestExpTitle">Destination</h2>
+        <p id="omDestExpDesc"></p>
+        <div class="om-dest-exp-gal" id="omDestExpGal"></div>
+        <div class="om-dest-exp-chips" id="omDestExpChips" style="margin-bottom:18px;"></div>
+        <div class="om-itin-cta-row" style="margin-top:0;padding-top:14px;">
+          <span class="om-itin-cta-note">Road Captain Led &middot; Backup Support Included</span>
+          <a href="/booking" class="om-ride-cta" id="omDestExpBook">Get Quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const HERO_IMGS = [
+        { label: 'Himalayas, India', img: '/assets/dest-hero-ladakh.jpg', pos: 'center 45%' },
+        { label: 'Expedition Riding, Open Roads', img: '/assets/dest-hero-moto.jpg', pos: 'center 52%' },
+        { label: 'Scenic Highways & Valleys', img: '/assets/dest-hero-road.jpg', pos: 'center 55%' },
+        { label: 'Switzerland, Alpine Peaks', img: '/assets/dest-hero-alps.jpg', pos: 'center 40%' },
+        { label: 'High Mountain Passes', img: '/assets/dest-hero-valley.jpg', pos: 'center 45%' }
+      ];
+      const stage = document.getElementById('omDestHeroStage');
+      const placeLbl = document.getElementById('omDestHeroPlace');
+      const slides = HERO_IMGS.map((h, i) => {
+        const d = document.createElement('div');
+        d.style.cssText = 'position:absolute;inset:0;transition:opacity 1.1s ease,transform 5s linear;opacity:' + (i === 0 ? '1' : '0') + ';transform:scale(' + (i === 0 ? '1.04' : '1') + ');';
+        d.innerHTML = `<img src="${h.img}" alt="${h.label}" style="width:100%;height:100%;object-fit:cover;object-position:${h.pos};" />`;
+        stage.appendChild(d);
+        return d;
+      });
+      let hi = 0;
+      setInterval(() => {
+        hi = (hi + 1) % slides.length;
+        slides.forEach((s, idx) => {
+          s.style.opacity = idx === hi ? '1' : '0';
+          s.style.transform = idx === hi ? 'scale(1.06)' : 'scale(1)';
+        });
+        if (placeLbl) placeLbl.textContent = 'Destination Travel · ' + HERO_IMGS[hi].label;
+      }, 3600);
+
+      const ALL_DEST = [
+        { name: 'Himalayas, India', region: 'india', stars: '★★★★★', desc: 'High-altitude passes, snowclad cliffs, alpine lakes and the ultimate Himalayan riding thrill.', img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', url: '/mustang-nepal' },
+        { name: 'North East, India', region: 'india', stars: '★★★★★', desc: 'Seven Sisters & Sikkim — misty valleys, rocky trails, roaring waterfalls and vibrant cultures.', img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', url: '/cherrapunji-meghalaya' },
+        { name: 'Rajasthan, India', region: 'india', stars: '★★★★★', desc: 'Land of Kings — royal forts, golden desert highways, heritage towns and glowing sunsets.', img: '/assets/2024_12_IMG20231102114358-scaled.jpg', vid: '_RZm7E9E-CM', start: 90, url: '/static/expedition.html?place=rajasthan' },
+        { name: 'Western Ghats, India', region: 'india', stars: '★★★★★', desc: 'Lush biodiversity trails, misty hairpin bends, coffee estates and hidden emerald waterfalls.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg', url: '/sakleshpur-karnataka' },
+        { name: 'Kashmir, India', region: 'india', stars: '★★★★★', desc: 'Snow-peaked valleys, turquoise alpine lakes and unforgettable northern Himalayan riding roads.', img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-3.jpeg', vid: 'l_z9tiy_NQE', start: 30, url: '/static/expedition.html?place=kashmir' },
+        { name: 'Paris, France', region: 'international', stars: '★★★★★', desc: 'Ride iconic French boulevards, the Seine riverfront, Eiffel Tower viewpoints and Loire chateaux.', img: '/assets/intl-paris.jpg', vid: 'WMJ3KEvNFrM', start: 18, url: '/static/expedition.html?place=paris-france' },
+        { name: 'Malaysia, Highlands', region: 'international', stars: '★★★★★', desc: 'Cruise from dazzling Kuala Lumpur Petronas skylines to misty Cameron Highlands tea curves.', img: '/assets/intl-malaysia.jpg', vid: 'y5QWvKotuy4', start: 20, url: '/static/expedition.html?place=malaysia-highlands' },
+        { name: 'Switzerland, Alps', region: 'international', stars: '★★★★★', desc: 'Conquer legendary Alpine passes, glacial valleys and snow-crowned Matterhorn riding loops.', img: '/assets/intl-swiss.jpg', vid: '_RZm7E9E-CM', start: 15, url: '/static/expedition.html?place=switzerland-alps' },
+        { name: 'Mustang, Nepal', region: 'international', stars: '★★★★★', desc: 'High-altitude Himalayan kingdom of ancient monasteries, desert canyons and snow trails.', img: '/assets/hero-ride-snow.jpg', url: '/mustang-nepal' },
+        { name: 'Bhutan, Himalayas', region: 'international', stars: '★★★★★', desc: 'Serene mountain kingdom of majestic dzongs, sacred monasteries and pine-lined passes.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg', url: '/bhubhu-nepal' },
+        { name: 'Sri Lanka, Coast', region: 'international', stars: '★★★★★', desc: 'Endless golden beaches, misty tea plantations, ancient ruins and coastal motorbiking charm.', img: '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg', vid: 'BSf2IzxO1fk', start: 10, url: '/static/expedition.html?place=sri-lanka' },
+        { name: 'Thailand, Trails', region: 'international', stars: '★★★★★', desc: 'Sweeping mountain curves, vibrant night markets, lush forest roads and scenic riding routes.', img: '/assets/2024_12_IMG_5107-1536x1024.jpg', vid: '4H_gkdCu8aU', start: 22, url: '/static/expedition.html?place=thailand' },
+        { name: 'Spain, Mountain Curves', region: 'international', stars: '★★★★★', desc: 'Sun-drenched volcanic island switchbacks, dramatic canyon roads and Atlantic coastal vistas.', img: '/assets/hero-ride-valley.jpg', vid: 'EejHdkZeejw', start: 30, url: '/static/expedition.html?place=spain' }
+      ];
+
+      const grid = document.getElementById('omDestPageGrid');
+      const expModal = document.getElementById('omDestExp');
+      const expBg = document.getElementById('omDestExpBg');
+      const expTag = document.getElementById('omDestExpTag');
+      const expTitle = document.getElementById('omDestExpTitle');
+      const expDesc = document.getElementById('omDestExpDesc');
+      const expBook = document.getElementById('omDestExpBook');
+      const closeExp = () => { expModal.classList.remove('open'); expBg.innerHTML = ''; document.body.style.overflow = ''; };
+      document.getElementById('omDestExpBack').onclick = closeExp;
+      expModal.onclick = (e) => { if (e.target === expModal) closeExp(); };
+
+      function openExp(p) {
+        expTag.textContent = (p.region === 'international' ? 'International Expedition' : 'India Expedition') + ' · Live Visual';
+        expTitle.textContent = p.name;
+        expDesc.textContent = p.desc;
+        expBook.href = '/booking?trip=' + encodeURIComponent(p.slug || p.name);
+        const imgs = p.gal || [p.img, '/assets/prep-expedition-bike.jpg', '/assets/hero-ride-valley.jpg'];
+        document.getElementById('omDestExpGal').innerHTML = imgs.map(src => `<img src="${src}" alt="${p.name}" loading="lazy" />`).join('');
+        const chips = p.chips || ['Curated Scenic Route', 'Backup Support', 'Boutique Stays', 'Custom Duration'];
+        document.getElementById('omDestExpChips').innerHTML = chips.map(c => `<span class="om-dest-exp-chip">${c}</span>`).join('');
+        expBg.innerHTML = `<img src="${p.img}" alt="${p.name}" />`;
+        expModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      const bikeIconSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>';
+
+      let destExpanded = false;
+      let destFilter = 'all';
+      const dMoreWrap = document.getElementById('omDestMoreWrap');
+      const dMoreBtn = document.getElementById('omDestMoreBtn');
+
+      function render(filter) {
+        destFilter = filter;
+        const fullList = filter === 'all' ? ALL_DEST : ALL_DEST.filter(p => p.region === filter);
+        const list = (filter === 'all' && !destExpanded) ? fullList.slice(0, 8) : fullList;
+        grid.innerHTML = '';
+        list.forEach(p => {
+          const a = document.createElement('a');
+          a.href = p.url || '#';
+          a.className = 'om-lux-card';
+          a.innerHTML = `<img src="${p.img}" alt="${p.name}" loading="lazy" /><div class="om-lux-card-scrim"></div><span class="om-lux-pill-badge">${bikeIconSvg} ${p.region === 'international' ? 'International' : 'India'}</span><div class="om-lux-card-body"><div class="om-lux-stars">${p.stars}</div><h3 class="om-lux-card-title">${p.name}</h3><p class="om-lux-card-desc">${p.desc}</p></div>`;
+          if (!p.url) a.onclick = (e) => { e.preventDefault(); openExp(p); };
+          grid.appendChild(a);
+        });
+        if (dMoreWrap && dMoreBtn) {
+          dMoreWrap.style.display = (filter === 'all' && fullList.length > 8) ? 'flex' : 'none';
+          dMoreBtn.innerHTML = destExpanded ? 'Show Less &uarr;' : 'See More &rarr;';
+        }
+      }
+      if (dMoreBtn) {
+        dMoreBtn.addEventListener('click', () => {
+          destExpanded = !destExpanded;
+          render(destFilter);
+        });
+      }
+      document.querySelectorAll('.om-lux-tab[data-region]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.om-lux-tab[data-region]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          destExpanded = false;
+          render(btn.dataset.region);
+        });
+      });
+      render('all');
+    });
+  </script>
 
   <section class="om-newsletter">
     <img class="bg" src="/assets/2024_04_gs4skqpuhhk41-scaled.jpg" alt="" />
@@ -176,8 +239,16 @@
   <footer class="om-footer">
     <div class="om-footer-grid">
       <div>
-        <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" />
+        <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" />
         <p>Motorbike Tours and Expeditions customized to your requirements and choices.</p>
+        <div class="om-footer-socials">
+          <a class="om-social-link yt" href="https://www.youtube.com/watch?v=CKAzacBOcLg" target="_blank" rel="noopener noreferrer" aria-label="Watch Otwo World on YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a class="om-social-link ig" href="https://www.instagram.com/otwoworld/" target="_blank" rel="noopener noreferrer" aria-label="Follow Otwo World on Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
       </div>
       <div>
         <h4>Company</h4>
@@ -236,12 +307,12 @@
       <div id="omIn" style="display:none;">
         <h3 id="omHi">Welcome!</h3>
         <p id="omSub"></p>
-        <a href="/booking" class="om-btn om-btn-yellow" style="width:100%;margin-bottom:8px;">Book a Trip</a>
+        <a href="/booking" class="om-btn om-btn-yellow" style="width:100%;margin-bottom:8px;">Get Quote</a>
         <a href="/admin" class="om-btn om-btn-dark" style="width:100%;margin-bottom:8px;">Super Admin Panel</a>
         <button type="button" class="om-btn" id="omLogout" style="width:100%;background:#eee;color:#b91c1c;">Logout</button>
       </div>
     </div>
   </div>
-  <script src="/static/otwo-modern.js?v=2" defer></script>
+  <script src="/static/otwo-modern.js?v=18" defer></script>
 </body>
 </html>

@@ -7,12 +7,362 @@
   <link rel="icon" href="/assets/2024_01_OTWO-Logo-01-150x150.png" sizes="32x32" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/otwo-modern.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/otwo-modern.css?v=50" />
+  <style>
+    /* Customised Itineraries — 2026 Bespoke Studio Design */
+    .om-ci-hero {
+      position: relative;
+      min-height: 430px;
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 6vw 58px;
+      background-image: url('/assets/dest-hero-moto.jpg');
+      background-size: cover;
+      background-position: center 52%;
+      color: #fff;
+      overflow: hidden;
+    }
+    .om-ci-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14,17,22,0.52) 0%, rgba(14,17,22,0.42) 45%, rgba(14,17,22,0.88) 100%);
+      z-index: 1;
+    }
+    .om-ci-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+    .om-ci-hero-inner .om-eyebrow {
+      color: #5EEAD4;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .om-ci-hero-inner h1 {
+      font-size: clamp(34px, 4.8vw, 54px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+      color: #fff;
+    }
+    .om-ci-hero-inner p {
+      font-size: 16px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.88);
+      margin: 0 0 24px;
+      max-width: 600px;
+    }
+    .om-ci-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #14171A;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .om-ci-cta:hover {
+      transform: translateY(-2px);
+      background: #0F766E;
+      color: #fff;
+    }
+
+    /* Dark 4-Step Process Bar */
+    .om-ci-process {
+      background: #14171A;
+      padding: 46px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .om-ci-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .om-ci-step {
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .om-ci-step-num {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #5EEAD4;
+      margin-bottom: 8px;
+    }
+    .om-ci-step h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      margin: 0 0 6px;
+    }
+    .om-ci-step p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.72);
+      margin: 0;
+    }
+
+    /* Warm Sandstone 6-Pillar Grid */
+    .om-ci-pillars-sec {
+      background: #F5F1EA;
+      padding: 76px 0;
+    }
+    .om-ci-head {
+      margin-bottom: 34px;
+    }
+    .om-ci-head .om-eyebrow {
+      color: #0F766E;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .om-ci-head h2 {
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 800;
+      color: #14171A;
+      margin: 0;
+      letter-spacing: -0.025em;
+    }
+    .om-ci-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .om-ci-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 28px 28px 30px;
+      border: 1px solid rgba(20,23,26,0.07);
+      box-shadow: 0 10px 26px rgba(20,23,26,0.04);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .om-ci-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #0F766E, #14171A);
+      opacity: 0.9;
+    }
+    .om-ci-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(20,23,26,0.09);
+    }
+    .om-ci-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .om-ci-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(15,118,110,0.12);
+      color: #0F766E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .om-ci-idx {
+      font-size: 24px;
+      font-weight: 800;
+      color: rgba(20,23,26,0.1);
+      letter-spacing: -0.04em;
+    }
+    .om-ci-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #14171A;
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
+    }
+    .om-ci-card p {
+      font-size: 14px;
+      line-height: 1.62;
+      color: #525860;
+      margin: 0;
+    }
+
+    /* Full-Bleed Rider Category Showcase */
+    .om-ci-cats-sec {
+      background: #fff;
+      padding: 80px 0 88px;
+    }
+    .om-ci-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+    .om-ci-cat-card {
+      position: relative;
+      min-height: 340px;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 30px;
+      background: #14171A;
+      box-shadow: 0 14px 36px rgba(20,23,26,0.12);
+      transition: transform 0.3s ease;
+    }
+    .om-ci-cat-card:hover {
+      transform: translateY(-4px);
+    }
+    .om-ci-cat-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      transition: transform 0.6s ease;
+    }
+    .om-ci-cat-card:hover img {
+      transform: scale(1.06);
+    }
+    .om-ci-cat-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14,17,22,0.12) 0%, rgba(14,17,22,0.52) 48%, rgba(14,17,22,0.92) 100%);
+      z-index: 1;
+    }
+    .om-ci-cat-body {
+      position: relative;
+      z-index: 2;
+      max-width: 460px;
+    }
+    .om-ci-cat-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.34);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .om-ci-cat-body h3 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.45);
+    }
+    .om-ci-cat-body p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.92);
+      margin: 0 0 18px;
+    }
+    .om-ci-cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #14171A;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .om-ci-cat-btn:hover {
+      transform: translateY(-1px);
+      background: #0F766E;
+      color: #fff;
+    }
+
+    /* Closing Bespoke Banner */
+    .om-ci-banner {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      padding: 48px 52px;
+      background-image: url('/assets/2024_04_Things-to-do-in-Mustang-Nepal-1.jpg');
+      background-size: cover;
+      background-position: center 45%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 20px 48px rgba(20,23,26,0.16);
+    }
+    .om-ci-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(14,17,22,0.92) 0%, rgba(14,17,22,0.72) 60%, rgba(14,17,22,0.42) 100%);
+      z-index: 1;
+    }
+    .om-ci-banner > * {
+      position: relative;
+      z-index: 2;
+    }
+    .om-ci-banner h3 {
+      font-size: clamp(24px, 2.8vw, 34px);
+      font-weight: 800;
+      color: #fff;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .om-ci-banner p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.84);
+      margin: 0;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 960px) {
+      .om-ci-steps { grid-template-columns: repeat(2, 1fr); }
+      .om-ci-grid-6 { grid-template-columns: repeat(2, 1fr); }
+      .om-ci-cat-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .om-ci-steps, .om-ci-grid-6 { grid-template-columns: 1fr; }
+      .om-ci-banner { padding: 34px 24px; }
+    }
+  </style>
 </head>
 <body>
   <header class="om-header">
-    <a class="om-logo" href="/"><img src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" /></a>
+    <a class="om-logo" href="/"><img src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" /></a>
     <div class="om-right">
       <nav class="om-nav" aria-label="Primary">
         <a href="/">HOME</a>
@@ -36,41 +386,168 @@
     <a href="/customised-itineraries">CUSTOMISED ITINERARIES</a>
     <a href="/all-about-motorbiking">MOTORBIKING BLOG</a>
     <a href="/contact-us">CONTACT US</a>
-    <a href="/booking">BOOK NOW</a>
+    <a href="/booking">GET QUOTE</a>
   </div>
 
-  <section class="om-page-hero" style="background-image:url('/assets/2024_01_adventure-in-the-sierra-nevadas-with-mack-the-adventure-pug.jpg');">
-    <div class="om-page-hero-inner">
-      <span class="om-eyebrow">Tailor-Made Rides</span>
+  <!-- Crisp Widescreen Motorbiking Hero (Zero Cropped Hikers) -->
+  <section class="om-ci-hero">
+    <div class="om-ci-hero-inner">
+      <span class="om-eyebrow">Tailor-Made Expeditions</span>
       <h1>Customised Itineraries</h1>
-      <p>Craft your own travel itinerary and discover the globe on your terms — experienced guides, trained mechanics, support vehicles &amp; backup team at every step.</p>
+      <p>Design your own motorbike expedition across India or abroad — backed by seasoned road captains, trained mechanics, luggage backup vehicles, and handpicked stays.</p>
+      <a href="/booking" class="om-ci-cta">Get Quote &rarr;</a>
     </div>
   </section>
 
-  <section class="om-sec">
+  <!-- 4-Step Bespoke Process Strip -->
+  <section class="om-ci-process">
     <div class="om-wrap">
-      <span class="om-eyebrow on-light">Why Ride With Otwo</span>
-      <h2 class="om-h2" style="margin-bottom:22px;">Built by Real Expedition Riders</h2>
-      <div class="om-bento-6">
-        <div class="om-bento"><h3>EXPERIENCE</h3><p>Conducted guided motorcycle tours since 2001. Travel, eat, sleep in the best locations with people who have experienced them firsthand.</p></div>
-        <div class="om-bento"><h3>GREAT PRICES</h3><p>Affordable prices that don’t burn a hole in your pocket while delivering the best motorbike tours without compromise on quality.</p></div>
-        <div class="om-bento"><h3>SOLO / GROUPS</h3><p>Whether you want to go for a solo ride or travel in small groups to a destination of your choice, your wishes shape the itinerary.</p></div>
-        <div class="om-bento"><h3>SAFETY</h3><p>Your safety is our priority — on-ground support team, safety gear, and a professionally managed backup team always with you.</p></div>
-        <div class="om-bento"><h3>TOUR ITINERARIES</h3><p>Every route we design is one we have actually ridden, assessing terrain, difficulty and risk factors based on age and conditions.</p></div>
-        <div class="om-bento"><h3>MOTORCYCLES &amp; GEAR</h3><p>Whether riding your own motorbike or choosing one from our fleet, we help design a tour based on your comfort and ease.</p></div>
+      <div class="om-ci-steps">
+        <div class="om-ci-step">
+          <div class="om-ci-step-num">STEP 01</div>
+          <h3>Pick Your Region</h3>
+          <p>Himalayas, North East, Western Ghats, or international loops like Nepal, Swiss Alps &amp; Malaysia.</p>
+        </div>
+        <div class="om-ci-step">
+          <div class="om-ci-step-num">STEP 02</div>
+          <h3>Choose Bikes &amp; Pace</h3>
+          <p>Bring your own motorcycle or ride our Himalayan 450, BMW G 310 GS, or Classic 350 fleet.</p>
+        </div>
+        <div class="om-ci-step">
+          <div class="om-ci-step-num">STEP 03</div>
+          <h3>Lock Support &amp; Stays</h3>
+          <p>We arrange permits, boutique stays, backup vehicle, spare parts, and oxygen kits.</p>
+        </div>
+        <div class="om-ci-step">
+          <div class="om-ci-step-num">STEP 04</div>
+          <h3>Hit the Open Road</h3>
+          <p>Ride completely luggage-free while our road captain leads every pass and hairpin.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="om-sec white">
+  <!-- Why Ride With Otwo — Warm Sandstone 6-Card Grid -->
+  <section class="om-ci-pillars-sec">
     <div class="om-wrap">
-      <span class="om-eyebrow on-light">Customized Motorbike Tours</span>
-      <h2 class="om-h2" style="margin-bottom:22px;">Trips Designed for Every Rider</h2>
-      <div class="om-cat-grid">
-        <div class="om-cat-card"><img src="/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg" alt="Women Only Biking Trips" /><div class="om-cat-body"><h3>Women Only Biking Trips</h3><p>An empowering adventure that fosters camaraderie, independence, and confidence among female riders in a supportive environment.</p><a href="/booking" class="om-btn om-btn-yellow om-btn-sm">Plan This Trip &rarr;</a></div></div>
-        <div class="om-cat-card"><img src="/assets/otwo-ladakh-group.jpg" alt="Youth Biking Trips" /><div class="om-cat-body"><h3>Youth Biking Trips</h3><p>An exciting opportunity for young riders to experience freedom, camaraderie, teamwork, and self-confidence across scenic routes.</p><a href="/booking" class="om-btn om-btn-yellow om-btn-sm">Plan This Trip &rarr;</a></div></div>
-        <div class="om-cat-card"><img src="/assets/2024_12_IMG_5107-1536x1024.jpg" alt="Family Biking Trips" /><div class="om-cat-body"><h3>Family Biking Trips</h3><p>A unique blend of adventure, relaxation, and shared experiences so families bond while exploring nature together.</p><a href="/booking" class="om-btn om-btn-yellow om-btn-sm">Plan This Trip &rarr;</a></div></div>
-        <div class="om-cat-card"><img src="/assets/2024_04_gs4skqpuhhk41-scaled.jpg" alt="Geriatric Biking Trips" /><div class="om-cat-body"><h3>Geriatric Biking Trips</h3><p>Designed with comfort, pacing and safety in mind — giving senior riders independence, scenic routes and fulfillment at their own pace.</p><a href="/booking" class="om-btn om-btn-yellow om-btn-sm">Plan This Trip &rarr;</a></div></div>
+      <div class="om-ci-head">
+        <span class="om-eyebrow">Why Ride With Otwo</span>
+        <h2>Built by Real Expedition Riders</h2>
+      </div>
+      <div class="om-ci-grid-6">
+        <article class="om-ci-card">
+          <div class="om-ci-card-top">
+            <div class="om-ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+            <span class="om-ci-idx">01</span>
+          </div>
+          <h3>25+ Years Experience</h3>
+          <p>Guided motorcycle tours since 2001. Ride, dine, and stay in authentic locations scouted firsthand by our founders.</p>
+        </article>
+
+        <article class="om-ci-card">
+          <div class="om-ci-card-top">
+            <div class="om-ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+            <span class="om-ci-idx">02</span>
+          </div>
+          <h3>Transparent Value</h3>
+          <p>Honest, tailored quotes with zero hidden surprises — delivering expedition-grade support without compromising comfort.</p>
+        </article>
+
+        <article class="om-ci-card">
+          <div class="om-ci-card-top">
+            <div class="om-ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <span class="om-ci-idx">03</span>
+          </div>
+          <h3>Solo or Private Groups</h3>
+          <p>Whether riding solo, with riding buddies, or as a corporate group, your schedule and riding style shape every mile.</p>
+        </article>
+
+        <article class="om-ci-card">
+          <div class="om-ci-card-top">
+            <div class="om-ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <span class="om-ci-idx">04</span>
+          </div>
+          <h3>Uncompromised Safety</h3>
+          <p>Dedicated on-ground mechanic, medical &amp; oxygen kits, safety briefings, and a sweep backup vehicle on every ride.</p>
+        </article>
+
+        <article class="om-ci-card">
+          <div class="om-ci-card-top">
+            <div class="om-ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></div>
+            <span class="om-ci-idx">05</span>
+          </div>
+          <h3>Scouted Routes Only</h3>
+          <p>Every itinerary is a route we have personally ridden — calibrated for terrain, weather windows, and rider comfort.</p>
+        </article>
+
+        <article class="om-ci-card">
+          <div class="om-ci-card-top">
+            <div class="om-ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg></div>
+            <span class="om-ci-idx">06</span>
+          </div>
+          <h3>Motorcycles &amp; Gear</h3>
+          <p>Bring your own machine or choose from our maintained expedition fleet, complete with riding gear recommendations.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trips Designed for Every Rider — Full-Bleed Cards -->
+  <section class="om-ci-cats-sec">
+    <div class="om-wrap">
+      <div class="om-ci-head">
+        <span class="om-eyebrow">Customized Motorbike Tours</span>
+        <h2>Trips Designed for Every Rider</h2>
+      </div>
+
+      <div class="om-ci-cat-grid">
+        <article class="om-ci-cat-card">
+          <img src="/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg" alt="Women Only Biking Trips" />
+          <div class="om-ci-cat-body">
+            <span class="om-ci-cat-pill">Empowering Rides</span>
+            <h3>Women-Only Biking Trips</h3>
+            <p>Safe, camaraderie-driven expeditions designed for female riders to conquer scenic passes with full road-captain and backup support.</p>
+            <a href="/booking?trip=women-only" class="om-ci-cat-btn">Get Quote &rarr;</a>
+          </div>
+        </article>
+
+        <article class="om-ci-cat-card">
+          <img src="/assets/hero-ride-snow.jpg" alt="Youth Biking Trips" />
+          <div class="om-ci-cat-body">
+            <span class="om-ci-cat-pill">High-Energy Expeditions</span>
+            <h3>Youth &amp; Friends Biking Trips</h3>
+            <p>High-altitude passes, campfires, and unforgettable brotherhood across Ladakh, Spiti, Mustang, and North East India.</p>
+            <a href="/booking?trip=youth-expedition" class="om-ci-cat-btn">Get Quote &rarr;</a>
+          </div>
+        </article>
+
+        <article class="om-ci-cat-card">
+          <img src="/assets/2024_12_IMG_5107-1536x1024.jpg" alt="Family Biking Trips" />
+          <div class="om-ci-cat-body">
+            <span class="om-ci-cat-pill">Shared Adventures</span>
+            <h3>Family Biking Trips</h3>
+            <p>A balanced blend of scenic motorbiking, comfortable stays, and backup SUV seating so everyone in the family travels together.</p>
+            <a href="/booking?trip=family-expedition" class="om-ci-cat-btn">Get Quote &rarr;</a>
+          </div>
+        </article>
+
+        <article class="om-ci-cat-card">
+          <img src="/assets/hero-ride-valley.jpg" alt="Senior & Comfort-Paced Biking Trips" />
+          <div class="om-ci-cat-body">
+            <span class="om-ci-cat-pill">Relaxed Pacing</span>
+            <h3>Senior &amp; Comfort-Paced Rides</h3>
+            <p>Thoughtfully paced daily distances, smooth scenic highways, and attentive hospitality built for seasoned riders who value comfort.</p>
+            <a href="/booking?trip=comfort-expedition" class="om-ci-cat-btn">Get Quote &rarr;</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="om-ci-banner">
+        <div>
+          <h3>Have a Dream Route in Mind?</h3>
+          <p>Share your preferred dates, group size, and destination — we’ll design a complete day-by-day custom itinerary and instant quote.</p>
+        </div>
+        <a href="/booking" class="om-ci-cta">Get Quote &rarr;</a>
       </div>
     </div>
   </section>
@@ -90,8 +567,16 @@
   <footer class="om-footer">
     <div class="om-footer-grid">
       <div>
-        <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" />
+        <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" />
         <p>Motorbike Tours and Expeditions customized to your requirements and choices.</p>
+        <div class="om-footer-socials">
+          <a class="om-social-link yt" href="https://www.youtube.com/watch?v=CKAzacBOcLg" target="_blank" rel="noopener noreferrer" aria-label="Watch Otwo World on YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a class="om-social-link ig" href="https://www.instagram.com/otwoworld/" target="_blank" rel="noopener noreferrer" aria-label="Follow Otwo World on Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
       </div>
       <div>
         <h4>Company</h4>
@@ -150,12 +635,12 @@
       <div id="omIn" style="display:none;">
         <h3 id="omHi">Welcome!</h3>
         <p id="omSub"></p>
-        <a href="/booking" class="om-btn om-btn-yellow" style="width:100%;margin-bottom:8px;">Book a Trip</a>
+        <a href="/booking" class="om-btn om-btn-yellow" style="width:100%;margin-bottom:8px;">Get Quote</a>
         <a href="/admin" class="om-btn om-btn-dark" style="width:100%;margin-bottom:8px;">Super Admin Panel</a>
         <button type="button" class="om-btn" id="omLogout" style="width:100%;background:#eee;color:#b91c1c;">Logout</button>
       </div>
     </div>
   </div>
-  <script src="/static/otwo-modern.js?v=2" defer></script>
+  <script src="/static/otwo-modern.js?v=18" defer></script>
 </body>
 </html>

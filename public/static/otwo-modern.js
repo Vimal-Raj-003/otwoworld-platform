@@ -76,6 +76,110 @@
       };
     }
 
+    // Dynamic scroll-aware glass header + top reading progress hairline + smooth scroll-reveal animations
+    const hdr = document.querySelector('.om-header');
+    const bar = document.createElement('div');
+    bar.className = 'om-scroll-bar';
+    document.body.prepend(bar);
+    function onScroll() {
+      const y = window.scrollY || 0;
+      if (hdr) hdr.classList.toggle('scrolled', y > 50);
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      bar.style.width = Math.min(100, (y / max) * 100) + '%';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      document.querySelectorAll('.om-pillar, .om-lux-card, .om-trip-card, .om-founder, .om-stat, .om-vm-card, .om-step-card, .om-testi, .om-group-frame').forEach((el, idx) => {
+        el.classList.add('om-reveal');
+        el.style.transitionDelay = ((idx % 4) * 55) + 'ms';
+        io.observe(el);
+      });
+    }
+
+    // Full-Page Living Multi-Scene Crisp HD Motion Background on all 9 Itinerary Pages (ZERO blurry thumbnails, ZERO YouTube!)
+    const ITIN_SCENES = {
+      '/mustang-nepal':         ['/assets/2024_04_Things-to-do-in-Mustang-Nepal-1.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', '/assets/hero-ride-snow.jpg', '/assets/prep-expedition-bike.jpg'],
+      '/bhubhu-nepal':          ['/assets/dest-hero-ladakh.jpg', '/assets/prep-expedition-bike.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg'],
+      '/darjeeling-west-bengal':['/assets/dest-hero-alps.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', '/assets/dest-hero-valley.jpg'],
+      '/cherrapunji-meghalaya': ['/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', '/assets/dest-hero-valley.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg'],
+      '/kaho-arunachal-pradesh':['/assets/2024_04_walong-market-sudipta-sagar-kalita-scaled-1.jpg', '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', '/assets/dest-hero-valley.jpg'],
+      '/majuli-assam':          ['/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/dest-hero-road.jpg', '/assets/2024_04_120151129044132192259-1536x1024-1.jpg'],
+      '/kaziranga-assam':       ['/assets/2024_04_120151129044132192259-1536x1024-1.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/dest-hero-valley.jpg'],
+      '/sakleshpur-karnataka':  ['/assets/dest-hero-valley.jpg', '/assets/hero-ride-valley.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg'],
+      '/masinagudi-tamil-nadu': ['/assets/2024_04_MASINAGUDI.jpg', '/assets/hero-ride-valley.jpg', '/assets/2024_04_120151129044132192259-1536x1024-1.jpg']
+    };
+    const matchedScenes = ITIN_SCENES[path];
+    if (matchedScenes && !document.getElementById('omLiveBgWrap')) {
+      document.body.classList.add('om-immersive-bg');
+      const bgWrap = document.createElement('div');
+      bgWrap.id = 'omLiveBgWrap';
+      bgWrap.className = 'om-live-bg-wrap';
+      const frames = matchedScenes.map((src, i) => {
+        const div = document.createElement('div');
+        div.style.cssText = 'position:absolute;inset:0;transition:opacity 1.4s ease;opacity:' + (i === 0 ? '1' : '0') + ';';
+        div.innerHTML = `<img src="${src}" alt="" style="width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(1.08);animation:omExpGlide 14s ease-in-out infinite alternate;" />`;
+        bgWrap.appendChild(div);
+        return div;
+      });
+      document.body.prepend(bgWrap);
+      if (frames.length > 1) {
+        let fIdx = 0;
+        setInterval(() => {
+          fIdx = (fIdx + 1) % frames.length;
+          frames.forEach((f, i) => f.style.opacity = i === fIdx ? '1' : '0');
+        }, 4600);
+      }
+
+      // Deduplicate any repeated resized gallery thumbnails & keep 4 crisp unique photos
+      const gal = document.querySelector('.om-gallery');
+      if (gal) {
+        const seen = new Set();
+        const unique = [];
+        gal.querySelectorAll('img').forEach(img => {
+          const base = (img.getAttribute('src') || '').replace(/-\d+x\d+(?=\.[a-z]+$)/i, '').replace(/-scaled(?=\.[a-z]+$)/i, '');
+          if (!seen.has(base)) { seen.add(base); unique.push(img.getAttribute('src')); }
+        });
+        matchedScenes.forEach(src => {
+          const base = src.replace(/-\d+x\d+(?=\.[a-z]+$)/i, '').replace(/-scaled(?=\.[a-z]+$)/i, '');
+          if (unique.length < 4 && !seen.has(base)) { seen.add(base); unique.push(src); }
+        });
+        gal.innerHTML = unique.slice(0, 4).map(src => `<img src="${src}" alt="Expedition View" loading="lazy" />`).join('');
+      }
+
+      // Place ONE single crisp Get Quote button inside the right content card
+      const card = document.querySelector('.om-content-card');
+      const slug = path.replace(/^\//, '');
+      if (card && !card.querySelector('.om-itin-cta-row')) {
+        card.insertAdjacentHTML('beforeend', `<div class="om-itin-cta-row"><span class="om-itin-cta-note">Road Captain Led &middot; Backup Support Included</span><a href="/booking?trip=${encodeURIComponent(slug)}" class="om-btn om-btn-yellow">Get Quote</a></div>`);
+      }
+    }
+
+    // Top-right floating Back Arrow on all inner pages (returns to previous page or Home)
+    if (path !== '/' && path !== '/home' && !document.getElementById('omBackArrow')) {
+      const backBtn = document.createElement('button');
+      backBtn.id = 'omBackArrow';
+      backBtn.type = 'button';
+      backBtn.className = 'om-back-arrow';
+      backBtn.title = 'Go Back';
+      backBtn.setAttribute('aria-label', 'Go back to previous page');
+      backBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>';
+      backBtn.onclick = () => {
+        if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.origin) === 0) {
+          window.history.back();
+        } else {
+          window.location.href = '/';
+        }
+      };
+      document.body.appendChild(backBtn);
+    }
+
     // Minimal White Header Login Icon + Real WhatsApp OTP (+919943200746)
     const loginBtn = document.getElementById('omLoginBtn');
     const modalBg = document.getElementById('omModalBg');
@@ -124,4 +228,285 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initChrome);
   else initChrome();
+
+  /* ---------- Floating Motorcycle Travel Concierge Chatbot ---------- */
+  function initMotoChatbot() {
+    if (document.getElementById("omChatFab")) return;
+    if (location.pathname.startsWith("/admin")) return;
+
+    var toyImg = '<img src="/assets/chatbot-toy.png?v=3" alt="Otwo Ride Concierge" />';
+    var sendSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+
+    var wrap = document.createElement("div");
+    wrap.innerHTML =
+      '<button type="button" class="om-chat-fab" id="omChatFab" aria-label="Open Otwo Ride Concierge">' +
+        toyImg + '<span class="om-chat-dot"></span>' +
+      '</button>' +
+      '<div class="om-chat-fab-tip">Ask Otwo Concierge</div>' +
+      '<div class="om-chat-win" id="omChatWin" role="dialog" aria-label="Otwo Ride Concierge">' +
+        '<div class="om-chat-head">' +
+          '<div class="om-chat-brand">' +
+            '<div class="om-chat-avatar">' + toyImg + '</div>' +
+            '<div><strong>Otwo Ride Concierge</strong><span>Online &middot; Expedition Specialist</span></div>' +
+          '</div>' +
+          '<button type="button" class="om-chat-close" id="omChatClose" aria-label="Close chat">&times;</button>' +
+        '</div>' +
+        '<div class="om-chat-body" id="omChatBody"></div>' +
+        '<div class="om-chat-chips" id="omChatChips">' +
+          '<button type="button" class="om-chat-chip" data-q="Popular India trips">Popular Trips</button>' +
+          '<button type="button" class="om-chat-chip" data-q="International motorbike tours">International</button>' +
+          '<button type="button" class="om-chat-chip" data-q="Which bikes do you provide?">Bike Fleet</button>' +
+          '<button type="button" class="om-chat-chip" data-q="How to get a custom quote?">Get Quote</button>' +
+        '</div>' +
+        '<form class="om-chat-form" id="omChatForm">' +
+          '<input type="text" id="omChatInput" placeholder="Ask about Ladakh, Nepal, bikes, quotes..." autocomplete="off" />' +
+          '<button type="submit" aria-label="Send message">' + sendSvg + '</button>' +
+        '</form>' +
+      '</div>';
+    document.body.appendChild(wrap);
+
+    var fab = document.getElementById("omChatFab");
+    var win = document.getElementById("omChatWin");
+    var closeBtn = document.getElementById("omChatClose");
+    var body = document.getElementById("omChatBody");
+    var form = document.getElementById("omChatForm");
+    var input = document.getElementById("omChatInput");
+
+    function addMsg(role, text, links) {
+      var div = document.createElement("div");
+      div.className = "om-chat-msg " + role;
+      div.textContent = text;
+      if (links && links.length) {
+        var acts = document.createElement("div");
+        acts.className = "om-chat-actions";
+        links.forEach(function (l, idx) {
+          var a = document.createElement("a");
+          a.href = l.href;
+          a.className = "om-chat-act-link" + (idx > 0 ? " alt" : "");
+          a.textContent = l.label;
+          if (l.external) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+          acts.appendChild(a);
+        });
+        div.appendChild(acts);
+      }
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function getReply(q) {
+      var s = q.toLowerCase();
+      if (/(paris|france)/.test(s)) {
+        return {
+          text: "Our Paris & Loire Valley expedition lets you cruise iconic French boulevards, Eiffel Tower viewpoints, and scenic chateaux routes with full touring support.",
+          links: [{ label: "View Paris Trip", href: "/static/expedition.html?place=paris-france" }, { label: "Get Quote", href: "/booking?trip=paris-france" }]
+        };
+      }
+      if (/(malaysia|kuala|cameron)/.test(s)) {
+        return {
+          text: "Malaysia Highlands combines Kuala Lumpur's Petronas skyline with misty Cameron Highlands tea curves and coastal highways — ideal for 5 to 7 days!",
+          links: [{ label: "View Malaysia", href: "/static/expedition.html?place=malaysia-highlands" }, { label: "Get Quote", href: "/booking?trip=malaysia-highlands" }]
+        };
+      }
+      if (/(swiss|switzerland|alps|europe)/.test(s)) {
+        return {
+          text: "Conquer legendary Swiss Alpine passes (Furka, Grimsel & Matterhorn loops) on fully supported European touring motorcycles.",
+          links: [{ label: "View Swiss Alps", href: "/static/expedition.html?place=switzerland-alps" }, { label: "Get Quote", href: "/booking?trip=switzerland-alps" }]
+        };
+      }
+      if (/(mustang|nepal|himalaya|ladakh|spiti|kashmir)/.test(s)) {
+        return {
+          text: "Our Himalayan & Mustang Nepal expeditions include road captains, oxygen cylinders, backup luggage vehicle, trained mechanic, and all restricted permits.",
+          links: [{ label: "Mustang Nepal", href: "/mustang-nepal" }, { label: "Get Quote", href: "/booking?trip=mustang-nepal" }]
+        };
+      }
+      if (/(cherrapunji|meghalaya|north east|northeast|sakleshpur|western ghats|rajasthan)/.test(s)) {
+        return {
+          text: "We run scouted India circuits across Cherrapunji (North East), Sakleshpur (Western Ghats), Rajasthan desert highways, and Kashmir!",
+          links: [{ label: "All Destinations", href: "/destinations" }, { label: "Get Quote", href: "/booking" }]
+        };
+      }
+      if (/(international|abroad|foreign|bhutan|thailand|sri lanka|spain)/.test(s)) {
+        return {
+          text: "We curate 8 International motorbike expeditions: Paris, Malaysia Highlands, Switzerland Alps, Mustang Nepal, Bhutan, Sri Lanka, Thailand & Spain!",
+          links: [{ label: "Explore International", href: "/destinations" }, { label: "Get Quote", href: "/booking" }]
+        };
+      }
+      if (/(bike|fleet|himalayan|bmw|classic|royal enfield|rental)/.test(s)) {
+        return {
+          text: "You can ride our maintained fleet — Royal Enfield Himalayan 450, BMW G 310 GS, or RE Classic 350 — or bring your own motorcycle. Every bike passes a 42-point check!",
+          links: [{ label: "Get Quote", href: "/booking" }, { label: "Custom Tours", href: "/customised-itineraries" }]
+        };
+      }
+      if (/(price|cost|quote|book|rate|budget|package|custom)/.test(s)) {
+        return {
+          text: "Every Otwo expedition is custom-priced by destination, days, group size, and bike choice. Build your instant itemized quote in 30 seconds!",
+          links: [{ label: "Get Instant Quote →", href: "/booking" }]
+        };
+      }
+      if (/(safety|backup|support|mechanic|women|family|solo|group)/.test(s)) {
+        return {
+          text: "Every tour includes an experienced Road Captain, backup luggage & sweep vehicle, trained mechanic, spare parts, and medical kits. We also run Women-Only, Youth, Family & Senior-paced rides!",
+          links: [{ label: "Customised Itineraries", href: "/customised-itineraries" }, { label: "Get Quote", href: "/booking" }]
+        };
+      }
+      if (/(contact|phone|call|whatsapp|office|number|email)/.test(s)) {
+        return {
+          text: "Reach our Road Captains directly at +91 7598130099 / +91 7598130022 or info@otwoworld.com — or message us on WhatsApp anytime!",
+          links: [{ label: "Contact Page", href: "/contact-us" }, { label: "WhatsApp Us", href: "https://wa.me/917598130099", external: true }]
+        };
+      }
+      if (/(popular|trip|destination|india|place|tour)/.test(s)) {
+        return {
+          text: "Our top rider favourites are Himalayas, Mustang Nepal, Cherrapunji Meghalaya, Sakleshpur Western Ghats, plus International loops in Paris, Malaysia & Swiss Alps!",
+          links: [{ label: "Explore 13 Destinations", href: "/destinations" }, { label: "Get Quote", href: "/booking" }]
+        };
+      }
+      return {
+        text: "Vanakkam! I can help you explore our 13 India & International motorbike expeditions, choose a bike from our fleet, or build an instant custom quote. Where would you love to ride next?",
+        links: [{ label: "Explore Destinations", href: "/destinations" }, { label: "Get Instant Quote", href: "/booking" }]
+      };
+    }
+
+    addMsg("bot", "Hey Rider! Welcome to Otwo World. Tap a topic below or ask me about Himalayas, Nepal, Paris, Malaysia, bikes, or custom quotes!", [
+      { label: "Get Quote", href: "/booking" },
+      { label: "13 Destinations", href: "/destinations" }
+    ]);
+
+    function toggleChat(forceOpen) {
+      var isOpen = typeof forceOpen === "boolean" ? forceOpen : !win.classList.contains("open");
+      win.classList.toggle("open", isOpen);
+      if (isOpen) setTimeout(function () { input.focus(); }, 180);
+    }
+
+    fab.addEventListener("click", function () { toggleChat(); });
+    closeBtn.addEventListener("click", function () { toggleChat(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && win.classList.contains("open")) toggleChat(false);
+    });
+    // Peek out playfully ONLY when user's mouse comes near the bottom-right corner
+    document.addEventListener("mousemove", function (e) {
+      if (win.classList.contains("open")) {
+        fab.classList.add("peek");
+        return;
+      }
+      var nearCorner = (window.innerWidth - e.clientX) < 190 && (window.innerHeight - e.clientY) < 190;
+      fab.classList.toggle("peek", nearCorner);
+    }, { passive: true });
+
+    function handleUserQuery(text) {
+      var clean = (text || "").trim();
+      if (!clean) return;
+      addMsg("user", clean);
+      setTimeout(function () {
+        var r = getReply(clean);
+        addMsg("bot", r.text, r.links);
+      }, 240);
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var val = input.value;
+      input.value = "";
+      handleUserQuery(val);
+    });
+
+    document.querySelectorAll("#omChatChips .om-chat-chip").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        handleUserQuery(btn.getAttribute("data-q"));
+      });
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initMotoChatbot);
+  else initMotoChatbot();
+
+  /* ---------- Destinations Clean Vertical Card Deck -> Split into Grid (Zero Rotation) ---------- */
+  function runOrbitToGrid(grid) {
+    if (!grid || grid.dataset.orbitRunning === "1") return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".om-lux-card"));
+    if (cards.length < 3 || window.innerWidth < 680) return;
+
+    grid.dataset.orbitRunning = "1";
+    grid.classList.remove("om-splitting");
+    grid.classList.add("om-orbiting");
+
+    var gridRect = grid.getBoundingClientRect();
+    // Anchor the neat vertical deck slightly to the left-side / center without rotation
+    var deckX = Math.min(gridRect.width * 0.22, 220);
+    var deckY = 190;
+
+    var origins = cards.map(function (c) {
+      var r = c.getBoundingClientRect();
+      return {
+        cx: (r.left - gridRect.left) + r.width / 2,
+        cy: (r.top - gridRect.top) + r.height / 2
+      };
+    });
+
+    // Step 1: Stack cleanly like a vertical side deck (0deg rotation, slight staggered offset)
+    cards.forEach(function (card, i) {
+      var stackOffsetX = i * 14;
+      var stackOffsetY = i * 6;
+      var dx = (deckX + stackOffsetX) - origins[i].cx;
+      var dy = (deckY + stackOffsetY) - origins[i].cy;
+      card.style.transition = "none";
+      card.style.zIndex = String(cards.length + 10 - i);
+      card.style.opacity = String(Math.max(0.72, 1 - i * 0.04));
+      card.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) scale(0.92)";
+    });
+
+    // Force layout flush
+    void grid.offsetWidth;
+
+    // Step 2: Brief smooth slide across, then split cleanly into normal 4-column grid (~1.4s total)
+    setTimeout(function () {
+      grid.classList.add("om-splitting");
+      cards.forEach(function (card, i) {
+        card.style.transition = "transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) " + (i * 55) + "ms, opacity 0.6s ease " + (i * 55) + "ms";
+        card.style.transform = "translate3d(0,0,0) scale(1)";
+        card.style.opacity = "1";
+      });
+      setTimeout(function () {
+        cards.forEach(function (card) {
+          card.style.transition = "";
+          card.style.transform = "";
+          card.style.opacity = "";
+          card.style.zIndex = "";
+        });
+        grid.classList.remove("om-orbiting", "om-splitting");
+        grid.dataset.orbitRunning = "0";
+      }, 1050 + cards.length * 55);
+    }, 420);
+  }
+
+  function initDestOrbit() {
+    var grids = Array.prototype.slice.call(document.querySelectorAll(".om-lux-grid"));
+    if (!grids.length) return;
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !e.target.dataset.orbitPlayed) {
+          e.target.dataset.orbitPlayed = "1";
+          setTimeout(function () { runOrbitToGrid(e.target); }, 180);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    grids.forEach(function (g) {
+      io.observe(g);
+      // Also trigger a crisp orbit-to-grid whenever filter tabs are clicked!
+      var sec = g.closest(".om-lux-dest-sec");
+      if (sec) {
+        sec.querySelectorAll(".om-lux-tab").forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            g.dataset.orbitRunning = "0";
+            setTimeout(function () { runOrbitToGrid(g); }, 40);
+          });
+        });
+      }
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initDestOrbit);
+  else initDestOrbit();
 })();

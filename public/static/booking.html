@@ -5,108 +5,187 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Custom Trip &amp; Quote Builder — Otwo World</title>
   <link rel="icon" href="/assets/2024_01_OTWO-Logo-01-150x150.png" sizes="32x32" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #f2f2f2;
-      --cream-2: #e9e9e9;
-      --card: #ffffff;
-      --navy: #1a1a1a;
-      --navy-2: #2b2b2b;
-      --gold: #edc100;
-      --gold-hi: #f5d347;
-      --gold-dark: #c9a200;
-      --ink: #1a1a1a;
-      --muted: #54595f;
-      --line: #dddddd;
-      --green: #1a1a1a;
-      --wa: #25d366;
-      --font-head: 'Montserrat', sans-serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --sand: #F5F1EA;
+      --sand-2: #EAE3D7;
+      --card: #FFFFFF;
+      --dark: #132230;
+      --ink: #14171A;
+      --muted: #525860;
+      --line: #E4DDD0;
+      --accent: #0F766E;
+      --accent-hi: #14B8A6;
+      --accent-soft: #F0FDFA;
+      --wa: #25D366;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-serif: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: var(--font-body);
-      background: var(--cream);
+      padding-top: 54px;
+      font-family: var(--font-sans);
+      background: var(--sand);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
     }
+    a { text-decoration: none; color: inherit; }
 
-    /* Sticky Header */
-    header {
-      background: var(--navy);
-      color: #fff;
-      padding: 13px clamp(18px, 4vw, 48px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      border-bottom: 1px solid rgba(201,154,82,0.22);
+    /* Sleek 54px Glassy Header matching the main website */
+    .bk-header {
+      position: fixed; top: 0; left: 0; right: 0; height: 54px; z-index: 900;
+      background: rgba(16, 20, 26, 0.86);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(18px, 4vw, 56px);
     }
-    header .brand img { height: 34px; display: block; }
-    header nav { display: flex; align-items: center; gap: 20px; font-size: 12.5px; }
-    header nav a { color: #e2e8f0; text-decoration: none; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
-    header nav a:hover { color: var(--gold-hi); }
-    .user-pill { color: var(--gold-hi); font-size: 12.5px; font-weight: 600; }
+    .bk-logo img {
+      height: 34px; width: auto; display: block;
+      filter: brightness(1.24) contrast(1.08) saturate(1.18) drop-shadow(0 2px 10px rgba(56,189,248,0.32));
+    }
+    .bk-nav { display: flex; align-items: center; gap: clamp(12px, 1.8vw, 24px); }
+    .bk-nav a {
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #F3F4F6; transition: color 0.2s;
+    }
+    .bk-nav a:hover { color: #F28C52; }
+    .bk-user { font-size: 11.5px; font-weight: 700; color: #5EEAD4; }
 
-    /* Centered Editorial Container (No Side Quote Box!) */
-    .wrap { max-width: 820px; margin: 28px auto 72px; padding: 0 18px; }
+    /* Pure Top-Left Back Arrow (Zero circle/border) */
+    .bk-back {
+      position: fixed; top: 68px; left: clamp(16px, 2.8vw, 32px); z-index: 880;
+      padding: 4px; background: none; border: none; color: #FFFFFF; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.55));
+      transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .bk-back:hover { color: #5EEAD4; transform: translateX(-3px); }
 
-    .hero-card {
-      border-radius: 22px;
-      overflow: hidden;
-      height: 240px;
+    /* Cinematic Studio Banner Header */
+    .bk-hero-band {
       position: relative;
-      margin-bottom: 22px;
-      background: var(--navy);
-      box-shadow: 0 16px 40px rgba(20,27,36,0.16);
+      min-height: 245px;
+      background-image: url('/assets/dest-hero-ladakh.jpg');
+      background-size: cover;
+      background-position: center 42%;
+      display: flex;
+      align-items: flex-end;
+      padding: 46px clamp(18px, 4vw, 36px) 78px;
+      overflow: hidden;
     }
-    .hero-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-    .hero-card .cap {
+    .bk-hero-band::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13,22,32,0.55) 0%, rgba(13,22,32,0.72) 60%, rgba(13,22,32,0.92) 100%);
+    }
+    .bk-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .bk-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
+      color: #5EEAD4; margin-bottom: 8px;
+    }
+    .bk-eyebrow::before { content: ""; width: 20px; height: 2px; background: #5EEAD4; }
+    .bk-h1 {
+      margin: 0; font-family: var(--font-serif); font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; color: #FFFFFF;
+    }
+    .bk-h1 em { font-style: normal; color: #5EEAD4; font-weight: 800; }
+    .bk-trust-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bk-trust-pill {
+      padding: 7px 13px; border-radius: 999px;
+      background: rgba(255,255,255,0.12); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #FFFFFF; font-size: 11.5px; font-weight: 700;
+    }
+
+    /* Page Shell Overlapping Hero Banner for Magazine Depth */
+    .bk-shell { position: relative; z-index: 4; max-width: 1180px; margin: -52px auto 0; padding: 0 clamp(18px, 4vw, 36px) 76px; }
+    .bk-top { display: none; }
+
+    /* Modern 2-Column Split Studio Layout */
+    .bk-layout {
+      display: grid; grid-template-columns: 360px 1fr; gap: 26px; align-items: start;
+    }
+
+    /* Left Sticky Expedition Preview + Live Summary */
+    .bk-aside { position: sticky; top: 76px; display: grid; gap: 16px; }
+    .bk-preview {
+      position: relative; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden;
+      background: var(--dark); box-shadow: 0 20px 44px rgba(28, 25, 23, 0.14);
+    }
+    .bk-preview img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .bk-preview:hover img { transform: scale(1.04); }
+    .bk-preview-scrim {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(11,16,24,0.15) 0%, rgba(11,16,24,0.86) 100%);
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 24px 26px; color: #fff;
+      background: linear-gradient(180deg, rgba(14,18,24,0.08) 0%, rgba(14,18,24,0.18) 45%, rgba(14,18,24,0.92) 100%);
     }
-    .hero-eyebrow {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--gold-hi); margin-bottom: 6px;
+    .bk-preview-body { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 2; color: #FFFFFF; }
+    .bk-preview-badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.16); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.24);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #FFFFFF; margin-bottom: 8px;
     }
-    .hero-card h1 { margin: 0; font-family: var(--font-head); font-size: clamp(22px, 3.2vw, 30px); font-weight: 700; }
-    .hero-card p { margin: 6px 0 0; font-size: 13.5px; color: rgba(255,255,255,0.86); max-width: 64ch; }
-
-    /* Main TripTitan-Inspired Cream Builder Card */
-    .builder-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: clamp(20px, 3.5vw, 32px);
-      box-shadow: 0 14px 40px rgba(20,27,36,0.06);
+    .bk-preview-body h2 {
+      margin: 0 0 6px; font-family: var(--font-serif); font-size: 24px; font-weight: 600; line-height: 1.16;
+    }
+    .bk-preview-body p {
+      margin: 0; font-size: 12.5px; line-height: 1.5; color: rgba(255,255,255,0.84);
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
 
-    .section-label {
-      font-family: var(--font-head);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-      margin: 22px 0 10px;
-      display: flex; align-items: center; gap: 8px;
+    .bk-summary {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 18px 20px; box-shadow: 0 10px 26px rgba(28, 25, 23, 0.05);
     }
-    .section-label:first-child { margin-top: 0; }
+    .bk-sum-title {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin: 0 0 12px;
+    }
+    .bk-sum-list { display: grid; gap: 9px; font-size: 13px; }
+    .bk-sum-row { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); }
+    .bk-sum-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .bk-sum-row span { color: var(--muted); }
+    .bk-sum-row strong { color: var(--ink); font-weight: 700; text-align: right; }
 
-    /* Soft Rounded Inner Container (Matches TripTitan Screenshot!) */
-    .soft-box {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 14px;
+    /* Right Configuration Card */
+    .bk-form-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+      padding: clamp(22px, 3vw, 34px);
+      box-shadow: 0 14px 36px rgba(28, 25, 23, 0.05);
+    }
+    .bk-sec-hd {
+      display: flex; align-items: center; gap: 10px;
+      margin: 26px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--sand-2);
+    }
+    .bk-sec-hd:first-child { margin-top: 0; }
+    .bk-step-num {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .bk-sec-hd h3 {
+      margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--ink);
     }
 
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -115,143 +194,111 @@
 
     label.lbl {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 8px;
+      font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 7px;
     }
-    .gold-val { color: var(--gold-dark); font-weight: 700; font-size: 13px; }
+    .accent-val { color: var(--accent); font-weight: 800; font-size: 12.5px; }
 
     input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
-      width: 100%;
-      padding: 12px 16px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 14px;
-      font-family: var(--font-body);
-      color: var(--ink);
-      background: #ffffff;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--line); border-radius: 12px;
+      font-size: 13.5px; font-family: var(--font-sans); color: var(--ink);
+      background: #FAF8F5; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }
-    textarea { border-radius: 14px; resize: vertical; }
+    textarea { resize: vertical; }
     input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(201,154,82,0.18);
+      outline: none; border-color: var(--accent); background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
 
-    /* TripTitan-Style Gold Duration Range Slider */
+    /* Expedition Teal Duration Slider */
     input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold) 0%, var(--gold) var(--pct, 40%), #2c3542 var(--pct, 40%), #2c3542 100%);
-      outline: none;
-      cursor: pointer;
-      margin: 10px 0 4px;
+      -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--pct, 40%), #DDD5C8 var(--pct, 40%), #DDD5C8 100%);
+      outline: none; cursor: pointer; margin: 12px 0 4px;
     }
     input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 20px; height: 20px;
-      border-radius: 50%;
-      background: var(--gold);
-      border: 3px solid #fff;
-      box-shadow: 0 2px 10px rgba(20,27,36,0.35);
-      cursor: pointer;
+      -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--dark); border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 10px rgba(15, 118, 110, 0.42); cursor: pointer;
     }
     input[type="range"]::-moz-range-thumb {
       width: 20px; height: 20px; border-radius: 50%;
-      background: var(--gold); border: 3px solid #fff; cursor: pointer;
+      background: var(--dark); border: 3px solid #FFFFFF; cursor: pointer;
     }
 
     /* Riders Stepper */
     .stepper {
       display: inline-flex; align-items: center; gap: 14px;
-      border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; background: #fff;
+      border: 1.5px solid var(--line); border-radius: 12px; padding: 5px 10px; background: #FAF8F5;
     }
     .step-btn {
-      width: 30px; height: 30px; border-radius: 50%; border: none;
-      background: var(--cream-2); color: var(--navy); font-size: 16px; font-weight: 700; cursor: pointer;
+      width: 30px; height: 30px; border-radius: 8px; border: none;
+      background: var(--sand-2); color: var(--ink); font-size: 16px; font-weight: 700; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
     }
-    .step-btn:hover { background: var(--gold); color: #fff; }
-    .step-val { font-weight: 700; min-width: 58px; text-align: center; font-size: 14px; }
+    .step-btn:hover { background: var(--accent); color: #FFFFFF; }
+    .step-val { font-weight: 700; min-width: 66px; text-align: center; font-size: 13.5px; }
 
-    /* Interactive Option Cards (NO default prices!) */
+    /* Clean Option Cards (Zero Default Prices) */
     .opt-card {
-      border: 1.5px solid var(--line);
-      background: #fff;
-      border-radius: 14px;
-      padding: 13px 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-align: left;
-      font-family: var(--font-body);
+      border: 1.5px solid var(--line); background: #FAF8F5; border-radius: 13px;
+      padding: 12px 14px; cursor: pointer; text-align: left; font-family: var(--font-sans);
+      transition: all 0.2s var(--ease);
     }
-    .opt-card:hover { border-color: var(--gold-hi); background: var(--cream); }
+    .opt-card:hover { border-color: #99F6E4; background: #FFFFFF; }
     .opt-card.active {
-      border-color: var(--gold);
-      background: linear-gradient(135deg, #fffdf9, #f8efe0);
-      box-shadow: 0 6px 18px rgba(201,154,82,0.16);
+      border-color: var(--accent); background: var(--accent-soft);
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.12);
     }
-    .opt-card .t { font-weight: 700; font-size: 13.5px; color: var(--navy); display: block; }
-    .opt-card .s { font-size: 11.5px; color: var(--muted); margin-top: 2px; display: block; }
+    .opt-card .t { font-weight: 700; font-size: 13px; color: var(--ink); display: block; }
+    .opt-card.active .t { color: var(--accent); }
+    .opt-card .s { font-size: 11px; color: var(--muted); margin-top: 2px; display: block; }
 
     /* Add-on Toggle Pills */
     .addon-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .addon-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 14px; border-radius: 999px;
-      border: 1.5px solid var(--line); background: #fff;
-      font-size: 12.5px; font-weight: 600; color: var(--ink);
-      cursor: pointer; transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1.5px solid var(--line); background: #FAF8F5;
+      font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer;
+      transition: all 0.2s var(--ease);
     }
-    .addon-pill.active {
-      background: var(--navy); color: #fff; border-color: var(--navy);
-    }
+    .addon-pill.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
 
-    /* Full-Width Luxury CTA Row (Matches TripTitan Navy Pill!) */
-    .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+    /* Primary Terracotta GET QUOTE CTA */
+    .cta-wrap { margin-top: 24px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .btn {
-      padding: 15px 22px;
-      border-radius: 999px;
-      border: none;
-      font-family: var(--font-head);
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
+      padding: 13px 28px; border-radius: 999px; border: none;
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.2s;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(154,111,46,0.28);
+    .btn-primary {
+      background: linear-gradient(135deg, #132230 0%, #1B3245 100%); color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(19, 34, 48, 0.3);
     }
-    .btn-navy {
-      background: var(--navy);
-      color: var(--gold-hi);
-      border: 1px solid rgba(201,154,82,0.45);
-      box-shadow: 0 10px 24px rgba(20,27,36,0.25);
-    }
-    .btn-navy:hover { background: var(--navy-2); }
+    .btn-primary:hover { background: linear-gradient(135deg, #0F766E 0%, #134E4A 100%); box-shadow: 0 14px 30px rgba(15, 118, 110, 0.4); }
+    .btn-dark { background: var(--ink); color: #FFFFFF; }
     .btn-wa { background: var(--wa); color: #04140a; }
-    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+    .btn-outline { background: #FFFFFF; color: var(--ink); border: 1.5px solid var(--line); }
 
     .trust-strip {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
-      margin-top: 18px; font-size: 12px; color: var(--muted); font-weight: 500;
+      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px;
+      padding-top: 16px; border-top: 1px solid var(--sand-2);
+      font-size: 12px; color: var(--muted); font-weight: 500;
     }
 
     /* Modals (Quote Proposal & OTP Login) */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(11,16,24,0.72); backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
+      position: fixed; inset: 0; background: rgba(14, 18, 24, 0.72);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      background: #fffdf9; border: 1px solid var(--line); border-radius: 22px;
+      background: #FFFFFF; border: 1px solid var(--line); border-radius: 22px;
       max-width: 520px; width: 100%; padding: 28px; position: relative;
       box-shadow: 0 28px 70px rgba(0,0,0,0.42); max-height: 92vh; overflow-y: auto;
     }
@@ -259,75 +306,119 @@
       position: absolute; right: 16px; top: 12px; background: none; border: none;
       font-size: 26px; cursor: pointer; color: var(--muted);
     }
-    .q-header { border-bottom: 2px solid var(--navy); padding-bottom: 14px; margin-bottom: 14px; }
+    .q-header { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 14px; }
     .q-badge {
       display: inline-block; padding: 4px 10px; border-radius: 999px;
-      background: var(--cream-2); color: var(--gold-dark); font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
     }
     .q-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
-    .q-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
-    .q-row.total { border-bottom: none; border-top: 2px solid var(--navy); margin-top: 8px; padding-top: 14px; font-size: 19px; font-weight: 800; color: var(--navy); }
+    .q-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
+    .q-row.total { border-bottom: none; border-top: 2px solid var(--ink); margin-top: 8px; padding-top: 14px; font-size: 18px; font-weight: 800; color: var(--ink); }
     .q-deposit {
-      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+      background: var(--accent-soft); border: 1px solid #F3C4AE; color: var(--accent);
       border-radius: 12px; padding: 12px 14px; margin: 14px 0 18px;
       display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700;
     }
     .q-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .toast {
-      position: fixed; bottom: 22px; right: 22px; background: var(--green); color: #fff;
-      padding: 13px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.28); opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 300;
+      position: fixed; bottom: 22px; right: 22px; background: var(--ink); color: #FFFFFF;
+      padding: 13px 18px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28); opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 1100;
     }
     .toast.show { opacity: 1; }
-    .toast.err { background: #b91c1c; }
+    .toast.err { background: #B91C1C; }
 
-    @media (max-width: 700px) {
-      .grid2, .grid3, .grid4, .cta-row, .q-actions { grid-template-columns: 1fr; }
-      header nav { gap: 12px; }
+    @media (max-width: 960px) {
+      .bk-layout { grid-template-columns: 1fr; }
+      .bk-aside { position: static; }
+      .bk-preview { aspect-ratio: 16 / 9; }
+    }
+    @media (max-width: 640px) {
+      .grid2, .grid3, .grid4, .q-actions { grid-template-columns: 1fr; }
+      .bk-nav a:not(:first-child) { display: none; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="/">
-      <img src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" />
+  <header class="bk-header">
+    <a class="bk-logo" href="/">
+      <img src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" />
     </a>
-    <nav>
+    <nav class="bk-nav">
       <a href="/">Home</a>
       <a href="/destinations">Destinations</a>
       <a href="/customised-itineraries">Customised</a>
-      <a href="/admin">Admin</a>
-      <span id="navUser" class="user-pill" style="display:none;"></span>
+      <a href="/contact-us">Contact</a>
+      <span id="navUser" class="bk-user" style="display:none;"></span>
     </nav>
   </header>
 
-  <main class="wrap">
-    <!-- Dynamic Expedition Hero Card -->
-    <div class="hero-card">
-      <img id="tripImg" src="/assets/2024_04_gs4skqpuhhk41-scaled.jpg" alt="Expedition Preview" />
-      <div class="cap">
-        <div class="hero-eyebrow">Otwo World &middot; Custom Expedition Planner</div>
-        <h1 id="tripTitleCap">Select Your Expedition</h1>
-        <p id="tripDescCap"></p>
+  <button id="bkBackBtn" type="button" class="bk-back" title="Go Back" aria-label="Go Back">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+  </button>
+
+  <section class="bk-hero-band" id="bkHeroBand">
+    <div class="bk-hero-inner">
+      <div>
+        <span class="bk-eyebrow">Otwo World &middot; Expedition Studio</span>
+        <h1 class="bk-h1">Craft Your <em>Expedition Quote</em></h1>
+      </div>
+      <div class="bk-trust-pills">
+        <span class="bk-trust-pill">&#10003; Road Captain Led</span>
+        <span class="bk-trust-pill">&#10003; Backup Van &amp; Mechanic</span>
+        <span class="bk-trust-pill">&#10003; Instant Itemized Proposal</span>
       </div>
     </div>
+  </section>
 
-    <!-- TripTitan-Inspired Luxury Quote Builder (Zero Default Prices!) -->
-    <section class="builder-card">
-      <div class="section-label">01 &middot; Destination &amp; Route</div>
-      <div class="soft-box">
-        <label class="lbl" for="tripSelect"><span>Choose Destination / Place</span></label>
-        <select id="tripSelect"></select>
-      </div>
+  <main class="bk-shell">
+    <div class="bk-top">
+      <span class="bk-eyebrow">Otwo World &middot; Custom Expedition Quote</span>
+      <h1 class="bk-h1">Craft Your <em>Expedition Quote</em></h1>
+    </div>
 
-      <!-- TripTitan Exact Slider + Departure City Box -->
-      <div class="soft-box">
-        <div class="grid2" style="align-items:center;">
+    <div class="bk-layout">
+      <!-- Left Sticky Expedition Preview + Live Selection Summary (No Default Prices) -->
+      <aside class="bk-aside">
+        <div class="bk-preview">
+          <img id="tripImg" src="/assets/2024_04_gs4skqpuhhk41-scaled.jpg" alt="Expedition Preview" />
+          <div class="bk-preview-scrim"></div>
+          <div class="bk-preview-body">
+            <span class="bk-preview-badge" id="tripRegionBadge">Expedition</span>
+            <h2 id="tripTitleCap">Select Your Expedition</h2>
+            <p id="tripDescCap"></p>
+          </div>
+        </div>
+
+        <div class="bk-summary">
+          <div class="bk-sum-title">Your Trip Summary</div>
+          <div class="bk-sum-list">
+            <div class="bk-sum-row"><span>Duration</span><strong id="sumDays">5 Nights / 6 Days</strong></div>
+            <div class="bk-sum-row"><span>Group Size</span><strong id="sumRiders">1 Rider</strong></div>
+            <div class="bk-sum-row"><span>Departure</span><strong id="sumCity">Chennai (MAA)</strong></div>
+            <div class="bk-sum-row"><span>Riding Style</span><strong id="sumPace">Balanced Explorer</strong></div>
+            <div class="bk-sum-row"><span>Motorcycle</span><strong id="sumBike">RE Himalayan 450</strong></div>
+            <div class="bk-sum-row"><span>Stay</span><strong id="sumStay">Twin Sharing</strong></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Configuration Card -->
+      <section class="bk-form-card">
+        <div class="bk-sec-hd">
+          <span class="bk-step-num">1</span>
+          <h3>Destination &amp; Schedule</h3>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label class="lbl" for="tripSelect"><span>Choose Destination / Place</span></label>
+          <select id="tripSelect"></select>
+        </div>
+        <div class="grid2" style="margin-bottom:14px;align-items:center;">
           <div>
             <label class="lbl" for="daysRange">
               <span>Duration</span>
-              <span class="gold-val" id="daysLabel">5 Nights / 6 Days</span>
+              <span class="accent-val" id="daysLabel">5 Nights / 6 Days</span>
             </label>
             <input id="daysRange" type="range" min="3" max="14" value="6" />
           </div>
@@ -345,15 +436,11 @@
             </select>
           </div>
         </div>
-      </div>
-
-      <!-- Riders & Riding Style -->
-      <div class="soft-box">
         <div class="grid2" style="align-items:center;">
           <div>
             <label class="lbl"><span>Group Size / Riders</span></label>
             <div class="stepper">
-              <button type="button" class="step-btn" id="rMinus">−</button>
+              <button type="button" class="step-btn" id="rMinus">&minus;</button>
               <span class="step-val" id="ridersVal">1 Rider</span>
               <button type="button" class="step-btn" id="rPlus">+</button>
             </div>
@@ -363,94 +450,104 @@
             <input id="dateInput" type="date" />
           </div>
         </div>
-      </div>
 
-      <div class="section-label">02 &middot; Riding Style</div>
-      <div class="grid3" id="paceGroup">
-        <button type="button" class="opt-card" data-val="Scenic Cruiser">
-          <span class="t">Scenic Cruiser</span>
-          <span class="s">Relaxed pace &amp; viewpoints</span>
-        </button>
-        <button type="button" class="opt-card active" data-val="Balanced Explorer">
-          <span class="t">Balanced Explorer</span>
-          <span class="s">Curves, culture &amp; comfort</span>
-        </button>
-        <button type="button" class="opt-card" data-val="Off-Road Adventure">
-          <span class="t">Off-Road Adventure</span>
-          <span class="s">Mountain passes &amp; trails</span>
-        </button>
-      </div>
+        <div class="bk-sec-hd">
+          <span class="bk-step-num">2</span>
+          <h3>Riding Style</h3>
+        </div>
+        <div class="grid3" id="paceGroup">
+          <button type="button" class="opt-card" data-val="Scenic Cruiser">
+            <span class="t">Scenic Cruiser</span>
+            <span class="s">Relaxed pace &amp; viewpoints</span>
+          </button>
+          <button type="button" class="opt-card active" data-val="Balanced Explorer">
+            <span class="t">Balanced Explorer</span>
+            <span class="s">Curves, culture &amp; comfort</span>
+          </button>
+          <button type="button" class="opt-card" data-val="Off-Road Adventure">
+            <span class="t">Off-Road Adventure</span>
+            <span class="s">Mountain passes &amp; trails</span>
+          </button>
+        </div>
 
-      <div class="section-label">03 &middot; Motorcycle &amp; Stay</div>
-      <div class="grid4" id="bikeGroup">
-        <button type="button" class="opt-card" data-val="own">
-          <span class="t">Bring My Own Bike</span>
-          <span class="s">Join with your motorcycle</span>
-        </button>
-        <button type="button" class="opt-card" data-val="classic350">
-          <span class="t">RE Classic 350</span>
-          <span class="s">Comfortable highway cruiser</span>
-        </button>
-        <button type="button" class="opt-card active" data-val="himalayan">
-          <span class="t">RE Himalayan 450</span>
-          <span class="s">Built for all terrains</span>
-        </button>
-        <button type="button" class="opt-card" data-val="bmw310">
-          <span class="t">BMW G 310 GS</span>
-          <span class="s">Premium adventure tourer</span>
-        </button>
-      </div>
+        <div class="bk-sec-hd">
+          <span class="bk-step-num">3</span>
+          <h3>Motorcycle &amp; Stay</h3>
+        </div>
+        <div class="grid4" id="bikeGroup">
+          <button type="button" class="opt-card" data-val="own" data-label="Bring My Own Bike">
+            <span class="t">Bring My Own Bike</span>
+            <span class="s">Join with your motorcycle</span>
+          </button>
+          <button type="button" class="opt-card" data-val="classic350" data-label="RE Classic 350">
+            <span class="t">RE Classic 350</span>
+            <span class="s">Comfortable highway cruiser</span>
+          </button>
+          <button type="button" class="opt-card active" data-val="himalayan" data-label="RE Himalayan 450">
+            <span class="t">RE Himalayan 450</span>
+            <span class="s">Built for all terrains</span>
+          </button>
+          <button type="button" class="opt-card" data-val="bmw310" data-label="BMW G 310 GS">
+            <span class="t">BMW G 310 GS</span>
+            <span class="s">Premium adventure tourer</span>
+          </button>
+        </div>
+        <div class="grid2" style="margin-top:10px;" id="stayGroup">
+          <button type="button" class="opt-card active" data-val="sharing" data-label="Twin Sharing">
+            <span class="t">Twin Sharing Stay</span>
+            <span class="s">Handpicked boutique hotels</span>
+          </button>
+          <button type="button" class="opt-card" data-val="private" data-label="Private Room">
+            <span class="t">Private Single Room</span>
+            <span class="s">Your own dedicated room</span>
+          </button>
+        </div>
 
-      <div class="grid2" style="margin-top:10px;" id="stayGroup">
-        <button type="button" class="opt-card active" data-val="sharing">
-          <span class="t">Twin Sharing Stay</span>
-          <span class="s">Handpicked boutique hotels</span>
-        </button>
-        <button type="button" class="opt-card" data-val="private">
-          <span class="t">Private Single Room</span>
-          <span class="s">Your own dedicated room</span>
-        </button>
-      </div>
+        <div class="bk-sec-hd">
+          <span class="bk-step-num">4</span>
+          <h3>Optional Add-Ons</h3>
+        </div>
+        <div class="addon-row" id="addonGroup">
+          <button type="button" class="addon-pill active" data-val="Backup Van & Mechanic">&#10003; Backup Van &amp; Mechanic</button>
+          <button type="button" class="addon-pill" data-val="Riding Gear Kit">Riding Gear Kit</button>
+          <button type="button" class="addon-pill" data-val="Trip Photographer">Trip Photographer</button>
+          <button type="button" class="addon-pill" data-val="Airport Pickup">Airport Pickup</button>
+        </div>
 
-      <div class="section-label">04 &middot; Optional Add-Ons</div>
-      <div class="addon-row" id="addonGroup">
-        <button type="button" class="addon-pill active" data-val="Backup Van & Mechanic">✓ Backup Van &amp; Mechanic</button>
-        <button type="button" class="addon-pill" data-val="Riding Gear Kit">Riding Gear Kit</button>
-        <button type="button" class="addon-pill" data-val="Trip Photographer">Trip Photographer</button>
-        <button type="button" class="addon-pill" data-val="Airport Pickup">Airport Pickup</button>
-      </div>
+        <div class="bk-sec-hd">
+          <span class="bk-step-num">5</span>
+          <h3>Rider Details</h3>
+        </div>
+        <div class="grid2" style="margin-bottom:12px;">
+          <input id="nameInput" type="text" placeholder="Your Full Name" />
+          <input id="phoneInput" type="tel" placeholder="WhatsApp Number" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <input id="emailInput" type="email" placeholder="Email Address" />
+        </div>
+        <textarea id="notesInput" rows="2" placeholder="Special requests, pillion rider, dietary preferences..."></textarea>
 
-      <div class="section-label">05 &middot; Rider Details</div>
-      <div class="grid2" style="margin-bottom:12px;">
-        <input id="nameInput" type="text" placeholder="Your Name" />
-        <input id="phoneInput" type="tel" placeholder="Phone / WhatsApp Number" />
-      </div>
-      <div style="margin-bottom:12px;">
-        <input id="emailInput" type="email" placeholder="Email Address" />
-      </div>
-      <textarea id="notesInput" rows="2" placeholder="Special requests, pillion rider, dietary preferences..."></textarea>
+        <div class="cta-wrap">
+          <button type="button" class="btn btn-primary" id="quoteBtn" style="flex:1;">Get Instant Quote &rarr;</button>
+        </div>
 
-      <div class="cta-row">
-        <button type="button" class="btn btn-gold" id="quoteBtn">GET QUOTE ↗</button>
-        <button type="button" class="btn btn-navy" id="bookBtn">BOOK NOW →</button>
-      </div>
-
-      <div class="trust-strip">
-        <span>✓ Road Captain Led</span>
-        <span>✓ Mechanic &amp; Backup Support</span>
-        <span>✓ Transparent GST Quote</span>
-        <span>✓ Instant PDF &amp; WhatsApp Summary</span>
-      </div>
-    </section>
+        <div class="trust-strip">
+          <span>&#10003; Road Captain Led</span>
+          <span>&#10003; Mechanic &amp; Backup Van</span>
+          <span>&#10003; Transparent GST Quote</span>
+          <span>&#10003; Instant PDF &amp; WhatsApp Summary</span>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <!-- Magazine-Grade Quote Proposal Modal (ONLY opens on clicking GET QUOTE!) -->
+  <!-- Itemized Quote Proposal Modal (Prices ONLY appear here on clicking Get Instant Quote!) -->
   <div class="modal-bg" id="quoteModal">
     <div class="modal">
       <button class="close" id="quoteClose">&times;</button>
       <div class="q-header">
         <span class="q-badge" id="quoteIdBadge">QUOTE PROPOSAL</span>
-        <h2 style="margin:10px 0 4px;font-family:var(--font-head);font-size:22px;color:var(--navy);" id="qTripTitle">Your Expedition</h2>
+        <h2 style="margin:10px 0 4px;font-family:var(--font-serif);font-size:24px;color:var(--ink);" id="qTripTitle">Your Expedition</h2>
         <div class="q-meta" id="qMetaLine"></div>
       </div>
 
@@ -463,29 +560,29 @@
       <div class="q-deposit"><span>Booking Advance (20%)</span><span id="qDepositVal"></span></div>
 
       <div class="q-actions">
-        <button type="button" class="btn btn-outline" onclick="window.print()">Print / Save PDF</button>
+        <button type="button" class="btn btn-outline" onclick="window.print()">Print / PDF</button>
         <button type="button" class="btn btn-wa" id="quoteWaShare">Share on WhatsApp</button>
       </div>
-      <button type="button" class="btn btn-navy" style="width:100%;margin-top:10px;" id="quoteProceedBook">PROCEED TO BOOK NOW →</button>
-      <p style="font-size:11.5px;color:var(--muted);text-align:center;margin:12px 0 0;">No hidden fees · Final itinerary &amp; permits confirmed by your Road Captain.</p>
+      <button type="button" class="btn btn-dark" style="width:100%;margin-top:10px;" id="quoteProceedBook">Confirm Trip With WhatsApp OTP &rarr;</button>
+      <p style="font-size:11.5px;color:var(--muted);text-align:center;margin:12px 0 0;">No hidden fees &middot; Final itinerary &amp; permits confirmed by your Road Captain.</p>
     </div>
   </div>
 
-  <!-- Clean Login Popup Modal (Real WhatsApp OTP from +919943200746) -->
+  <!-- WhatsApp OTP Verification Modal -->
   <div class="modal-bg" id="otpModal">
     <div class="modal" style="max-width:410px;">
       <button class="close" id="otpClose">&times;</button>
-      <h2 style="margin:0 0 6px;font-family:var(--font-head);font-size:21px;color:var(--navy);">Login to Continue</h2>
+      <h2 style="margin:0 0 6px;font-family:var(--font-serif);font-size:24px;color:var(--ink);">Verify WhatsApp</h2>
       <p style="margin:0 0 16px;font-size:13px;color:var(--muted);">Enter your WhatsApp number to receive a one-time password (OTP).</p>
       <div style="margin-bottom:12px;">
         <input id="otpPhone" type="tel" placeholder="+91 9876543210" />
       </div>
       <div id="otpStep1">
-        <button type="button" class="btn btn-navy" style="width:100%;" id="sendOtpBtn">Send OTP</button>
+        <button type="button" class="btn btn-dark" style="width:100%;" id="sendOtpBtn">Send OTP</button>
       </div>
       <div id="otpStep2" style="display:none;margin-top:12px;">
         <input id="otpCodeInput" type="text" maxlength="6" placeholder="Enter 6-digit OTP" />
-        <button type="button" class="btn btn-gold" style="width:100%;margin-top:10px;" id="verifyOtpBtn">Verify &amp; Confirm Booking</button>
+        <button type="button" class="btn btn-primary" style="width:100%;margin-top:10px;" id="verifyOtpBtn">Verify &amp; Confirm</button>
       </div>
     </div>
   </div>
@@ -502,17 +599,28 @@
     let currentSession = JSON.parse(localStorage.getItem('otwo_customer') || 'null');
 
     const $ = id => document.getElementById(id);
-    const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+    const inr = n => '\u20B9' + Number(n || 0).toLocaleString('en-IN');
+
+    $('bkBackBtn').onclick = () => {
+      if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.origin) === 0) {
+        window.history.back();
+      } else {
+        window.location.href = '/';
+      }
+    };
+
     function toast(msg, err) {
-      const t = $('toast'); t.textContent = msg;
+      const t = $('toast');
+      t.textContent = msg;
       t.className = 'toast show' + (err ? ' err' : '');
-      clearTimeout(window.__tt); window.__tt = setTimeout(() => t.className = 'toast', 4200);
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => t.className = 'toast', 4200);
     }
 
     function updateUserBadge() {
       if (currentSession && currentSession.phone) {
         $('navUser').style.display = 'inline-block';
-        $('navUser').textContent = '✓ ' + (currentSession.name || 'Rider');
+        $('navUser').textContent = '\u2713 ' + (currentSession.name || 'Rider');
         if (!$('phoneInput').value) $('phoneInput').value = currentSession.phone;
         if (!$('nameInput').value && currentSession.name) $('nameInput').value = currentSession.name;
       }
@@ -523,13 +631,27 @@
       const d = Number(el.value);
       const pct = ((d - 3) / (14 - 3)) * 100;
       el.style.setProperty('--pct', pct + '%');
-      $('daysLabel').textContent = `${d - 1} Nights / ${d} Days`;
+      const txt = `${d - 1} Nights / ${d} Days`;
+      $('daysLabel').textContent = txt;
+      $('sumDays').textContent = txt;
     }
     $('daysRange').addEventListener('input', syncSlider);
     syncSlider();
 
-    $('rMinus').onclick = () => { riders = Math.max(1, riders - 1); $('ridersVal').textContent = `${riders} Rider${riders > 1 ? 's' : ''}`; };
-    $('rPlus').onclick = () => { riders = Math.min(30, riders + 1); $('ridersVal').textContent = `${riders} Rider${riders > 1 ? 's' : ''}`; };
+    $('citySelect').addEventListener('change', () => { $('sumCity').textContent = $('citySelect').value; });
+
+    $('rMinus').onclick = () => {
+      riders = Math.max(1, riders - 1);
+      const txt = `${riders} Rider${riders > 1 ? 's' : ''}`;
+      $('ridersVal').textContent = txt;
+      $('sumRiders').textContent = txt;
+    };
+    $('rPlus').onclick = () => {
+      riders = Math.min(30, riders + 1);
+      const txt = `${riders} Rider${riders > 1 ? 's' : ''}`;
+      $('ridersVal').textContent = txt;
+      $('sumRiders').textContent = txt;
+    };
 
     function bindGroup(id, onPick) {
       const wrap = $(id);
@@ -537,13 +659,13 @@
         btn.onclick = () => {
           wrap.querySelectorAll('.opt-card').forEach(x => x.classList.remove('active'));
           btn.classList.add('active');
-          onPick(btn.dataset.val);
+          onPick(btn.dataset.val, btn.dataset.label || btn.dataset.val);
         };
       });
     }
-    bindGroup('paceGroup', v => selectedPace = v);
-    bindGroup('bikeGroup', v => selectedBike = v);
-    bindGroup('stayGroup', v => selectedStay = v);
+    bindGroup('paceGroup', (v) => { selectedPace = v; $('sumPace').textContent = v; });
+    bindGroup('bikeGroup', (v, lbl) => { selectedBike = v; $('sumBike').textContent = lbl; });
+    bindGroup('stayGroup', (v, lbl) => { selectedStay = v; $('sumStay').textContent = lbl; });
 
     $('addonGroup').querySelectorAll('.addon-pill').forEach(p => {
       p.onclick = () => p.classList.toggle('active');
@@ -560,7 +682,22 @@
     function refreshHero() {
       const t = getSelectedTrip();
       if (!t) return;
-      $('tripImg').src = t.image_url || '/assets/2024_04_gs4skqpuhhk41-scaled.jpg';
+      const HD_IMG_MAP = {
+        'sakleshpur-karnataka': '/assets/dest-hero-valley.jpg',
+        'mustang-nepal': '/assets/2024_04_Things-to-do-in-Mustang-Nepal-1.jpg',
+        'bhubhu-nepal': '/assets/dest-hero-ladakh.jpg',
+        'darjeeling-west-bengal': '/assets/dest-hero-alps.jpg',
+        'cherrapunji-meghalaya': '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg',
+        'kaho-arunachal-pradesh': '/assets/2024_04_walong-market-sudipta-sagar-kalita-scaled-1.jpg',
+        'majuli-assam': '/assets/2024_12_IMG_5107-1536x1024.jpg',
+        'kaziranga-assam': '/assets/2024_04_120151129044132192259-1536x1024-1.jpg',
+        'masinagudi-tamil-nadu': '/assets/2024_04_MASINAGUDI.jpg'
+      };
+      const crispImg = HD_IMG_MAP[t.slug] || ((t.image_url && t.image_url.indexOf('elementor_thumbs_') === -1) ? t.image_url : '/assets/dest-hero-ladakh.jpg');
+      $('tripImg').src = crispImg;
+      const heroBand = $('bkHeroBand');
+      if (heroBand) heroBand.style.backgroundImage = `url('${crispImg}')`;
+      $('tripRegionBadge').textContent = t.region || 'Expedition';
       $('tripTitleCap').textContent = t.title;
       $('tripDescCap').textContent = t.description;
     }
@@ -570,15 +707,26 @@
       const d = await r.json();
       TRIPS = d.trips || [];
       $('tripSelect').innerHTML = TRIPS.map(t => `<option value="${t.slug}">${t.title} — ${t.region}</option>`).join('');
-      const wanted = new URLSearchParams(window.location.search).get('trip');
+      const qs = new URLSearchParams(window.location.search);
+      const wanted = qs.get('trip');
       if (wanted && TRIPS.some(t => t.slug === wanted)) $('tripSelect').value = wanted;
       const chosen = getSelectedTrip();
-      if (chosen) { $('daysRange').value = String(Math.max(3, Math.min(14, chosen.default_days))); syncSlider(); }
+      const qDays = Number(qs.get('days'));
+      if (qDays >= 3 && qDays <= 14) { $('daysRange').value = String(qDays); syncSlider(); }
+      else if (chosen) { $('daysRange').value = String(Math.max(3, Math.min(14, chosen.default_days))); syncSlider(); }
+      const qDate = qs.get('date');
+      if (qDate) $('dateInput').value = qDate;
+      const qRiders = Number(qs.get('riders'));
+      if (qRiders >= 1 && qRiders <= 30) {
+        riders = qRiders;
+        const rTxt = `${riders} Rider${riders > 1 ? 's' : ''}`;
+        $('ridersVal').textContent = rTxt;
+        $('sumRiders').textContent = rTxt;
+      }
       refreshHero();
     }
     $('tripSelect').addEventListener('change', refreshHero);
 
-    // GET QUOTE -> Saves in SQLite, reflects in Super Admin Quotations & auto-dispatches to Phone/Email
     $('quoteBtn').onclick = async () => {
       const t = getSelectedTrip();
       if (!t) return;
@@ -610,7 +758,7 @@
       $('quoteIdBadge').textContent = `QUOTE #OTW-${j.quoteId}`;
       $('qTripTitle').textContent = j.tripTitle;
       $('qMetaLine').innerHTML = `<span>${days - 1}N / ${days}D</span><span>${riders} Rider${riders > 1 ? 's' : ''}</span><span>From ${$('citySelect').value}</span><span>${selectedPace}</span>`;
-      $('qBaseLabel').textContent = `Base Package (${days}d × ${riders} rider${riders > 1 ? 's' : ''})`;
+      $('qBaseLabel').textContent = `Base Package (${days}d \u00D7 ${riders} rider${riders > 1 ? 's' : ''})`;
       $('qBaseVal').textContent = inr(b.basePackage);
       $('qBikeLabel').textContent = selectedBike === 'own' ? 'Own Motorcycle' : `Bike Rental (${selectedBike.toUpperCase()})`;
       $('qBikeVal').textContent = inr(b.bikeRental);
@@ -624,19 +772,17 @@
     };
 
     $('quoteClose').onclick = () => $('quoteModal').classList.remove('open');
-    $('quoteProceedBook').onclick = () => { $('quoteModal').classList.remove('open'); $('bookBtn').click(); };
     $('quoteWaShare').onclick = () => {
       if (!lastQuote) return;
-      const txt = `Otwo World Quote #OTW-${lastQuote.id}\nTrip: ${lastQuote.title}\nDuration: ${lastQuote.days} Days · ${lastQuote.riders} Rider(s)\nDeparture: ${lastQuote.city}\nBike: ${selectedBike.toUpperCase()} · Stay: ${selectedStay}\nTotal Quote: ${inr(lastQuote.total)}\n20% Advance: ${inr(lastQuote.deposit)}`;
+      const txt = `Otwo World Quote #OTW-${lastQuote.id}\nTrip: ${lastQuote.title}\nDuration: ${lastQuote.days} Days \u00B7 ${lastQuote.riders} Rider(s)\nDeparture: ${lastQuote.city}\nBike: ${selectedBike.toUpperCase()} \u00B7 Stay: ${selectedStay}\nTotal Quote: ${inr(lastQuote.total)}\n20% Advance: ${inr(lastQuote.deposit)}`;
       window.open(`https://wa.me/919943200746?text=${encodeURIComponent(txt)}`, '_blank');
     };
 
-    // BOOK NOW -> Enforces real WhatsApp OTP login first
     async function finalizeBooking() {
       const t = getSelectedTrip();
-      const name = $('nameInput').value.trim() || (currentSession?.name || '');
-      const phone = $('phoneInput').value.trim() || (currentSession?.phone || '');
-      const email = $('emailInput').value.trim() || (currentSession?.email || '');
+      const name = $('nameInput').value.trim() || (currentSession && currentSession.name ? currentSession.name : '');
+      const phone = $('phoneInput').value.trim() || (currentSession && currentSession.phone ? currentSession.phone : '');
+      const email = $('emailInput').value.trim() || (currentSession && currentSession.email ? currentSession.email : '');
       if (!name || !phone || !email) return toast('Please fill Name, WhatsApp Phone & Email.', true);
       const addons = getSelectedAddons().join(', ');
       const r = await fetch('/api/bookings/create', {
@@ -655,7 +801,8 @@
       else toast(j.error || 'Booking failed', true);
     }
 
-    $('bookBtn').onclick = () => {
+    $('quoteProceedBook').onclick = () => {
+      $('quoteModal').classList.remove('open');
       if (!currentSession || !currentSession.token) {
         $('otpPhone').value = $('phoneInput').value.trim();
         $('otpModal').classList.add('open');
@@ -698,11 +845,11 @@
       $('otpModal').classList.remove('open');
       $('phoneInput').value = phone;
       updateUserBadge();
-      toast('Verified! Confirming your booking...');
+      toast('Verified! Confirming your trip...');
       finalizeBooking();
     };
 
-    // Live Frontend Sync with Super Admin → Website Settings
+    // Live Frontend Sync with Super Admin -> Website Settings
     async function applySiteSettings() {
       try {
         const r = await fetch('/api/site-settings');
@@ -710,11 +857,6 @@
         if (!j.ok || !j.settings) return;
         const s = j.settings;
         if (s.brand_name) document.title = `Custom Trip & Quote Builder — ${s.brand_name}`;
-        if (s.primary_color) document.documentElement.style.setProperty('--navy', s.primary_color);
-        if (s.accent_color) {
-          document.documentElement.style.setProperty('--gold', s.accent_color);
-          document.documentElement.style.setProperty('--gold-hi', s.accent_color);
-        }
         if (s.logo_url) {
           document.querySelectorAll('header img, .nav-logo img').forEach(img => { img.src = s.logo_url; });
         }
