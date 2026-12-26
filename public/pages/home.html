@@ -7,8 +7,8 @@
   <link rel="icon" href="/assets/2024_01_OTWO-Logo-01-150x150.png" sizes="32x32" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/otwo-modern.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/otwo-modern.css?v=12" />
 </head>
 <body>
   <header class="om-header">
@@ -41,53 +41,96 @@
     <a href="/booking">BOOK NOW</a>
   </div>
 
-  <section class="om-hero">
-    <div class="om-hero-vid" aria-hidden="true">
-      <iframe src="https://www.youtube-nocookie.com/embed/LO-pGTIQ5mE?autoplay=1&mute=1&loop=1&playlist=LO-pGTIQ5mE&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&rel=0&playsinline=1&showinfo=0" title="Otwo World Hero Video" allow="autoplay; encrypted-media" tabindex="-1"></iframe>
+  <section class="om-ride-hero" id="omRideHero">
+    <div class="om-ride-stage" id="omRideStage">
+      <div class="om-ride-scene active" data-loc="Himalayan Highway · Expedition Start" data-ms="3000">
+        <img src="/assets/otwo-ladakh-group.jpg" alt="Otwo World Riders Ready on Himalayan Mountain Road" />
+      </div>
+      <div class="om-ride-scene" data-loc="Mountain Pass · Live Front-View Ride" data-ms="6500">
+        <iframe src="https://www.youtube-nocookie.com/embed/LO-pGTIQ5mE?autoplay=1&mute=1&loop=1&playlist=LO-pGTIQ5mE&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&rel=0&playsinline=1&showinfo=0" title="Otwo World Motorcycle Mountain Ride" allow="autoplay; encrypted-media"></iframe>
+      </div>
+      <div class="om-ride-scene" data-loc="Snow Himalayas · Mustang &amp; Shinko La" data-ms="3500">
+        <img src="/assets/hero-ride-snow.jpg" alt="Motorcyclists riding through snowy Himalayan mountain pass" />
+      </div>
+      <div class="om-ride-scene" data-loc="Western Ghats · Sakleshpur, Karnataka" data-ms="3500">
+        <img src="/assets/hero-ride-valley.jpg" alt="Motorcycle riding through scenic mountain hairpin curves" />
+      </div>
+      <div class="om-ride-scene" data-loc="North East Trails · Cherrapunji, Meghalaya" data-ms="3500">
+        <img src="/assets/2024_12_IMG20231102114358-scaled.jpg" alt="Motorcycles riding through lush green forest mountain trail" />
+      </div>
+      <div class="om-ride-scene" data-loc="High Peaks · Kaho &amp; Darjeeling" data-ms="3500">
+        <img src="/assets/2024_04_gs4skqpuhhk41-scaled.jpg" alt="Riders overlooking dramatic snow-capped Himalayan peaks" />
+      </div>
     </div>
-    <div class="om-hero-scrim"></div>
-    <div class="om-hero-inner">
-      <h1>The only impossible journey is the one you never begin</h1>
-      <p>Anthony Robbins</p>
-      <a href="/booking" class="om-btn om-btn-yellow">BOOK NOW</a>
+    <div class="om-ride-scrim"></div>
+
+    <div class="om-ride-content">
+      <div class="om-ride-quote-box">
+        <h1 class="om-ride-h1">The Only Impossible Journey Is The One You Never Begin</h1>
+        <p class="om-ride-author">&mdash; Anthony Robbins</p>
+        <a href="/booking" class="om-ride-cta">Book Now &rarr;</a>
+      </div>
+
+      <div class="om-ride-meta">
+        <div class="om-ride-loc"><span class="om-ride-loc-dot"></span><span id="omRideLocText">Himalayan Highway &middot; Expedition Start</span></div>
+        <div class="om-ride-dots" id="omRideDots"></div>
+      </div>
     </div>
   </section>
 
-  <section class="om-sec dark" style="padding:40px 0;">
+  <section class="om-sec om-pillars-band">
     <div class="om-wrap">
       <div class="om-pillars-grid">
-        <div class="om-pillar"><div class="om-p-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg></div><div><h3>IMMERSIVE</h3><p>Experiences that are thrilling, engaging and fun, with travels that take you through new cultures, histories and ways of life.</p></div></div>
-        <div class="om-pillar"><div class="om-p-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div><div><h3>SUSTAINABLE</h3><p>Traversing through environments without impacting the land. Supporting local economies with sustainable tourism.</p></div></div>
-        <div class="om-pillar"><div class="om-p-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/></svg></div><div><h3>CURATED</h3><p>Travel itineraries by experienced riders, delivering unforgettable motorcycle adventures to unique destinations.</p></div></div>
-        <div class="om-pillar"><div class="om-p-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></div><div><h3>CUSTOMISED</h3><p>Whether seasoned rider or a novice, enjoy experiential tours tailored to meet your needs and interests.</p></div></div>
+        <div class="om-pillar"><div class="om-p-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg></div><div><h3>IMMERSIVE</h3><p>Thrilling rides into local culture and nature.</p></div></div>
+        <div class="om-pillar"><div class="om-p-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div><div><h3>SUSTAINABLE</h3><p>Eco-friendly travel supporting local communities.</p></div></div>
+        <div class="om-pillar"><div class="om-p-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/></svg></div><div><h3>CURATED</h3><p>Expert-crafted routes to unforgettable places.</p></div></div>
+        <div class="om-pillar"><div class="om-p-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></div><div><h3>CUSTOMISED</h3><p>Tailored bike tours for every riding level.</p></div></div>
       </div>
     </div>
   </section>
 
-  <section class="om-sec dark" style="padding-top:18px;">
+  <section class="om-lux-dest-sec" id="omLuxDestSec">
+    <div class="om-lux-bg-stage" id="omLuxBgStage"></div>
+    <div class="om-lux-bg-scrim"></div>
     <div class="om-wrap">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:24px;">
-        <div><span class="om-eyebrow">Popular Tours</span><h2 class="om-h2">Destinations in Our Itinerary</h2></div>
-        <a href="/destinations" class="om-btn om-btn-white om-btn-sm">All Destinations &rarr;</a>
-      </div>
-      <div class="om-accordion" id="omAcc"></div>
-    </div>
-  </section>
-
-  <section class="om-sec white">
-    <div class="om-wrap">
-      <span class="om-eyebrow" style="color:#9a7b00;">Biking Travelogues</span>
-      <h2 class="om-h2">Travel With Otwo</h2>
-      <div class="om-group-banner">
-        <img src="/assets/otwo-ladakh-group.jpg" alt="Otwo World Ladakh Group Riders" />
-        <div class="om-group-scrim">
-          <div><h3>Ride Together Across The Himalayas</h3><p style="margin:6px 0 0;font-size:14px;color:rgba(255,255,255,0.88);">Experienced road captains, backup vehicle, mechanics, and unforgettable expeditions.</p></div>
-          <a href="/booking" class="om-btn om-btn-yellow">Plan Your Ride</a>
+      <div class="om-lux-head">
+        <div>
+          <span class="om-lux-eyebrow">Popular Expeditions &middot; Click Any Place to Preview Live</span>
+          <h2 class="om-lux-h2"><span class="muted-line">Explore New Horizons,</span>Destinations in Our Itinerary.</h2>
+        </div>
+        <div class="om-lux-tabs">
+          <button type="button" class="om-lux-tab active" data-region="all">All (8)</button>
+          <button type="button" class="om-lux-tab" data-region="india">India (5)</button>
+          <button type="button" class="om-lux-tab" data-region="international">International (3)</button>
+          <a href="/destinations" class="om-lux-tab" style="text-decoration:none;">View All &rarr;</a>
         </div>
       </div>
-      <div class="om-video-box">
-        <iframe src="https://www.youtube.com/embed/CKAzacBOcLg?rel=0&modestbranding=1" title="Play Video about Otwo Mustang Itinerary" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+      <div class="om-lux-spotlight" id="omLuxSpot">
+        <div class="om-lux-spot-left">
+          <div class="om-lux-spot-live" id="omLuxSpotLive">Now Previewing &middot; India &middot; High Altitude</div>
+          <h3 class="om-lux-spot-title" id="omLuxSpotTitle">Himalayas</h3>
+          <p class="om-lux-spot-desc" id="omLuxSpotDesc">High-altitude passes, yak pastures, dramatic cliffs and the ultimate Himalayan riding thrill.</p>
+        </div>
+        <div class="om-lux-spot-actions">
+          <a href="/mustang-nepal" class="om-lux-btn-outline" id="omLuxSpotItin">View Itinerary</a>
+          <a href="/booking?trip=mustang-nepal" class="om-lux-btn-primary" id="omLuxSpotBook">Book This Trip &rarr;</a>
+        </div>
       </div>
+
+      <div class="om-lux-grid" id="omLuxGrid"></div>
+    </div>
+  </section>
+
+  <section class="om-travel-sec">
+    <div class="om-wrap">
+      <h2 class="om-travel-title">Travel With Otwo</h2>
+      <div class="om-group-frame">
+        <div class="om-group-frame-inner">
+          <img src="/assets/otwo-real-group.jpg" alt="Otwo World Riders Group Photo" loading="lazy" />
+        </div>
+      </div>
+      <a href="/booking" class="om-join-btn">Join Us</a>
     </div>
   </section>
 
@@ -95,65 +138,239 @@
     <div class="om-wrap">
       <div class="om-prep-grid">
         <div>
-          <h2 class="om-h2">Good Motorcycle Tours Begin With Great Prep</h2>
-          <p>India the land of many hues, many people and richness of nature trails, gorgeous landscapes, varied terrain and versatile visuals has long captivated travelers, making it an attractive backdrop for the ultimate solo and group biking adventure. As a seasoned motorcyclist ourselves, we have experienced countless excursions on two wheels, and nothing compares to the thrill of exploring India’s fascinating terrain independently. Planning a solo bike trip in India or group tours with family and friends can be a daunting task, especially for first-timers, but with our carefully curated itineraries and customised arrangements every step of the way, you will be able to conquer the subcontinent and even places abroad in style.</p>
-          <a href="/all-about-motorbiking" class="om-btn om-btn-yellow">Discover More In Our Blogs</a>
+          <span class="om-prep-eyebrow">Expedition Readiness</span>
+          <h2 class="om-h2">Good Motorcycle Tours Begin With <em>Great Prep</em></h2>
+          <p>As seasoned motorcyclists, we craft every solo and group ride across India and abroad with curated itineraries, route precision, and complete on-road support.</p>
+          <ul class="om-prep-list">
+            <li><span class="om-prep-check">&#10003;</span> Curated routes &amp; verified mountain stays</li>
+            <li><span class="om-prep-check">&#10003;</span> Experienced road captains &amp; backup support</li>
+            <li><span class="om-prep-check">&#10003;</span> Customised for solo riders, friends &amp; groups</li>
+          </ul>
+          <a href="/all-about-motorbiking" class="om-prep-btn">Discover More In Our Blogs &rarr;</a>
         </div>
         <div class="om-prep-img">
-          <img src="/assets/2024_12_IMG20231102114358-768x1024.jpg" alt="Motorcycles and support vehicle on mountain trail" />
+          <img src="/assets/2024_12_IMG_5107-1536x1024.jpg" alt="Otwo World adventure motorcyclist riding across lush green mountain meadow" loading="lazy" />
         </div>
       </div>
     </div>
   </section>
 
-  <section class="om-sec dark">
+  <section class="om-guided-sec">
     <div class="om-wrap">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:26px;">
-        <div><span class="om-eyebrow">Curated Travels</span><h2 class="om-h2">Guided Trips</h2></div>
-        <a href="/customised-itineraries" class="om-btn om-btn-white om-btn-sm">Customise Trip &rarr;</a>
-      </div>
+      <h2 class="om-guided-title">Guided Trips</h2>
       <div class="om-arch-grid" id="omGuided"></div>
     </div>
   </section>
 
   <script>
     (function () {
+      // ===== CLEAN CONTINUOUS MULTI-PLACE MOTORCYCLE RIDING HERO =====
+      const scenes = Array.from(document.querySelectorAll('#omRideStage .om-ride-scene'));
+      const locEl = document.getElementById('omRideLocText');
+      const dotsEl = document.getElementById('omRideDots');
+      let rCur = 0, rTimer = null;
+
+      scenes.forEach((sc, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'om-ride-dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', sc.dataset.loc || ('Scene ' + (idx + 1)));
+        dot.onclick = () => showRide(idx);
+        dotsEl.appendChild(dot);
+      });
+      const dots = Array.from(dotsEl.querySelectorAll('.om-ride-dot'));
+
+      function showRide(idx) {
+        clearTimeout(rTimer);
+        rCur = (idx + scenes.length) % scenes.length;
+        scenes.forEach((sc, i) => sc.classList.toggle('active', i === rCur));
+        dots.forEach((d, i) => d.classList.toggle('active', i === rCur));
+        if (locEl) locEl.textContent = scenes[rCur].dataset.loc || '';
+        const hold = parseInt(scenes[rCur].dataset.ms || '3500', 10);
+        rTimer = setTimeout(() => showRide(rCur + 1), hold);
+      }
+      showRide(0);
+      }
+
+      function scheduleNext() {
+        clearTimeout(autoTimer);
+        const ms = cur === 0 ? FIRST_SLIDE_MS : SLIDE_MS;
+        animateTopBar(ms);
+        autoTimer = setTimeout(() => {
+          const firstCard = queueEl.querySelector('.om-tc-card');
+          goTo(cur + 1, firstCard);
+        }, ms);
+      }
+
+      document.getElementById('omTcNext').onclick = () => goTo(cur + 1, queueEl.querySelector('.om-tc-card'));
+      document.getElementById('omTcPrev').onclick = () => goTo(cur - 1, null);
+
+      applyText(0);
+      renderQueue();
+      scheduleNext();
+
       const POP = [
-        { name: 'NORTH EAST', desc: 'Seven Sisters & Sikkim — snowclad mountains, rocky trails, waterfalls and rich cultures.', img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg' },
-        { name: 'RAJASTHAN', desc: 'Land of Kings — vibrant history, desert highways, royal forts and architecture.', img: '/assets/2024_12_IMG20231102114358-scaled.jpg' },
-        { name: 'WESTERN GHATS', desc: 'Lush biodiversity trails, misty hairpin bends, coffee estates and waterfalls.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg' },
-        { name: 'HIMALAYAS', desc: 'High-altitude passes, yak pastures, dramatic cliffs and ultimate riding thrill.', img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg' },
-        { name: 'SRILANKA', desc: 'Endless beaches, misty tea hills, ancient ruins and coastal motorbiking charm.', img: '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg' },
-        { name: 'THAILAND', desc: 'Mountain curves, vibrant night markets, forest roads and historic riding routes.', img: '/assets/2024_12_IMG_5107-1536x1024.jpg' },
-        { name: 'BHUTAN', desc: 'Serene Himalayan kingdom of majestic dzongs, monasteries and alpine roads.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg' },
-        { name: 'KASHMIR', desc: 'Snow-peaked valleys, turquoise lakes and unforgettable northern Himalayan passes.', img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-3.jpeg' }
+        {
+          slug: 'mustang-nepal', name: 'Himalayas', region: 'india', tag: 'High Altitude', stars: '★★★★★',
+          desc: 'High-altitude passes, yak pastures, dramatic snow cliffs and the ultimate Himalayan riding thrill.',
+          img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg',
+          reel: ['/assets/hero-ride-snow.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', '/assets/otwo-ladakh-group.jpg'],
+          url: '/mustang-nepal'
+        },
+        {
+          slug: 'cherrapunji-meghalaya', name: 'North East', region: 'india', tag: 'Misty Valleys', stars: '★★★★★',
+          desc: 'Seven Sisters & Sikkim — snowclad mountains, rocky trails, roaring waterfalls and vibrant cultures.',
+          img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg',
+          reel: ['/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg', '/assets/2024_12_IMG20231102114358-scaled.jpg'],
+          url: '/cherrapunji-meghalaya'
+        },
+        {
+          slug: 'rajasthan', name: 'Rajasthan', region: 'india', tag: 'Desert & Forts', stars: '★★★★★',
+          desc: 'Land of Kings — vibrant heritage, golden desert highways, royal forts and unforgettable sunsets.',
+          img: '/assets/2024_12_IMG20231102114358-scaled.jpg',
+          reel: ['/assets/2024_12_IMG20231102114358-scaled.jpg', '/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/hero-ride-valley.jpg'],
+          url: '/destinations'
+        },
+        {
+          slug: 'sakleshpur-karnataka', name: 'Western Ghats', region: 'india', tag: 'Rainforest Trails', stars: '★★★★★',
+          desc: 'Lush biodiversity trails, misty hairpin bends, coffee estates and hidden emerald waterfalls.',
+          img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg',
+          reel: ['/assets/hero-ride-valley.jpg', '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg', '/assets/elementor_thumbs_R-7-qmw005q3a3xhm05ua5ecttjcgv5chjd3cfpxmwfc18.jpeg'],
+          url: '/sakleshpur-karnataka'
+        },
+        {
+          slug: 'kashmir', name: 'Kashmir', region: 'india', tag: 'Alpine Passes', stars: '★★★★★',
+          desc: 'Snow-peaked valleys, turquoise alpine lakes and unforgettable northern Himalayan riding roads.',
+          img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-3.jpeg',
+          reel: ['/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-3.jpeg', '/assets/hero-ride-snow.jpg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg'],
+          url: '/destinations'
+        },
+        {
+          slug: 'bhubhu-nepal', name: 'Bhutan', region: 'international', tag: 'Mountain Kingdom', stars: '★★★★★',
+          desc: 'Serene Himalayan kingdom of majestic dzongs, sacred monasteries and pine-lined mountain passes.',
+          img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg',
+          reel: ['/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg', '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', '/assets/hero-ride-snow.jpg'],
+          url: '/bhubhu-nepal'
+        },
+        {
+          slug: 'srilanka', name: 'Sri Lanka', region: 'international', tag: 'Coast & Tea Hills', stars: '★★★★★',
+          desc: 'Endless golden beaches, misty tea plantations, ancient ruins and coastal motorbiking charm.',
+          img: '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg',
+          reel: ['/assets/2024_04_1636477717_evjc847vgaelyp2.jpg', '/assets/hero-ride-valley.jpg', '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg'],
+          url: '/destinations'
+        },
+        {
+          slug: 'thailand', name: 'Thailand', region: 'international', tag: 'Curve Routes', stars: '★★★★★',
+          desc: 'Sweeping mountain curves, vibrant night markets, lush forest roads and scenic riding routes.',
+          img: '/assets/2024_12_IMG_5107-1536x1024.jpg',
+          reel: ['/assets/2024_12_IMG_5107-1536x1024.jpg', '/assets/hero-ride-valley.jpg', '/assets/2024_12_IMG20231102114358-scaled.jpg'],
+          url: '/destinations'
+        }
       ];
-      const acc = document.getElementById('omAcc');
-      const acCards = POP.map((p, i) => {
-        const d = document.createElement('div');
-        d.className = 'om-acc' + (i === 3 ? ' active' : '');
-        d.innerHTML = `<img src="${p.img}" alt="${p.name}" loading="lazy"/><div class="om-acc-scrim"></div><div class="om-acc-body"><h3 class="om-acc-title">${p.name}</h3><p class="om-acc-desc">${p.desc}</p><a href="/destinations" class="om-btn om-btn-yellow om-btn-sm om-acc-cta">Discover More</a></div>`;
-        d.onclick = (e) => { if (e.target.closest('a')) return; acCards.forEach((x, idx) => x.classList.toggle('active', idx === i)); };
-        acc.appendChild(d);
-        return d;
+
+      const luxGrid = document.getElementById('omLuxGrid');
+      const luxBgStage = document.getElementById('omLuxBgStage');
+      const spotLive = document.getElementById('omLuxSpotLive');
+      const spotTitle = document.getElementById('omLuxSpotTitle');
+      const spotDesc = document.getElementById('omLuxSpotDesc');
+      const spotItin = document.getElementById('omLuxSpotItin');
+      const spotBook = document.getElementById('omLuxSpotBook');
+
+      let activePlace = POP[0];
+      let reelTimer = null;
+      let reelIdx = 0;
+
+      function startPlaceReel(place) {
+        clearInterval(reelTimer);
+        activePlace = place;
+        reelIdx = 0;
+
+        // Build animated multi-scene background reel for the selected place
+        luxBgStage.innerHTML = '';
+        const frames = (place.reel || [place.img]).map((src, i) => {
+          const div = document.createElement('div');
+          div.className = 'om-lux-bg-frame' + (i === 0 ? ' active' : '');
+          div.innerHTML = `<img src="${src}" alt="${place.name} scenic view" />`;
+          luxBgStage.appendChild(div);
+          return div;
+        });
+
+        // Smoothly cross-fade scenes every 3.8s like a live background video reel
+        if (frames.length > 1) {
+          reelTimer = setInterval(() => {
+            reelIdx = (reelIdx + 1) % frames.length;
+            frames.forEach((f, idx) => f.classList.toggle('active', idx === reelIdx));
+          }, 3800);
+        }
+
+        // Update Live Spotlight Bar
+        spotLive.textContent = `Now Previewing · ${place.region === 'international' ? 'International' : 'India'} · ${place.tag}`;
+        spotTitle.textContent = place.name;
+        spotDesc.textContent = place.desc;
+        spotItin.href = place.url;
+        spotBook.href = '/booking?trip=' + encodeURIComponent(place.slug);
+
+        // Highlight active card
+        luxGrid.querySelectorAll('.om-lux-card').forEach(c => {
+          c.classList.toggle('active', c.dataset.slug === place.slug);
+        });
+      }
+
+      const bikeIconSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>';
+
+      function renderLuxGrid(filter) {
+        const list = filter === 'all' ? POP : POP.filter(p => p.region === filter);
+        luxGrid.innerHTML = '';
+        list.forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'om-lux-card' + (p.slug === activePlace.slug ? ' active' : '');
+          card.dataset.slug = p.slug;
+          card.innerHTML = `
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            <div class="om-lux-card-scrim"></div>
+            <span class="om-lux-pill-badge">${bikeIconSvg} ${p.region === 'international' ? 'International' : 'India'}</span>
+            <span class="om-lux-active-tag">● Live View</span>
+            <div class="om-lux-card-body">
+              <div class="om-lux-stars">${p.stars}</div>
+              <h3 class="om-lux-card-title">${p.name}</h3>
+              <p class="om-lux-card-desc">${p.desc}</p>
+            </div>
+          `;
+          card.onclick = () => startPlaceReel(p);
+          luxGrid.appendChild(card);
+        });
+        if (!list.some(p => p.slug === activePlace.slug) && list.length) {
+          startPlaceReel(list[0]);
+        }
+      }
+
+      document.querySelectorAll('.om-lux-tab[data-region]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.om-lux-tab[data-region]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderLuxGrid(btn.dataset.region);
+        });
       });
 
+      renderLuxGrid('all');
+      startPlaceReel(POP[0]);
+
       const GUIDED = [
-        { slug: 'sakleshpur-karnataka', title: 'SAKLESHPUR, KARNATAKA', desc: 'Ride through the scenic beauty of the Western Ghats, coffee and spice plantations, temple trails, forts and waterfalls.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg' },
-        { slug: 'bhubhu-nepal', title: 'BHUBHU, NEPAL', desc: 'Traverse ancient paths marked by thrilling rides, thick forests, rocky terrains, scenic valleys and Himalayan culture.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg' },
-        { slug: 'darjeeling-west-bengal', title: 'DARJEELING, WEST BENGAL', desc: "Snow peaks and tea gardens with scenic views of Kanchenjunga, monasteries and rugged landscapes.", img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-17-at-12.30.08-AM-1-qmt3x1zymaferf1eqfz8ze053o57j7metzv90sakks.jpeg' },
-        { slug: 'kaho-arunachal-pradesh', title: 'KAHO, ARUNACHAL PRADESH', desc: "Nestled amidst pine-clad mountains, India’s first village from the China border studded with hanging bridges.", img: '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg' },
-        { slug: 'majuli-assam', title: 'MAJULI, ASSAM', desc: 'A large verdant freshwater river island ideal for a pristine biking expedition and tribal culture.', img: '/assets/elementor_thumbs_1567509923_illlll-qmvkmc7ej7sj12m779ao82p8cyuu9lqiva5varkw4s.jpg' },
-        { slug: 'mustang-nepal', title: 'NEPAL', desc: 'High altitudes merging with hidden landscapes, silent monasteries, caves, apple fields and Buddhist culture.', img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg' },
-        { slug: 'kaziranga-assam', title: 'KAZIRANGA, ASSAM', desc: 'Explore Assam’s iconic wilderness corridor, lush grasslands and scenic riverine trails on two wheels.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-17-at-1.10.08-AM-5-qmt5t7aq3vpsho1uswfir6x7jc97l85u7akjkz91gs.jpeg' },
-        { slug: 'cherrapunji-meghalaya', title: 'CHERRAPUNJI, MEGHALAYA', desc: "Undulating misty hills, roaring waterfalls and thrilling terrain in one of the wettest places in India.", img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg' },
-        { slug: 'masinagudi-tamil-nadu', title: 'MASINAGUDI, TAMIL NADU', desc: 'Part of Mudumalai National Park between Mysore and Ooty — ride through nature and wildlife.', img: '/assets/elementor_thumbs_R-7-qmw005q3a3xhm05ua5ecttjcgv5chjd3cfpxmwfc18.jpeg' }
+        { slug: 'sakleshpur-karnataka', title: 'Sakleshpur, Karnataka', desc: 'Misty Western Ghats coffee trails, spice plantations, ancient forts and hidden waterfalls.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg' },
+        { slug: 'bhubhu-nepal', title: 'Bhubhu, Nepal', desc: 'Ancient Himalayan mountain passes through dense alpine forests, valleys and rugged terrain.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg' },
+        { slug: 'darjeeling-west-bengal', title: 'Darjeeling, West Bengal', desc: 'Sunrise views of Kanchenjunga, rolling tea estates, hill monasteries and curving roads.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-17-at-12.30.08-AM-1-qmt3x1zymaferf1eqfz8ze053o57j7metzv90sakks.jpeg' },
+        { slug: 'kaho-arunachal-pradesh', title: 'Kaho, Arunachal Pradesh', desc: 'India’s first sunrise village near the border with pine valleys and suspension bridges.', img: '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg' },
+        { slug: 'majuli-assam', title: 'Majuli, Assam', desc: 'World’s largest river island offering serene village roads, satras and tribal heritage.', img: '/assets/elementor_thumbs_1567509923_illlll-qmvkmc7ej7sj12m779ao82p8cyuu9lqiva5varkw4s.jpg' },
+        { slug: 'mustang-nepal', title: 'Mustang, Nepal', desc: 'High-altitude desert canyons, silent Buddhist monasteries, ancient caves and apple orchards.', img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg' },
+        { slug: 'kaziranga-assam', title: 'Kaziranga, Assam', desc: 'Iconic one-horned rhino grasslands, lush Brahmaputra corridors and scenic forest highways.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-17-at-1.10.08-AM-5-qmt5t7aq3vpsho1uswfir6x7jc97l85u7akjkz91gs.jpeg' },
+        { slug: 'cherrapunji-meghalaya', title: 'Cherrapunji, Meghalaya', desc: 'Cloud-kissed cliffs, living root bridges and roaring waterfalls across misty green hills.', img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg' },
+        { slug: 'masinagudi-tamil-nadu', title: 'Masinagudi, Tamil Nadu', desc: 'Scenic Mudumalai wildlife corridor between Mysore and Ooty with tranquil forest roads.', img: '/assets/elementor_thumbs_R-7-qmw005q3a3xhm05ua5ecttjcgv5chjd3cfpxmwfc18.jpeg' }
       ];
       const gg = document.getElementById('omGuided');
       GUIDED.forEach(g => {
         const a = document.createElement('article');
-        a.className = 'om-arch';
-        a.innerHTML = `<img src="${g.img}" alt="${g.title}" loading="lazy"/><div class="om-arch-body"><h3>${g.title}</h3><p>${g.desc}</p><div class="om-arch-btns"><a href="/${g.slug}" class="om-btn om-btn-yellow om-btn-sm">VIEW ITINERARY</a><a href="/booking?trip=${g.slug}" class="om-btn om-btn-white om-btn-sm">BOOK NOW</a></div></div>`;
+        a.className = 'om-trip-card';
+        a.innerHTML = `<div class="om-trip-img"><img src="${g.img}" alt="${g.title}" loading="lazy"/></div><div class="om-trip-body"><h3>${g.title}</h3><p>${g.desc}</p><div class="om-trip-btns"><a href="/${g.slug}" class="om-tbtn om-tbtn-outline">View Itinerary</a><a href="/booking?trip=${g.slug}" class="om-tbtn om-tbtn-solid">Book Now</a></div></div>`;
         gg.appendChild(a);
       });
     })();
@@ -176,6 +393,16 @@
       <div>
         <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" />
         <p>Motorbike Tours and Expeditions customized to your requirements and choices.</p>
+        <div class="om-footer-socials">
+          <a class="om-social-link yt" href="https://www.youtube.com/watch?v=CKAzacBOcLg" target="_blank" rel="noopener noreferrer" aria-label="Watch Otwo World on YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span>YouTube</span>
+          </a>
+          <a class="om-social-link ig" href="https://www.instagram.com/otwoworld/" target="_blank" rel="noopener noreferrer" aria-label="Follow Otwo World on Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <span>Instagram</span>
+          </a>
+        </div>
       </div>
       <div>
         <h4>Company</h4>
