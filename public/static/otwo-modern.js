@@ -76,17 +76,17 @@
       };
     }
 
-    // Full-Page Living 4K Ambient Video Background on all 9 Itinerary Pages (immersive feel while scrolling to Book Now!)
+    // Full-Page Living 4K Scenic Nature / Waterfall / Mountain Video Background on all 9 Itinerary Pages
     const ITIN_VIDEOS = {
-      '/mustang-nepal':         { vid: 'E5_ywHYkp2A', start: 35 },
-      '/bhubhu-nepal':          { vid: '6Y-ttPRvwq8', start: 30 },
-      '/darjeeling-west-bengal':{ vid: 'E5_ywHYkp2A', start: 110 },
-      '/cherrapunji-meghalaya': { vid: 'VvIDfxrtcG8', start: 25 },
-      '/kaho-arunachal-pradesh':{ vid: 'unMH0lnIZJM', start: 45 },
-      '/majuli-assam':          { vid: 'unMH0lnIZJM', start: 130 },
-      '/kaziranga-assam':       { vid: 'VvIDfxrtcG8', start: 80 },
-      '/sakleshpur-karnataka':  { vid: 'VvIDfxrtcG8', start: 40 },
-      '/masinagudi-tamil-nadu': { vid: 'VvIDfxrtcG8', start: 120 }
+      '/mustang-nepal':         { vid: 'hjvwsHhFGg0', start: 25 },
+      '/bhubhu-nepal':          { vid: '_RZm7E9E-CM', start: 35 },
+      '/darjeeling-west-bengal':{ vid: 'l_z9tiy_NQE', start: 30 },
+      '/cherrapunji-meghalaya': { vid: 'BSf2IzxO1fk', start: 10 },
+      '/kaho-arunachal-pradesh':{ vid: 'xVOqown1EJQ', start: 20 },
+      '/majuli-assam':          { vid: 'EejHdkZeejw', start: 85 },
+      '/kaziranga-assam':       { vid: 'EejHdkZeejw', start: 40 },
+      '/sakleshpur-karnataka':  { vid: '4H_gkdCu8aU', start: 18 },
+      '/masinagudi-tamil-nadu': { vid: '4H_gkdCu8aU', start: 65 }
     };
     const matchedItin = ITIN_VIDEOS[path];
     if (matchedItin && !document.getElementById('omLiveBgWrap')) {

@@ -87,17 +87,38 @@ body.om-immersive-bg { background: #0d1117; }
   background: linear-gradient(180deg, rgba(10,14,18,0.42) 0%, rgba(10,14,18,0.28) 45%, rgba(10,14,18,0.72) 100%);
 }
 body.om-immersive-bg .om-page-hero {
-  position: relative; z-index: 2; background: transparent !important; min-height: 360px;
+  position: relative; z-index: 2; background: transparent !important; min-height: 44vh;
 }
 body.om-immersive-bg .om-page-hero::before { background: transparent !important; }
-body.om-immersive-bg .om-sec { position: relative; z-index: 2; background: transparent !important; }
+body.om-immersive-bg .om-sec { position: relative; z-index: 2; background: transparent !important; padding-top: 12px; }
 body.om-immersive-bg .om-content-card,
 body.om-immersive-bg .om-sticky-card {
-  background: rgba(255, 255, 255, 0.90) !important;
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255,255,255,0.45);
-  box-shadow: 0 22px 54px rgba(0,0,0,0.34);
+  background: rgba(12, 16, 22, 0.56) !important;
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.20) !important;
+  color: #F3F4F6 !important;
+  box-shadow: 0 22px 54px rgba(0,0,0,0.42);
 }
+body.om-immersive-bg .om-content-card h2,
+body.om-immersive-bg .om-content-card h3,
+body.om-immersive-bg .om-sticky-card h3 { color: #FFFFFF !important; }
+body.om-immersive-bg .om-content-card p,
+body.om-immersive-bg .om-sticky-card p,
+body.om-immersive-bg .om-sticky-card li { color: rgba(255,255,255,0.88) !important; }
+body.om-immersive-bg .om-box-inc {
+  background: rgba(16, 120, 80, 0.24) !important;
+  border: 1px solid rgba(52, 211, 153, 0.35) !important;
+  color: #ECFDF5 !important;
+}
+body.om-immersive-bg .om-box-inc h3,
+body.om-immersive-bg .om-box-inc li { color: #ECFDF5 !important; }
+body.om-immersive-bg .om-box-exc {
+  background: rgba(185, 28, 28, 0.24) !important;
+  border: 1px solid rgba(248, 113, 113, 0.35) !important;
+  color: #FEF2F2 !important;
+}
+body.om-immersive-bg .om-box-exc h3,
+body.om-immersive-bg .om-box-exc li { color: #FEF2F2 !important; }
 body.om-immersive-bg .om-footer { position: relative; z-index: 2; }
 
 /* Full-Screen Live Destination Experience Overlay (For Paris, Malaysia, Swiss Alps, Rajasthan, etc.) */
