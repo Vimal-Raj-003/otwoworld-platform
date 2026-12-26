@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3-Scene Synced Real Moto Header Preview — Otwo World</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #F5F1EA; color: #14171A; font-family: 'Manrope', sans-serif; }
+    .hero-preview {
+      position: relative;
+      width: 100%;
+      height: 86vh;
+      min-height: 540px;
+      overflow: hidden;
+      background: #0d1015;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      opacity: 0;
+      transition: opacity 0.38s ease;
+      pointer-events: none;
+    }
+    .clip.active { opacity: 1; z-index: 2; }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(95deg, rgba(10,14,18,0.72) 0%, rgba(10,14,18,0.28) 52%, rgba(10,14,18,0.22) 100%),
+                  linear-gradient(180deg, rgba(10,14,18,0.45) 0%, rgba(10,14,18,0.06) 35%, rgba(10,14,18,0.58) 100%);
+      pointer-events: none;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(255,255,255,0.18);
+      z-index: 6;
+    }
+    .top-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #E06324;
+    }
+    .content {
+      position: absolute;
+      left: 6vw;
+      bottom: 64px;
+      z-index: 5;
+      max-width: 620px;
+      color: #fff;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15,118,110,0.88);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(32px, 4.4vw, 54px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    .author {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 24px;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #14171A;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.34);
+    }
+    .controls {
+      position: absolute;
+      right: 6vw;
+      bottom: 64px;
+      z-index: 5;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.34);
+      background: rgba(14,17,22,0.52);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active { background: #fff; color: #14171A; border-color: #fff; }
+    .note {
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 24px;
+      font-size: 14px;
+      color: #525860;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <section class="hero-preview">
+    <div class="top-bar"><div class="top-bar-fill" id="barFill"></div></div>
+
+    <!-- Exact 3-Link Synced Real Live-Action Clips (10.5s Seamless Header Loop) -->
+    <video class="clip active" id="v0" src="/assets/hero-cut-2.mp4" muted playsinline preload="auto"></video>
+    <video class="clip" id="v1" src="/assets/hero-mtn-1.mp4" muted playsinline preload="auto"></video>
+    <video class="clip" id="v2" src="/assets/hero-mtn-3.mp4" muted playsinline preload="auto"></video>
+
+    <div class="scrim"></div>
+
+    <div class="content">
+      <span class="eyebrow" id="cutLabel">01 / 03 · HANDLEBAR POV EXPEDITION</span>
+      <h1>The Only Impossible Journey Is The One You Never Begin</h1>
+      <div class="author">&mdash; Anthony Robbins</div>
+      <a href="/booking" class="cta">Get Quote &rarr;</a>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="pill active" data-i="0">01 Handlebar POV</button>
+      <button type="button" class="pill" data-i="1">02 Desert Mountain Highway</button>
+      <button type="button" class="pill" data-i="2">03 Group Mountain Ride</button>
+    </div>
+  </section>
+
+  <div class="note">
+    <span><strong>10.5s Seamless Real Header Loop</strong> (3.5s per cut · 100% Real Live-Action Bikes · Zero AI/Fake Overlays)</span>
+    <span>Say OK to apply directly to Home Page + push to GitHub &amp; InstaBox!</span>
+  </div>
+
+  <script>
+    (function () {
+      var labels = [
+        "01 / 03 · HANDLEBAR POV EXPEDITION (LINK 1)",
+        "02 / 03 · DESERT MOUNTAIN HIGHWAY RIDE (LINK 2)",
+        "03 / 03 · GROUP MOTORCYCLISTS MOUNTAIN RIDE (LINK 3)"
+      ];
+      var vids = [0, 1, 2].map(function (i) { return document.getElementById("v" + i); });
+      var pills = document.querySelectorAll(".pill");
+      var lbl = document.getElementById("cutLabel");
+      var fill = document.getElementById("barFill");
+      var cur = 0, timer = null, dur = 3500;
+
+      function show(idx) {
+        cur = idx % vids.length;
+        vids.forEach(function (v, i) {
+          if (i === cur) {
+            v.currentTime = 0;
+            v.play().catch(function () {});
+            v.classList.add("active");
+          } else {
+            v.classList.remove("active");
+            setTimeout(function () { if (!v.classList.contains("active")) v.pause(); }, 400);
+          }
+        });
+        pills.forEach(function (p, i) { p.classList.toggle("active", i === cur); });
+        lbl.textContent = labels[cur];
+
+        fill.style.transition = "none";
+        fill.style.width = "0%";
+        void fill.offsetWidth;
+        fill.style.transition = "width " + dur + "ms linear";
+        fill.style.width = "100%";
+
+        clearTimeout(timer);
+        timer = setTimeout(function () { show(cur + 1); }, dur);
+      }
+
+      pills.forEach(function (p) {
+        p.addEventListener("click", function () { show(parseInt(p.getAttribute("data-i"), 10)); });
+      });
+      show(0);
+    })();
+  </script>
+</body>
+</html>

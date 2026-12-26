@@ -7,7 +7,7 @@
   <link rel="icon" href="/assets/2024_01_OTWO-Logo-01-150x150.png" sizes="32x32" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --sand: #F5F1EA;
@@ -22,8 +22,8 @@
       --accent-soft: #FDF3EE;
       --wa: #25D366;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --font-serif: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -301,7 +301,7 @@
 <body>
   <header class="bk-header">
     <a class="bk-logo" href="/">
-      <img src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" />
+      <img src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" />
     </a>
     <nav class="bk-nav">
       <a href="/">Home</a>
@@ -637,10 +637,22 @@
       const d = await r.json();
       TRIPS = d.trips || [];
       $('tripSelect').innerHTML = TRIPS.map(t => `<option value="${t.slug}">${t.title} — ${t.region}</option>`).join('');
-      const wanted = new URLSearchParams(window.location.search).get('trip');
+      const qs = new URLSearchParams(window.location.search);
+      const wanted = qs.get('trip');
       if (wanted && TRIPS.some(t => t.slug === wanted)) $('tripSelect').value = wanted;
       const chosen = getSelectedTrip();
-      if (chosen) { $('daysRange').value = String(Math.max(3, Math.min(14, chosen.default_days))); syncSlider(); }
+      const qDays = Number(qs.get('days'));
+      if (qDays >= 3 && qDays <= 14) { $('daysRange').value = String(qDays); syncSlider(); }
+      else if (chosen) { $('daysRange').value = String(Math.max(3, Math.min(14, chosen.default_days))); syncSlider(); }
+      const qDate = qs.get('date');
+      if (qDate) $('dateInput').value = qDate;
+      const qRiders = Number(qs.get('riders'));
+      if (qRiders >= 1 && qRiders <= 30) {
+        riders = qRiders;
+        const rTxt = `${riders} Rider${riders > 1 ? 's' : ''}`;
+        $('ridersVal').textContent = rTxt;
+        $('sumRiders').textContent = rTxt;
+      }
       refreshHero();
     }
     $('tripSelect').addEventListener('change', refreshHero);

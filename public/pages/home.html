@@ -7,13 +7,13 @@
   <link rel="icon" href="/assets/2024_01_OTWO-Logo-01-150x150.png" sizes="32x32" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/otwo-modern.css?v=34" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/otwo-modern.css?v=48" />
 </head>
 <body>
   <header class="om-header">
     <a class="om-logo" href="/">
-      <img src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" />
+      <img src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" />
     </a>
     <div class="om-right">
       <nav class="om-nav" aria-label="Primary">
@@ -41,30 +41,32 @@
     <a href="/booking">GET QUOTE</a>
   </div>
 
-  <section class="om-ride-hero" id="omRideHero">
-    <div class="om-ride-stage">
-      <iframe id="omHeroYt" tabindex="-1" style="position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-width:177.78vh;min-height:100vh;transform:translate(-50%,-50%) scale(1.14);border:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease;" src="https://www.youtube-nocookie.com/embed/LO-pGTIQ5mE?autoplay=1&mute=1&loop=1&playlist=LO-pGTIQ5mE&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&rel=0&playsinline=1&showinfo=0" title="Otwo World Motorcycle Expedition Video" allow="autoplay; encrypted-media"></iframe>
-    </div>
-    <div class="om-ride-scrim"></div>
+  <section class="om-co-hero" id="omCoHero">
+    <div class="om-co-topbar" id="omCoTopbar"></div>
+    <div class="om-co-bg-layer" id="omCoBgLayer"></div>
+    <div class="om-co-scrim"></div>
 
-    <div class="om-ride-content">
-      <div class="om-ride-quote-box">
-        <span class="om-ride-kicker">Est. 2001 &middot; India &amp; International Expeditions</span>
-        <h1 class="om-ride-h1">The Only Impossible Journey Is The One You Never Begin</h1>
-        <p class="om-ride-author">&mdash; Anthony Robbins</p>
-        <div class="om-ride-actions">
-          <a href="/booking" class="om-ride-cta">Get Quote &rarr;</a>
-          <a href="/destinations" class="om-ride-ghost">Explore Destinations</a>
+    <div class="om-co-grid">
+      <div class="om-co-left" id="omCoLeft">
+        <div class="om-co-dash"></div>
+        <div class="om-co-mask"><p class="om-co-eyebrow" id="omCoEyebrow">Himalayas &middot; India</p></div>
+        <div class="om-co-mask"><h1 class="om-co-title" id="omCoTitle">HIMALAYAN<br>BIKE RIDE</h1></div>
+        <div class="om-co-mask"><p class="om-co-desc" id="omCoDesc">Ride high-altitude mountain passes, snowclad peaks, and open expedition trails with Otwo road captains.</p></div>
+        <div class="om-co-cta-row">
+          <a href="/booking" class="om-co-pill" id="omCoCta">Get Quote</a>
         </div>
       </div>
-    </div>
 
-    <div class="om-hero-ribbon">
-      <div class="om-hero-ribbon-inner">
-        <div class="om-hr-item"><strong>17L+ km</strong><span>Founders Riding Exp.</span></div>
-        <div class="om-hr-item"><strong>500+ Riders</strong><span>Expeditions Completed</span></div>
-        <div class="om-hr-item"><strong>13+ Routes</strong><span>India &amp; International</span></div>
-        <div class="om-hr-item"><strong>100% Supported</strong><span>Backup Van &amp; Mechanic</span></div>
+      <div class="om-co-right">
+        <div class="om-co-queue" id="omCoQueue"></div>
+        <div class="om-co-controls">
+          <div class="om-co-arrows">
+            <button type="button" class="om-co-arrow" id="omCoPrev" aria-label="Previous">&#8249;</button>
+            <button type="button" class="om-co-arrow" id="omCoNext" aria-label="Next">&#8250;</button>
+          </div>
+          <div class="om-co-track"><div class="om-co-track-fill" id="omCoFill" style="width:12.5%;"></div></div>
+          <div class="om-co-index" id="omCoIndex">01</div>
+        </div>
       </div>
     </div>
   </section>
@@ -170,7 +172,105 @@
   <script>
     document.addEventListener('DOMContentLoaded', function () {
 
-      const hYt = document.getElementById('omHeroYt'); if (hYt) setTimeout(() => { hYt.style.opacity = '1'; }, 2200);
+      // ===== MINIMAL INTERACTIVE CARDS OPENING HERO (Slide 01 = Bike Rider -> Otwo Places) =====
+      const CO_SLIDES = [
+        { sub: 'Himalayas · India', title: 'HIMALAYAN<br>BIKE RIDE', desc: 'Ride high-altitude mountain passes, snowclad peaks, and open expedition trails with Otwo road captains.', img: '/assets/prep-expedition-bike.jpg', url: '/booking?trip=mustang-nepal' },
+        { sub: 'Upper Himalayas · Nepal', title: 'MUSTANG<br>NEPAL', desc: 'High altitudes merging with hidden landscapes, ancient monasteries, caves and snowclad mountain passes.', img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', url: '/mustang-nepal' },
+        { sub: 'North East · Meghalaya', title: 'CHERRAPUNJI<br>MEGHALAYA', desc: 'Cloud-kissed cliffs, living root bridges and roaring waterfalls across misty emerald green hills.', img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', url: '/cherrapunji-meghalaya' },
+        { sub: 'Western Ghats · Karnataka', title: 'SAKLESHPUR<br>KARNATAKA', desc: 'Misty coffee trails, spice plantations, ancient forts and scenic hairpin bends through the Western Ghats.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg', url: '/sakleshpur-karnataka' },
+        { sub: 'Europe · France', title: 'PARIS<br>FRANCE', desc: 'Cruise iconic French boulevards, the Seine riverfront, Eiffel Tower viewpoints and Loire Valley routes.', img: '/assets/intl-paris.jpg', url: '/static/expedition.html?place=paris-france' },
+        { sub: 'Southeast Asia · Malaysia', title: 'MALAYSIA<br>HIGHLANDS', desc: 'From Kuala Lumpur Petronas skylines to misty Cameron Highlands tea curves and coastal highways.', img: '/assets/intl-malaysia.jpg', url: '/static/expedition.html?place=malaysia-highlands' },
+        { sub: 'Europe · Switzerland', title: 'SWISS<br>ALPS', desc: 'Conquer legendary Alpine passes, glacial valleys and snow-crowned Matterhorn riding loops.', img: '/assets/intl-swiss.jpg', url: '/static/expedition.html?place=switzerland-alps' },
+        { sub: 'Eastern Himalayas · Bhutan', title: 'BHUTAN<br>HIMALAYAS', desc: 'Serene mountain kingdom of majestic dzongs, sacred monasteries and pine-lined passes.', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg', url: '/bhubhu-nepal' }
+      ];
+      const coHero = document.getElementById('omCoHero');
+      const coBg = document.getElementById('omCoBgLayer');
+      const coLeft = document.getElementById('omCoLeft');
+      const coQueue = document.getElementById('omCoQueue');
+      const coTop = document.getElementById('omCoTopbar');
+      const coFill = document.getElementById('omCoFill');
+      const coIdxEl = document.getElementById('omCoIndex');
+      let coCur = 0, coTimer = null;
+      const CO_MS = 5600;
+
+      const coImgs = CO_SLIDES.map((s, i) => {
+        const im = document.createElement('img');
+        im.src = s.img; im.alt = s.sub;
+        im.className = 'om-co-bg-img' + (i === 0 ? ' active' : '');
+        coBg.appendChild(im);
+        return im;
+      });
+
+      function coSetText(i) {
+        const s = CO_SLIDES[i];
+        document.getElementById('omCoEyebrow').textContent = s.sub;
+        document.getElementById('omCoTitle').innerHTML = s.title;
+        document.getElementById('omCoDesc').textContent = s.desc;
+        document.getElementById('omCoCta').href = s.url;
+        coIdxEl.textContent = String(i + 1).padStart(2, '0');
+        coFill.style.width = (((i + 1) / CO_SLIDES.length) * 100) + '%';
+      }
+
+      function coRenderQueue() {
+        coQueue.innerHTML = '';
+        for (let k = 1; k <= 4; k++) {
+          const idx = (coCur + k) % CO_SLIDES.length;
+          const s = CO_SLIDES[idx];
+          const card = document.createElement('div');
+          card.className = 'om-co-card';
+          card.innerHTML = `<img src="${s.img}" alt="${s.sub}" /><div class="om-co-card-scrim"></div><div class="om-co-card-body"><div class="om-co-card-dash"></div><span class="om-co-card-sub">${s.sub}</span><h3 class="om-co-card-title">${s.title}</h3></div>`;
+          card.onclick = () => coGo(idx, card);
+          coQueue.appendChild(card);
+        }
+      }
+
+      function coAnimBar() {
+        coTop.style.transition = 'none';
+        coTop.style.width = '0%';
+        void coTop.offsetWidth;
+        coTop.style.transition = `width ${CO_MS}ms linear`;
+        coTop.style.width = '100%';
+      }
+
+      function coGo(nextIdx, cardEl) {
+        clearTimeout(coTimer);
+        nextIdx = (nextIdx + CO_SLIDES.length) % CO_SLIDES.length;
+        if (cardEl && coHero) {
+          const hR = coHero.getBoundingClientRect();
+          const cR = cardEl.getBoundingClientRect();
+          const exp = document.createElement('img');
+          exp.src = CO_SLIDES[nextIdx].img;
+          exp.className = 'om-co-expander';
+          exp.style.left = (cR.left - hR.left) + 'px';
+          exp.style.top = (cR.top - hR.top) + 'px';
+          exp.style.width = cR.width + 'px';
+          exp.style.height = cR.height + 'px';
+          exp.style.borderRadius = '12px';
+          coHero.appendChild(exp);
+          requestAnimationFrame(() => {
+            exp.style.left = '0px'; exp.style.top = '0px';
+            exp.style.width = hR.width + 'px'; exp.style.height = hR.height + 'px';
+            exp.style.borderRadius = '0px';
+          });
+          setTimeout(() => { exp.style.opacity = '0'; }, 640);
+          setTimeout(() => exp.remove(), 1000);
+        }
+        coCur = nextIdx;
+        coLeft.classList.add('switching');
+        setTimeout(() => { coSetText(coCur); coLeft.classList.remove('switching'); }, 220);
+        coImgs.forEach((im, i) => im.classList.toggle('active', i === coCur));
+        coRenderQueue();
+        coAnimBar();
+        coTimer = setTimeout(() => coGo(coCur + 1, coQueue.querySelector('.om-co-card')), CO_MS);
+      }
+
+      document.getElementById('omCoNext').onclick = () => coGo(coCur + 1, coQueue.querySelector('.om-co-card'));
+      document.getElementById('omCoPrev').onclick = () => coGo(coCur - 1, null);
+      coSetText(0);
+      coRenderQueue();
+      coAnimBar();
+      coTimer = setTimeout(() => coGo(1, coQueue.querySelector('.om-co-card')), CO_MS);
+
       // ===== POPULAR TRIPS — CLEAN 4x2 PORTRAIT CARDS =====
       const POP = [
         { name: 'Himalayas, India', region: 'india', stars: '★★★★★', desc: 'High-altitude passes, snowclad cliffs, alpine lakes and the ultimate Himalayan riding thrill.', img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', url: '/mustang-nepal' },
@@ -277,7 +377,7 @@
   <footer class="om-footer">
     <div class="om-footer-grid">
       <div>
-        <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" />
+        <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" />
         <p>Motorbike Tours and Expeditions customized to your requirements and choices.</p>
         <div class="om-footer-socials">
           <a class="om-social-link yt" href="https://www.youtube.com/watch?v=CKAzacBOcLg" target="_blank" rel="noopener noreferrer" aria-label="Watch Otwo World on YouTube">
@@ -351,7 +451,7 @@
       </div>
     </div>
   </div>
-  <script src="/static/otwo-modern.js?v=7" defer></script>
+  <script src="/static/otwo-modern.js?v=16" defer></script>
   <div class="om-dest-exp" id="omDestExp" aria-hidden="true">
     <div class="om-dest-exp-bg" id="omDestExpBg"></div>
     <button type="button" class="om-dest-exp-back" id="omDestExpBack" title="Back" aria-label="Back to Destinations">

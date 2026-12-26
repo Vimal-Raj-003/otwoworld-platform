@@ -7,12 +7,420 @@
   <link rel="icon" href="/assets/2024_01_OTWO-Logo-01-150x150.png" sizes="32x32" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/otwo-modern.css?v=34" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/otwo-modern.css?v=48" />
+  <style>
+    /* Blog Page Editorial Enhancements */
+    .om-blog-hero {
+      position: relative;
+      min-height: 410px;
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 6vw 56px;
+      background-size: cover;
+      background-position: center 42%;
+      color: #fff;
+      overflow: hidden;
+    }
+    .om-blog-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14,17,22,0.52) 0%, rgba(14,17,22,0.38) 45%, rgba(14,17,22,0.84) 100%);
+      z-index: 1;
+    }
+    .om-blog-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+    .om-blog-hero-inner .om-eyebrow {
+      color: #5EEAD4;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      font-size: 12px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .om-blog-hero-inner h1 {
+      font-size: clamp(34px, 4.8vw, 54px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      color: #fff;
+    }
+    .om-blog-hero-inner p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.88);
+      margin: 0;
+      max-width: 600px;
+    }
+
+    .om-blog-section {
+      background: #F5F1EA;
+      padding: 56px 0 80px;
+    }
+    .om-blog-feat-card {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(20,23,26,0.07);
+      box-shadow: 0 14px 36px rgba(20,23,26,0.07);
+      margin-bottom: 52px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .om-blog-feat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 44px rgba(20,23,26,0.11);
+    }
+    .om-blog-feat-img {
+      position: relative;
+      min-height: 360px;
+      overflow: hidden;
+    }
+    .om-blog-feat-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .om-blog-feat-card:hover .om-blog-feat-img img {
+      transform: scale(1.04);
+    }
+    .om-blog-feat-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: #14171A;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .om-blog-feat-body {
+      padding: 40px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .om-blog-meta {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0F766E;
+    }
+    .om-blog-feat-body h2 {
+      font-size: clamp(24px, 2.5vw, 32px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #14171A;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .om-blog-feat-body p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #525860;
+      margin: 0;
+    }
+    .om-blog-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      margin-top: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: #14171A;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .om-blog-cta:hover {
+      transform: translateY(-1px);
+      background: #0F766E;
+      box-shadow: 0 8px 20px rgba(15,118,110,0.32);
+      color: #fff;
+    }
+
+    /* Section Header + Category Filter Pills */
+    .om-blog-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .om-blog-bar h2 {
+      font-size: clamp(24px, 2.8vw, 34px);
+      font-weight: 800;
+      color: #14171A;
+      margin: 4px 0 0;
+      letter-spacing: -0.02em;
+    }
+    .om-blog-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .om-blog-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(20,23,26,0.14);
+      background: #fff;
+      color: #14171A;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .om-blog-pill:hover {
+      border-color: #C84B17;
+      color: #C84B17;
+    }
+    .om-blog-pill.active {
+      background: #14171A;
+      border-color: #14171A;
+      color: #fff;
+    }
+
+    /* 3-Column Blog Grid */
+    .om-blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+    .om-blog-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(20,23,26,0.07);
+      box-shadow: 0 8px 24px rgba(20,23,26,0.05);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .om-blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px rgba(20,23,26,0.11);
+    }
+    .om-blog-card.hidden {
+      display: none;
+    }
+    .om-blog-thumb {
+      position: relative;
+      height: 215px;
+      overflow: hidden;
+      background: #14171A;
+    }
+    .om-blog-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s ease;
+    }
+    .om-blog-card:hover .om-blog-thumb img {
+      transform: scale(1.06);
+    }
+    .om-blog-cat {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(20,23,26,0.78);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .om-blog-card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .om-blog-card-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6B7280;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .om-blog-card-body h3 {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.32;
+      color: #14171A;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .om-blog-card-body p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #525860;
+      margin: 0;
+      flex: 1;
+    }
+    .om-blog-readmore {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #0F766E;
+      transition: gap 0.2s ease;
+    }
+    .om-blog-card:hover .om-blog-readmore {
+      gap: 10px;
+    }
+
+    /* Full Article Reader Modal */
+    .om-reader-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(12,16,22,0.72);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-y: auto;
+    }
+    .om-reader-bg.open {
+      display: flex;
+    }
+    .om-reader-modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 28px 64px rgba(0,0,0,0.38);
+      animation: omFadeUp 0.26s ease;
+    }
+    @keyframes omFadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .om-reader-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 3;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(20,23,26,0.72);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .om-reader-close:hover {
+      background: #C84B17;
+    }
+    .om-reader-cover {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+    .om-reader-content {
+      padding: 32px 36px 36px;
+    }
+    .om-reader-content h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      color: #14171A;
+      margin: 8px 0 16px;
+      line-height: 1.22;
+    }
+    .om-reader-content p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #374151;
+      margin: 0 0 14px;
+    }
+    .om-reader-tips {
+      background: #F5F1EA;
+      border-left: 4px solid #0F766E;
+      border-radius: 0 12px 12px 0;
+      padding: 18px 22px;
+      margin: 20px 0 24px;
+    }
+    .om-reader-tips h4 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #14171A;
+    }
+    .om-reader-tips ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #374151;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .om-reader-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(20,23,26,0.1);
+    }
+
+    @media (max-width: 960px) {
+      .om-blog-feat-card { grid-template-columns: 1fr; }
+      .om-blog-feat-img { min-height: 250px; }
+      .om-blog-feat-body { padding: 28px 24px; }
+      .om-blog-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .om-blog-grid { grid-template-columns: 1fr; }
+      .om-reader-content { padding: 24px 20px 28px; }
+    }
+  </style>
 </head>
 <body>
   <header class="om-header">
-    <a class="om-logo" href="/"><img src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" /></a>
+    <a class="om-logo" href="/"><img src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" /></a>
     <div class="om-right">
       <nav class="om-nav" aria-label="Primary">
         <a href="/">HOME</a>
@@ -39,26 +447,148 @@
     <a href="/booking">GET QUOTE</a>
   </div>
 
-  <section class="om-page-hero" style="background-image:url('/assets/2024_12_IMG_5107-1536x1024.jpg');">
-    <div class="om-page-hero-inner">
+  <!-- Fresh Non-Duplicated Hero Banner -->
+  <section class="om-blog-hero" style="background-image:url('/assets/dest-hero-road.jpg');">
+    <div class="om-blog-hero-inner">
       <span class="om-eyebrow">All About Motorbiking</span>
       <h1>Motorbiking Blog</h1>
-      <p>Travel stories, route planning tips and insights gathered through expeditions and explorations.</p>
+      <p>Field-tested route guides, high-altitude riding strategies, and expedition stories from 17 lakh+ kilometres on the road.</p>
     </div>
   </section>
-  <section class="om-sec">
+
+  <section class="om-blog-section">
     <div class="om-wrap">
-      <article class="om-blog-feat">
-        <img src="/assets/2024_12_IMG_5107-1536x1024.jpg" alt="5 Must-Know Details When Planning a Motorbiking Expedition" />
-        <div class="om-blog-body">
-          <span class="om-eyebrow on-light">admin &middot; January 7, 2024</span>
-          <h2 class="om-h2">5 Must-Know Details When Planning a Motorbiking Expedition</h2>
-          <p class="om-sub">Planning a motorbiking expedition is an exhilarating yet challenging task. Here are the essential checks every rider should prepare before hitting the open road.</p>
-          <a href="/5-must-know-details-when-planning-a-motorbiking-expedition" class="om-btn om-btn-yellow" style="align-self:flex-start;">Read Article &rarr;</a>
+      <!-- Featured Editorial Article -->
+      <article class="om-blog-feat-card">
+        <div class="om-blog-feat-img">
+          <img src="/assets/prep-expedition-bike.jpg" alt="5 Must-Know Details When Planning a Motorbiking Expedition" />
+          <span class="om-blog-feat-badge">Featured Guide</span>
+        </div>
+        <div class="om-blog-feat-body">
+          <span class="om-blog-meta">Otwo Road Captains &middot; 6 Min Read</span>
+          <h2>5 Must-Know Details When Planning a Motorbiking Expedition</h2>
+          <p>Planning a long-distance motorbiking expedition is equal parts thrill and discipline. From bike readiness and altitude pacing to luggage weight and backup support, here are the five checks every rider should lock in before rolling out.</p>
+          <a href="/5-must-know-details-when-planning-a-motorbiking-expedition" class="om-blog-cta">Read Full Article &rarr;</a>
         </div>
       </article>
+
+      <!-- Latest Expedition Stories + Filter Bar -->
+      <div class="om-blog-bar">
+        <div>
+          <span class="om-blog-meta">Rider Journal</span>
+          <h2>Latest Expedition Stories &amp; Guides</h2>
+        </div>
+        <div class="om-blog-filters" id="blogFilters">
+          <button type="button" class="om-blog-pill active" data-cat="all">All Articles</button>
+          <button type="button" class="om-blog-pill" data-cat="Route Guides">Route Guides</button>
+          <button type="button" class="om-blog-pill" data-cat="Gear & Prep">Gear &amp; Prep</button>
+          <button type="button" class="om-blog-pill" data-cat="International">International</button>
+        </div>
+      </div>
+
+      <!-- 6 Rich Motorbiking Blog Cards -->
+      <div class="om-blog-grid" id="blogGrid">
+        <article class="om-blog-card" data-cat="Route Guides" data-id="ladakh-altitude">
+          <div class="om-blog-thumb">
+            <img src="/assets/hero-ride-snow.jpg" alt="High-Altitude Ladakh & Shinko La Riding Guide" />
+            <span class="om-blog-cat">Route Guides</span>
+          </div>
+          <div class="om-blog-card-body">
+            <div class="om-blog-card-meta"><span>Himalayas</span> &middot; <span>5 min read</span></div>
+            <h3>Conquering High Passes: Ladakh &amp; Shinko La Acclimatisation Guide</h3>
+            <p>How to pace your ascent above 16,500 ft, handle black ice on mountain passes, and keep your bike breathing strong in thin Himalayan air.</p>
+            <span class="om-blog-readmore">Read Story &rarr;</span>
+          </div>
+        </article>
+
+        <article class="om-blog-card" data-cat="International" data-id="mustang-nepal">
+          <div class="om-blog-thumb">
+            <img src="/assets/2024_04_Things-to-do-in-Mustang-Nepal-1.jpg" alt="Riding Mustang Nepal Expedition" />
+            <span class="om-blog-cat">International</span>
+          </div>
+          <div class="om-blog-card-body">
+            <div class="om-blog-card-meta"><span>Mustang, Nepal</span> &middot; <span>6 min read</span></div>
+            <h3>Mustang, Nepal on Two Wheels: Permits, River Crossings &amp; Trails</h3>
+            <p>Ride through the Kali Gandaki gorge into the ancient forbidden kingdom — what to expect on gravel stretches, winds, and border paperwork.</p>
+            <span class="om-blog-readmore">Read Story &rarr;</span>
+          </div>
+        </article>
+
+        <article class="om-blog-card" data-cat="Gear & Prep" data-id="expedition-fleet">
+          <div class="om-blog-thumb">
+            <img src="/assets/fleet-lineup.jpg" alt="Choosing Your Expedition Motorcycle" />
+            <span class="om-blog-cat">Gear &amp; Prep</span>
+          </div>
+          <div class="om-blog-card-body">
+            <div class="om-blog-card-meta"><span>Fleet &amp; Tech</span> &middot; <span>4 min read</span></div>
+            <h3>Himalayan 450 vs BMW G 310 GS: Picking Your Expedition Machine</h3>
+            <p>Comparing suspension travel, torque on steep hairpins, and highway comfort so you match the right motorcycle to your riding style.</p>
+            <span class="om-blog-readmore">Read Story &rarr;</span>
+          </div>
+        </article>
+
+        <article class="om-blog-card" data-cat="Route Guides" data-id="cherrapunji-northeast">
+          <div class="om-blog-thumb">
+            <img src="/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg" alt="Cherrapunji North East India Motorbike Ride" />
+            <span class="om-blog-cat">Route Guides</span>
+          </div>
+          <div class="om-blog-card-body">
+            <div class="om-blog-card-meta"><span>North East India</span> &middot; <span>5 min read</span></div>
+            <h3>Cherrapunji &amp; Meghalaya: Riding Through Living Root Bridges &amp; Mist</h3>
+            <p>Why India's Seven Sisters offer the smoothest mountain tarmac, emerald waterfalls, and wet-weather riding lessons you will never forget.</p>
+            <span class="om-blog-readmore">Read Story &rarr;</span>
+          </div>
+        </article>
+
+        <article class="om-blog-card" data-cat="Gear & Prep" data-id="packing-checklist">
+          <div class="om-blog-thumb">
+            <img src="/assets/2024_12_IMG_5107-1536x1024.jpg" alt="10-Day Motorbiking Packing Checklist" />
+            <span class="om-blog-cat">Gear &amp; Prep</span>
+          </div>
+          <div class="om-blog-card-body">
+            <div class="om-blog-card-meta"><span>Expedition Prep</span> &middot; <span>4 min read</span></div>
+            <h3>The 10-Day Moto Packing Checklist: What Seasoned Riders Never Skip</h3>
+            <p>Layering for 35°C valleys and 2°C passes, waterproof liners, hydration packs, and how our backup vehicle lets you ride completely light.</p>
+            <span class="om-blog-readmore">Read Story &rarr;</span>
+          </div>
+        </article>
+
+        <article class="om-blog-card" data-cat="International" data-id="international-alps">
+          <div class="om-blog-thumb">
+            <img src="/assets/intl-swiss.jpg" alt="Swiss Alps and International Moto Touring" />
+            <span class="om-blog-cat">International</span>
+          </div>
+          <div class="om-blog-card-body">
+            <div class="om-blog-card-meta"><span>Europe &amp; Asia</span> &middot; <span>6 min read</span></div>
+            <h3>Crossing Borders on Two Wheels: Swiss Alps, Paris &amp; Malaysia Loops</h3>
+            <p>Everything Indian riders need for international touring — IDP rules, Alpine pass seasons, helmet comms, and curated group logistics.</p>
+            <span class="om-blog-readmore">Read Story &rarr;</span>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
+
+  <!-- Interactive Article Reader Modal -->
+  <div class="om-reader-bg" id="blogReaderBg" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="om-reader-modal">
+      <button type="button" class="om-reader-close" id="blogReaderClose" aria-label="Close article">&times;</button>
+      <img class="om-reader-cover" id="readerImg" src="" alt="" />
+      <div class="om-reader-content">
+        <span class="om-blog-meta" id="readerMeta"></span>
+        <h2 id="readerTitle"></h2>
+        <div id="readerBody"></div>
+        <div class="om-reader-tips">
+          <h4>Otwo Road Captain Tips</h4>
+          <ul id="readerTips"></ul>
+        </div>
+        <div class="om-reader-footer">
+          <span style="font-size:13px;font-weight:700;color:#525860;">Want to ride this route with full backup support?</span>
+          <a href="/booking" id="readerQuoteBtn" class="om-blog-cta" style="margin-top:0;">Get Quote &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <section class="om-newsletter">
     <img class="bg" src="/assets/2024_04_gs4skqpuhhk41-scaled.jpg" alt="" />
@@ -75,7 +605,7 @@
   <footer class="om-footer">
     <div class="om-footer-grid">
       <div>
-        <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" />
+        <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" />
         <p>Motorbike Tours and Expeditions customized to your requirements and choices.</p>
         <div class="om-footer-socials">
           <a class="om-social-link yt" href="https://www.youtube.com/watch?v=CKAzacBOcLg" target="_blank" rel="noopener noreferrer" aria-label="Watch Otwo World on YouTube">
@@ -143,12 +673,164 @@
       <div id="omIn" style="display:none;">
         <h3 id="omHi">Welcome!</h3>
         <p id="omSub"></p>
-        <a href="/booking" class="om-btn om-btn-yellow" style="width:100%;margin-bottom:8px;">Book a Trip</a>
+        <a href="/booking" class="om-btn om-btn-yellow" style="width:100%;margin-bottom:8px;">Get Quote</a>
         <a href="/admin" class="om-btn om-btn-dark" style="width:100%;margin-bottom:8px;">Super Admin Panel</a>
         <button type="button" class="om-btn" id="omLogout" style="width:100%;background:#eee;color:#b91c1c;">Logout</button>
       </div>
     </div>
   </div>
-  <script src="/static/otwo-modern.js?v=7" defer></script>
+
+  <script>
+    (function () {
+      var ARTICLES = {
+        "ladakh-altitude": {
+          meta: "Route Guides · Himalayas · 5 Min Read",
+          title: "Conquering High Passes: Ladakh & Shinko La Acclimatisation Guide",
+          img: "/assets/hero-ride-snow.jpg",
+          trip: "himalayas",
+          body: [
+            "Crossing passes above 16,500 feet is one of the most unforgettable milestones in motorcycling, but altitude respects preparation above horsepower. On every Otwo Himalayan expedition, we structure the first 48 hours around gradual elevation gain rather than rushing straight to the highest summit.",
+            "Hydration, light meals, and steady throttle discipline make all the difference when oxygen levels drop. Our backup support vehicle carries supplemental oxygen cylinders, pulse oximeters, and a full mechanical toolkit so riders can focus purely on the switchbacks ahead."
+          ],
+          tips: [
+            "Drink 3–4 litres of water daily and avoid heavy exertion on your first afternoon above 11,000 ft.",
+            "Keep your visor slightly cracked in sub-zero mornings to stop fogging on steep climbs.",
+            "Ride in a lower gear on loose gravel descents — let engine braking do the work."
+          ]
+        },
+        "mustang-nepal": {
+          meta: "International · Mustang, Nepal · 6 Min Read",
+          title: "Mustang, Nepal on Two Wheels: Permits, River Crossings & Trails",
+          img: "/assets/2024_04_Things-to-do-in-Mustang-Nepal-1.jpg",
+          trip: "mustang-nepal",
+          body: [
+            "Tucked behind the Annapurna and Dhaulagiri massifs, Upper Mustang feels like riding onto another planet. Red sandstone cliffs, centuries-old sky caves, and Tibetan-Buddhist monasteries line the high-altitude desert track from Pokhara through Jomsom to Lo Manthang.",
+            "Afternoon winds roar up the Kali Gandaki valley like clockwork, which is why our Road Captains schedule crisp morning departures so you conquer technical gravel sections in calm, crystal-clear light."
+          ],
+          tips: [
+            "All restricted-area permits and border clearances are handled in advance by Otwo's Nepal ground team.",
+            "Stand on the footpegs over rocky riverbeds and keep steady momentum rather than grabbing the front brake.",
+            "Pack a windproof neck gaiter — Mustang dust and mountain wind arrive fast after midday."
+          ]
+        },
+        "expedition-fleet": {
+          meta: "Gear & Prep · Fleet & Tech · 4 Min Read",
+          title: "Himalayan 450 vs BMW G 310 GS: Picking Your Expedition Machine",
+          img: "/assets/fleet-lineup.jpg",
+          trip: "himalayas",
+          body: [
+            "Your motorcycle is your closest partner across 1,500+ kilometres of mixed terrain. The Royal Enfield Himalayan 450 brings effortless low-end torque, long-travel suspension, and confidence-inspiring stability on broken mountain tracks.",
+            "Meanwhile, the BMW G 310 GS rewards riders who love nimble cornering on paved Western Ghats hairpins and rapid highway transitions. Every machine in the Otwo fleet undergoes a 42-point mechanical inspection before day one."
+          ],
+          tips: [
+            "Choose the Himalayan 450 if your route includes high-altitude gravel, water crossings, and snow passes.",
+            "Pick the BMW G 310 GS for twisty tarmac circuits like Sakleshpur, Valparai, or coastal loops.",
+            "Always spend 15 minutes adjusting lever reach and mirror angles before the Day 1 flag-off."
+          ]
+        },
+        "cherrapunji-northeast": {
+          meta: "Route Guides · North East India · 5 Min Read",
+          title: "Cherrapunji & Meghalaya: Riding Through Living Root Bridges & Mist",
+          img: "/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg",
+          trip: "cherrapunji-india",
+          body: [
+            "Few regions in Asia reward motorcyclists like Meghalaya and the Seven Sisters. Ribbon-smooth blacktop winds across rolling emerald hills, plunging waterfalls, and mist-wrapped canyons that turn every sunrise ride into cinema.",
+            "Riding in the wettest place on earth isn't about avoiding rain — it's about embracing it with the right waterproof shell, smooth throttle inputs, and warm local tea stops along the Shillong–Cherrapunji ridge."
+          ],
+          tips: [
+            "Pack a two-piece rain liner that slips easily over your armoured riding jacket.",
+            "Use gentle, progressive braking on mossy shaded corners and watch for sudden mountain fog.",
+            "Store electronics in dry bags inside your tank bag, while main luggage stays dry in our backup van."
+          ]
+        },
+        "packing-checklist": {
+          meta: "Gear & Prep · Expedition Prep · 4 Min Read",
+          title: "The 10-Day Moto Packing Checklist: What Seasoned Riders Never Skip",
+          img: "/assets/2024_12_IMG_5107-1536x1024.jpg",
+          trip: "western-ghats",
+          body: [
+            "Overpacking is the single most common mistake on a rider's first multi-day expedition. Because Otwo runs a dedicated backup luggage vehicle on every guided tour, you never have to wrestle heavy panniers through tight mountain switchbacks.",
+            "Focus on modular three-layer riding apparel — a breathable moisture-wicking base, an insulating fleece mid-layer, and a CE-armoured outer jacket — so you can adapt from warm valleys to chilly mountain passes in two minutes flat."
+          ],
+          tips: [
+            "Bring two pairs of riding gloves: ventilated mesh for valleys and waterproof thermal for cold passes.",
+            "Break in your riding boots at least two weeks before departure to avoid ankle fatigue.",
+            "Keep a compact hydration bladder (2L) so you sip water at every brief scenic halt."
+          ]
+        },
+        "international-alps": {
+          meta: "International · Europe & Asia · 6 Min Read",
+          title: "Crossing Borders on Two Wheels: Swiss Alps, Paris & Malaysia Loops",
+          img: "/assets/intl-swiss.jpg",
+          trip: "switzerland-alps",
+          body: [
+            "Taking your riding passion international opens up some of the most iconic tarmac on Earth — from the glacier-lined switchbacks of Furka and Grimsel Pass in Switzerland to the misty Cameron Highlands curves of Malaysia and scenic chateaux loops outside Paris.",
+            "Otwo handles international bike rentals, route GPS files, support logistics, and curated boutique stays so you arrive with your helmet and jacket and start riding within hours of landing."
+          ],
+          tips: [
+            "Apply for your International Driving Permit (IDP) at least 3 weeks ahead of departure.",
+            "Alpine passes like Furka and Susten are best ridden between June and September when snow walls frame the road.",
+            "Pair a Bluetooth helmet intercom to stay synced with your Road Captain through European roundabouts."
+          ]
+        }
+      };
+
+      var pills = document.querySelectorAll("#blogFilters .om-blog-pill");
+      var cards = document.querySelectorAll("#blogGrid .om-blog-card");
+      pills.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          pills.forEach(function (p) { p.classList.remove("active"); });
+          btn.classList.add("active");
+          var cat = btn.getAttribute("data-cat");
+          cards.forEach(function (c) {
+            var match = cat === "all" || c.getAttribute("data-cat") === cat;
+            c.classList.toggle("hidden", !match);
+          });
+        });
+      });
+
+      var bg = document.getElementById("blogReaderBg");
+      var closeBtn = document.getElementById("blogReaderClose");
+      var rImg = document.getElementById("readerImg");
+      var rMeta = document.getElementById("readerMeta");
+      var rTitle = document.getElementById("readerTitle");
+      var rBody = document.getElementById("readerBody");
+      var rTips = document.getElementById("readerTips");
+      var rQuote = document.getElementById("readerQuoteBtn");
+
+      function openArticle(id) {
+        var a = ARTICLES[id];
+        if (!a) return;
+        rImg.src = a.img;
+        rImg.alt = a.title;
+        rMeta.textContent = a.meta;
+        rTitle.textContent = a.title;
+        rBody.innerHTML = a.body.map(function (p) { return "<p>" + p + "</p>"; }).join("");
+        rTips.innerHTML = a.tips.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+        rQuote.href = "/booking?trip=" + encodeURIComponent(a.trip);
+        bg.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeArticle() {
+        bg.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      cards.forEach(function (c) {
+        c.addEventListener("click", function () {
+          openArticle(c.getAttribute("data-id"));
+        });
+      });
+      closeBtn.addEventListener("click", closeArticle);
+      bg.addEventListener("click", function (e) {
+        if (e.target === bg) closeArticle();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && bg.classList.contains("open")) closeArticle();
+      });
+    })();
+  </script>
+  <script src="/static/otwo-modern.js?v=16" defer></script>
 </body>
 </html>

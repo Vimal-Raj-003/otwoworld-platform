@@ -7,12 +7,12 @@
   <link rel="icon" href="/assets/2024_01_OTWO-Logo-01-150x150.png" sizes="32x32" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/otwo-modern.css?v=34" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/otwo-modern.css?v=48" />
 </head>
 <body>
   <header class="om-header">
-    <a class="om-logo" href="/"><img src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" /></a>
+    <a class="om-logo" href="/"><img src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" /></a>
     <div class="om-right">
       <nav class="om-nav" aria-label="Primary">
         <a href="/">HOME</a>
@@ -112,20 +112,18 @@
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const HERO_IMGS = [
-        { label: 'Himalayas, India', img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg' },
-        { label: 'North East, Meghalaya', img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg' },
-        { label: 'Paris, France', img: '/assets/intl-paris.jpg' },
-        { label: 'Malaysia, Highlands', img: '/assets/intl-malaysia.jpg' },
-        { label: 'Switzerland, Alps', img: '/assets/intl-swiss.jpg' },
-        { label: 'Western Ghats, India', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg' },
-        { label: 'Bhutan, Himalayas', img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg' }
+        { label: 'Himalayas, India', img: '/assets/dest-hero-ladakh.jpg', pos: 'center 45%' },
+        { label: 'Expedition Riding, Open Roads', img: '/assets/dest-hero-moto.jpg', pos: 'center 52%' },
+        { label: 'Scenic Highways & Valleys', img: '/assets/dest-hero-road.jpg', pos: 'center 55%' },
+        { label: 'Switzerland, Alpine Peaks', img: '/assets/dest-hero-alps.jpg', pos: 'center 40%' },
+        { label: 'High Mountain Passes', img: '/assets/dest-hero-valley.jpg', pos: 'center 45%' }
       ];
       const stage = document.getElementById('omDestHeroStage');
       const placeLbl = document.getElementById('omDestHeroPlace');
       const slides = HERO_IMGS.map((h, i) => {
         const d = document.createElement('div');
-        d.style.cssText = 'position:absolute;inset:0;transition:opacity 1.1s ease,transform 5s linear;opacity:' + (i === 0 ? '1' : '0') + ';transform:scale(' + (i === 0 ? '1.05' : '1') + ');';
-        d.innerHTML = `<img src="${h.img}" alt="${h.label}" style="width:100%;height:100%;object-fit:cover;" />`;
+        d.style.cssText = 'position:absolute;inset:0;transition:opacity 1.1s ease,transform 5s linear;opacity:' + (i === 0 ? '1' : '0') + ';transform:scale(' + (i === 0 ? '1.04' : '1') + ');';
+        d.innerHTML = `<img src="${h.img}" alt="${h.label}" style="width:100%;height:100%;object-fit:cover;object-position:${h.pos};" />`;
         stage.appendChild(d);
         return d;
       });
@@ -220,7 +218,7 @@
   <footer class="om-footer">
     <div class="om-footer-grid">
       <div>
-        <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" />
+        <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" />
         <p>Motorbike Tours and Expeditions customized to your requirements and choices.</p>
         <div class="om-footer-socials">
           <a class="om-social-link yt" href="https://www.youtube.com/watch?v=CKAzacBOcLg" target="_blank" rel="noopener noreferrer" aria-label="Watch Otwo World on YouTube">
@@ -288,12 +286,12 @@
       <div id="omIn" style="display:none;">
         <h3 id="omHi">Welcome!</h3>
         <p id="omSub"></p>
-        <a href="/booking" class="om-btn om-btn-yellow" style="width:100%;margin-bottom:8px;">Book a Trip</a>
+        <a href="/booking" class="om-btn om-btn-yellow" style="width:100%;margin-bottom:8px;">Get Quote</a>
         <a href="/admin" class="om-btn om-btn-dark" style="width:100%;margin-bottom:8px;">Super Admin Panel</a>
         <button type="button" class="om-btn" id="omLogout" style="width:100%;background:#eee;color:#b91c1c;">Logout</button>
       </div>
     </div>
   </div>
-  <script src="/static/otwo-modern.js?v=7" defer></script>
+  <script src="/static/otwo-modern.js?v=16" defer></script>
 </body>
 </html>

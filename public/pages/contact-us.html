@@ -7,12 +7,289 @@
   <link rel="icon" href="/assets/2024_01_OTWO-Logo-01-150x150.png" sizes="32x32" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/otwo-modern.css?v=34" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/otwo-modern.css?v=48" />
+  <style>
+    /* Contact Us — Compact 2026 Expedition Concierge Studio */
+    .om-ct-hero {
+      position: relative;
+      min-height: 310px;
+      display: flex;
+      align-items: flex-end;
+      padding: 110px 6vw 68px;
+      background-image: url('/assets/dest-hero-alps.jpg');
+      background-size: cover;
+      background-position: center 42%;
+      color: #fff;
+      overflow: hidden;
+    }
+    .om-ct-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14,17,22,0.52) 0%, rgba(14,17,22,0.48) 45%, rgba(14,17,22,0.88) 100%);
+      z-index: 1;
+    }
+    .om-ct-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+    .om-ct-hero-inner .om-eyebrow {
+      color: #5EEAD4;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .om-ct-hero-inner h1 {
+      font-size: clamp(32px, 4.4vw, 48px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+      color: #fff;
+    }
+    .om-ct-hero-inner p {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.86);
+      margin: 0;
+      max-width: 560px;
+    }
+
+    .om-ct-section {
+      background: #F5F1EA;
+      padding: 0 0 80px;
+    }
+    .om-ct-shell {
+      position: relative;
+      z-index: 4;
+      margin-top: -38px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* Left Compact 2-Col Form Card */
+    .om-ct-form-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 34px 36px;
+      border: 1px solid rgba(20,23,26,0.08);
+      box-shadow: 0 20px 48px rgba(20,23,26,0.09);
+    }
+    .om-ct-form-head {
+      margin-bottom: 22px;
+    }
+    .om-ct-form-head span {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0F766E;
+    }
+    .om-ct-form-head h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #14171A;
+      margin: 4px 0 0;
+      letter-spacing: -0.02em;
+    }
+    .om-ct-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .om-ct-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .om-ct-row .om-ct-field {
+      margin-bottom: 0;
+    }
+    .om-ct-field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+      letter-spacing: 0.02em;
+    }
+    .om-ct-field input,
+    .om-ct-field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid rgba(20,23,26,0.15);
+      border-radius: 12px;
+      background: #F9FAFB;
+      font-family: inherit;
+      font-size: 14px;
+      color: #14171A;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      box-sizing: border-box;
+    }
+    .om-ct-field input:focus,
+    .om-ct-field textarea:focus {
+      border-color: #0F766E;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(15,118,110,0.12);
+    }
+    .om-ct-submit {
+      width: 100%;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 999px;
+      background: #14171A;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .om-ct-submit:hover {
+      background: #0F766E;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(15,118,110,0.3);
+    }
+
+    /* Right Dark Concierge Panel (Zero Bullets) */
+    .om-ct-info-card {
+      background: #14171A;
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 34px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      box-shadow: 0 20px 48px rgba(20,23,26,0.22);
+    }
+    .om-ct-info-card h3 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 6px 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .om-ct-info-card .sub {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.74);
+      margin: 0 0 20px;
+    }
+    .om-ct-tiles {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .om-ct-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .om-ct-tile:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(94,234,212,0.35);
+    }
+    .om-ct-tile-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(94,234,212,0.14);
+      color: #5EEAD4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .om-ct-tile small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.58);
+      margin-bottom: 3px;
+    }
+    .om-ct-tile a,
+    .om-ct-tile strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-decoration: none;
+      line-height: 1.45;
+    }
+    .om-ct-tile a:hover { color: #5EEAD4; }
+
+    .om-ct-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 8px;
+    }
+    .om-ct-btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #14171A;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .om-ct-btn-white:hover { background: #0F766E; color: #FFFFFF; transform: translateY(-1px); }
+    .om-ct-btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.16);
+      border: 1px solid rgba(34,197,94,0.45);
+      color: #86EFAC;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .om-ct-btn-wa:hover { background: #16A34A; color: #FFFFFF; transform: translateY(-1px); }
+
+    @media (max-width: 920px) {
+      .om-ct-shell { grid-template-columns: 1fr; margin-top: 24px; }
+      .om-ct-form-card, .om-ct-info-card { padding: 26px 22px; }
+    }
+    @media (max-width: 580px) {
+      .om-ct-row, .om-ct-actions { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <header class="om-header">
-    <a class="om-logo" href="/"><img src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" /></a>
+    <a class="om-logo" href="/"><img src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" /></a>
     <div class="om-right">
       <nav class="om-nav" aria-label="Primary">
         <a href="/">HOME</a>
@@ -39,39 +316,105 @@
     <a href="/booking">GET QUOTE</a>
   </div>
 
-  <section class="om-page-hero" style="background-image:url('/assets/2024_01_adventure-in-the-sierra-nevadas-with-mack-the-adventure-pug.jpg');">
-    <div class="om-page-hero-inner">
-      <span class="om-eyebrow">Get In Touch</span>
+  <!-- Crisp Compact Motorbiking Hero -->
+  <section class="om-ct-hero">
+    <div class="om-ct-hero-inner">
+      <span class="om-eyebrow">Expedition Concierge</span>
       <h1>Contact Us</h1>
-      <p>For queries on places, travel plans, planning an itinerary, biking equipment and more, reach us below.</p>
+      <p>Planning a group ride, solo pass crossing, or international motorbike loop? Connect directly with our Road Captains.</p>
     </div>
   </section>
-  <section class="om-sec">
-    <div class="om-wrap om-form-grid">
-      <div class="om-content-card">
-        <h2>Send an Enquiry</h2>
-        <form id="omContactForm">
-          <div class="om-field"><label>Name</label><input name="name" required placeholder="Your full name" /></div>
-          <div class="om-field"><label>Email</label><input name="email" type="email" required placeholder="you@example.com" /></div>
-          <div class="om-field"><label>Phone / WhatsApp</label><input name="phone" type="tel" placeholder="+91 9876543210" /></div>
-          <div class="om-field"><label>Country</label><input name="country" placeholder="India" /></div>
-          <div class="om-field"><label>Group Size</label><input name="group_size" type="number" min="1" value="1" /></div>
-          <div class="om-field"><label>Message</label><textarea name="message" rows="4" placeholder="Tell us about your ride plan..."></textarea></div>
-          <button type="submit" class="om-btn om-btn-yellow" style="width:100%;">Submit Enquiry</button>
-        </form>
+
+  <section class="om-ct-section">
+    <div class="om-wrap">
+      <div class="om-ct-shell">
+        <!-- Left Compact 2-Column Enquiry Form -->
+        <div class="om-ct-form-card">
+          <div class="om-ct-form-head">
+            <span>Quick Enquiry</span>
+            <h2>Tell Us About Your Ride</h2>
+          </div>
+          <form id="omContactForm">
+            <div class="om-ct-row">
+              <div class="om-ct-field">
+                <label>Full Name</label>
+                <input name="name" required placeholder="Your full name" />
+              </div>
+              <div class="om-ct-field">
+                <label>Email Address</label>
+                <input name="email" type="email" required placeholder="you@example.com" />
+              </div>
+            </div>
+            <div class="om-ct-row">
+              <div class="om-ct-field">
+                <label>Phone / WhatsApp</label>
+                <input name="phone" type="tel" placeholder="+91 9876543210" />
+              </div>
+              <div class="om-ct-field">
+                <label>Country &middot; Group Size</label>
+                <div style="display:grid;grid-template-columns:1.4fr 0.8fr;gap:8px;">
+                  <input name="country" placeholder="India" />
+                  <input name="group_size" type="number" min="1" value="1" title="Group Size" />
+                </div>
+              </div>
+            </div>
+            <div class="om-ct-field">
+              <label>Message / Preferred Route</label>
+              <textarea name="message" rows="3" placeholder="Share your dream destination, preferred month, or bike choice..."></textarea>
+            </div>
+            <button type="submit" class="om-ct-submit">Send Enquiry &rarr;</button>
+          </form>
+        </div>
+
+        <!-- Right Interactive Concierge Desk -->
+        <aside class="om-ct-info-card">
+          <div>
+            <span style="font-size:11.5px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#5EEAD4;">Direct Support</span>
+            <h3>Otwo Basecamp</h3>
+            <p class="sub">Speak directly with riders who have scouted every pass, stay, and backup route firsthand.</p>
+
+            <div class="om-ct-tiles">
+              <div class="om-ct-tile">
+                <div class="om-ct-tile-ico">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <small>Call / Road Captain Desk</small>
+                  <a href="tel:+917598130099">+91 75981 30099</a>
+                  <a href="tel:+917598130022">+91 75981 30022</a>
+                </div>
+              </div>
+
+              <div class="om-ct-tile">
+                <div class="om-ct-tile-ico">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                  <small>Email</small>
+                  <a href="mailto:info@otwoworld.com">info@otwoworld.com</a>
+                  <a href="mailto:otwotours@gmail.com">otwotours@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="om-ct-tile">
+                <div class="om-ct-tile-ico">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <small>Office &amp; Hours</small>
+                  <strong>Tamil Nadu, India</strong>
+                  <span style="font-size:12.5px;color:rgba(255,255,255,0.68);">Mon &ndash; Sun &middot; 9:00 AM &ndash; 8:00 PM IST</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="om-ct-actions">
+            <a href="/booking" class="om-ct-btn-white">Get Quote &rarr;</a>
+            <a href="https://wa.me/917598130099" target="_blank" rel="noopener noreferrer" class="om-ct-btn-wa">WhatsApp Us</a>
+          </div>
+        </aside>
       </div>
-      <aside class="om-sticky-card" style="position:static;">
-        <h3>Contact Details</h3>
-        <p class="sub">Have a story to share or a question about your next ride? Reach out to our team directly.</p>
-        <ul class="om-facts">
-          <li>Address: Tamil Nadu</li>
-          <li><a href="tel:+917598130099">+91 75981 30099</a></li>
-          <li><a href="tel:+917598130022">+91 75981 30022</a></li>
-          <li><a href="mailto:otwotours@gmail.com">otwotours@gmail.com</a></li>
-          <li><a href="mailto:info@otwoworld.com">info@otwoworld.com</a></li>
-        </ul>
-        <a href="/booking" class="om-btn om-btn-yellow" style="width:100%;">Book a Trip &amp; Get Quote</a>
-      </aside>
     </div>
   </section>
 
@@ -90,7 +433,7 @@
   <footer class="om-footer">
     <div class="om-footer-grid">
       <div>
-        <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-300x81.png" alt="Otwo World" />
+        <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" />
         <p>Motorbike Tours and Expeditions customized to your requirements and choices.</p>
         <div class="om-footer-socials">
           <a class="om-social-link yt" href="https://www.youtube.com/watch?v=CKAzacBOcLg" target="_blank" rel="noopener noreferrer" aria-label="Watch Otwo World on YouTube">
@@ -158,12 +501,12 @@
       <div id="omIn" style="display:none;">
         <h3 id="omHi">Welcome!</h3>
         <p id="omSub"></p>
-        <a href="/booking" class="om-btn om-btn-yellow" style="width:100%;margin-bottom:8px;">Book a Trip</a>
+        <a href="/booking" class="om-btn om-btn-yellow" style="width:100%;margin-bottom:8px;">Get Quote</a>
         <a href="/admin" class="om-btn om-btn-dark" style="width:100%;margin-bottom:8px;">Super Admin Panel</a>
         <button type="button" class="om-btn" id="omLogout" style="width:100%;background:#eee;color:#b91c1c;">Logout</button>
       </div>
     </div>
   </div>
-  <script src="/static/otwo-modern.js?v=7" defer></script>
+  <script src="/static/otwo-modern.js?v=16" defer></script>
 </body>
 </html>
