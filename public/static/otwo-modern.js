@@ -229,54 +229,17 @@
     if (document.getElementById("omChatFab")) return;
     if (location.pathname.startsWith("/admin")) return;
 
-    var ridingBikeSvg =
-      '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        /* Subtle Mountain Horizon Silhouette */
-        '<path d="M0 64 L18 44 L34 57 L54 36 L74 54 L96 42 L96 68 L0 68 Z" fill="rgba(94,234,212,0.12)"/>' +
-        /* Infinite Scrolling Road Lines */
-        '<line x1="0" y1="71" x2="96" y2="71" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>' +
-        '<g class="om-moto-road">' +
-          '<line x1="4" y1="75" x2="18" y2="75" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round"/>' +
-          '<line x1="32" y1="75" x2="46" y2="75" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round"/>' +
-          '<line x1="60" y1="75" x2="74" y2="75" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round"/>' +
-          '<line x1="88" y1="75" x2="102" y2="75" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round"/>' +
-          '<line x1="116" y1="75" x2="130" y2="75" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round"/>' +
-        '</g>' +
-        /* Speed Wind Lines */
-        '<line class="om-moto-wind-1" x1="14" y1="30" x2="30" y2="30" stroke="rgba(255,255,255,0.6)" stroke-width="1.6" stroke-linecap="round"/>' +
-        '<line class="om-moto-wind-2" x1="8" y1="44" x2="22" y2="44" stroke="rgba(94,234,212,0.75)" stroke-width="1.6" stroke-linecap="round"/>' +
-        /* Headlight Cone */
-        '<polygon points="72,44 96,36 96,54 72,49" fill="rgba(254,240,138,0.28)"/>' +
-        /* Spinning Rear & Front Wheels */
-        '<g class="om-moto-wheel-l">' +
-          '<circle cx="29" cy="60" r="10" fill="none" stroke="#E2E8F0" stroke-width="3"/>' +
-          '<line x1="29" y1="51" x2="29" y2="69" stroke="#5EEAD4" stroke-width="1.4"/>' +
-          '<line x1="20" y1="60" x2="38" y2="60" stroke="#5EEAD4" stroke-width="1.4"/>' +
-        '</g>' +
-        '<g class="om-moto-wheel-r">' +
-          '<circle cx="71" cy="60" r="10" fill="none" stroke="#E2E8F0" stroke-width="3"/>' +
-          '<line x1="71" y1="51" x2="71" y2="69" stroke="#5EEAD4" stroke-width="1.4"/>' +
-          '<line x1="62" y1="60" x2="80" y2="60" stroke="#5EEAD4" stroke-width="1.4"/>' +
-        '</g>' +
-        /* Bouncing Adventure Motorcycle + Rider */
-        '<g class="om-moto-chassis">' +
-          /* Rear Luggage Box */
-          '<rect x="19" y="42" width="11" height="8" rx="2" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>' +
-          /* Frame & Engine */
-          '<path d="M29 60 L46 58 L59 44 L41 47 Z" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.8" stroke-linejoin="round"/>' +
-          /* Fuel Tank (Expedition Teal Accent) */
-          '<path d="M44 46 C49 40 59 40 64 45 L58 51 L45 50 Z" fill="#14B8A6"/>' +
-          /* Front Fork & Handlebar */
-          '<path d="M61 38 L71 60" stroke="#E2E8F0" stroke-width="2.6" stroke-linecap="round"/>' +
-          '<path d="M59 39 L55 35" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>' +
-          /* Headlight */
-          '<circle cx="70" cy="46" r="3" fill="#FEF08A"/>' +
-          /* Rider Body & Helmet */
-          '<path d="M41 46 L46 33 L56 36" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>' +
-          '<circle cx="48" cy="26" r="5.5" fill="#FFFFFF"/>' +
-          '<path d="M49 24 L54 25 L52 28 L49 27 Z" fill="#0F766E"/>' +
-        '</g>' +
-      '</svg>';
+    var toyLauncherHtml =
+      '<div class="om-toy-stage" aria-hidden="true">' +
+        '<svg class="om-toy-road-ring" viewBox="0 0 120 44">' +
+          '<ellipse cx="60" cy="24" rx="48" ry="14" fill="#1E293B" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>' +
+          '<ellipse class="om-toy-road-dashes" cx="60" cy="24" rx="38" ry="9.5" fill="none" stroke="#FACC15" stroke-width="2.2" stroke-dasharray="9 9" stroke-linecap="round"/>' +
+        '</svg>' +
+        '<span class="om-toy-puff p1"></span>' +
+        '<span class="om-toy-puff p2"></span>' +
+        '<img class="om-toy-rider-img" src="/assets/chatbot-rider-toy.png" alt="Otwo Ride Assistant" />' +
+      '</div>';
+    var toyAvatarHtml = '<img class="om-chat-avatar-img" src="/assets/chatbot-rider-toy.png" alt="Otwo" />';
     var sendSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
 
     var wrap = document.createElement("div");
@@ -284,13 +247,13 @@
       '<div class="om-peek-wrap" id="omPeekWrap">' +
         '<div class="om-peek-bubble" id="omPeekBubble">Need a ride? Ask me!</div>' +
         '<button type="button" class="om-chat-fab" id="omChatFab" aria-label="Open Otwo Ride Assistant">' +
-          ridingBikeSvg +
+          toyLauncherHtml +
         '</button>' +
       '</div>' +
       '<div class="om-chat-win" id="omChatWin" role="dialog" aria-label="Otwo 24x7 Ride Assistant">' +
         '<div class="om-chat-head">' +
           '<div class="om-chat-brand">' +
-            '<div class="om-chat-avatar">' + ridingBikeSvg + '</div>' +
+            '<div class="om-chat-avatar">' + toyAvatarHtml + '</div>' +
             '<div><strong>24&times;7 Ride Assistant</strong><span>Online</span></div>' +
           '</div>' +
           '<button type="button" class="om-chat-close" id="omChatClose" aria-label="Close chat">&times;</button>' +

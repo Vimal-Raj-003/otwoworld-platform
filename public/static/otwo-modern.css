@@ -976,15 +976,15 @@ body.om-immersive-bg .om-footer { position: relative; z-index: 2; }
   .om-pillars-grid, .om-arch-grid, .om-bento-6, .om-steps-3, .om-stats, .om-footer-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- Infinite-Riding Motorcycle Round Chatbot Launcher ---------- */
+/* ---------- 3D Chibi Boy Infinite-Riding Motorbike Toy Chatbot ---------- */
 .om-peek-wrap {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: 16px;
+  bottom: 14px;
   z-index: 9500;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   pointer-events: none;
 }
 .om-peek-bubble {
@@ -1009,60 +1009,95 @@ body.om-immersive-bg .om-footer { position: relative; z-index: 2; }
 .om-chat-fab {
   pointer-events: auto;
   position: relative;
-  width: 66px;
-  height: 66px;
+  width: 96px;
+  height: 102px;
   padding: 0;
-  border-radius: 50%;
-  border: 2px solid rgba(94,234,212,0.62);
-  background: radial-gradient(circle at 30% 25%, #1D3548 0%, #0F1D29 75%, #091219 100%);
+  border: none;
+  background: transparent;
   cursor: pointer;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  overflow: hidden;
-  box-shadow: 0 12px 30px rgba(15,118,110,0.42), 0 0 0 4px rgba(15,118,110,0.16);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  overflow: visible;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .om-chat-fab:hover {
-  transform: translateY(-3px) scale(1.08);
-  border-color: #5EEAD4;
-  box-shadow: 0 16px 36px rgba(15,118,110,0.58), 0 0 0 6px rgba(94,234,212,0.22);
+  transform: translateY(-4px) scale(1.07);
 }
-.om-chat-fab svg {
-  width: 64px;
-  height: 64px;
+.om-toy-stage {
+  position: relative;
+  width: 96px;
+  height: 102px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.om-toy-road-ring {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 36px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.32));
+}
+.om-toy-road-dashes {
+  animation: omToyRoadOrbit 1.1s linear infinite;
+}
+@keyframes omToyRoadOrbit {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -36; }
+}
+.om-toy-rider-img {
+  position: relative;
+  z-index: 2;
+  width: 78px;
+  height: auto;
+  margin-bottom: 10px;
   display: block;
   pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.28));
+  animation: omToyRideLoop 0.72s ease-in-out infinite;
+  transform-origin: 50% 85%;
 }
-.om-chat-avatar svg {
-  width: 24px;
-  height: 24px;
+@keyframes omToyRideLoop {
+  0%   { transform: translate3d(0px, 0px, 0) rotate(-2deg) scale(1); }
+  25%  { transform: translate3d(2px, -3.5px, 0) rotate(1.5deg) scale(1.015); }
+  50%  { transform: translate3d(0px, -1px, 0) rotate(-1.5deg) scale(1); }
+  75%  { transform: translate3d(-2px, -3px, 0) rotate(2deg) scale(1.012); }
+  100% { transform: translate3d(0px, 0px, 0) rotate(-2deg) scale(1); }
+}
+.om-toy-puff {
+  position: absolute;
+  left: 6px;
+  bottom: 24px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 4px -2px 0 -1px rgba(255, 255, 255, 0.78);
+  z-index: 1;
+  pointer-events: none;
+  animation: omToyPuff 1.05s ease-out infinite;
+}
+.om-toy-puff.p2 {
+  width: 8px;
+  height: 8px;
+  left: 11px;
+  bottom: 22px;
+  animation-delay: 0.52s;
+}
+@keyframes omToyPuff {
+  0%   { transform: translate3d(6px, 0px, 0) scale(0.45); opacity: 0.92; }
+  65%  { opacity: 0.65; }
+  100% { transform: translate3d(-18px, -12px, 0) scale(1.35); opacity: 0; }
+}
+.om-chat-avatar-img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
   display: block;
 }
-/* 60fps Infinite Motorcycle Riding Animations */
-@keyframes omWheelSpin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-@keyframes omRoadScroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-28px); }
-}
-@keyframes omBikeBounce {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50%      { transform: translateY(-1.8px) rotate(-1.2deg); }
-}
-@keyframes omWindZip {
-  0%   { transform: translateX(14px); opacity: 0; }
-  35%  { opacity: 0.85; }
-  100% { transform: translateX(-26px); opacity: 0; }
-}
-.om-moto-chassis { animation: omBikeBounce 0.42s ease-in-out infinite; transform-origin: 48px 50px; }
-.om-moto-wheel-l { transform-box: fill-box; transform-origin: center; animation: omWheelSpin 0.48s linear infinite; }
-.om-moto-wheel-r { transform-box: fill-box; transform-origin: center; animation: omWheelSpin 0.48s linear infinite; }
-.om-moto-road    { animation: omRoadScroll 0.42s linear infinite; }
-.om-moto-wind-1  { animation: omWindZip 0.7s linear infinite; }
-.om-moto-wind-2  { animation: omWindZip 0.7s linear infinite 0.35s; }
 
 .om-chat-win {
   position: fixed;
