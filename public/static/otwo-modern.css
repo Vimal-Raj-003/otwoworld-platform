@@ -973,78 +973,93 @@ body.om-immersive-bg .om-footer { position: relative; z-index: 2; }
   .om-pillars-grid, .om-arch-grid, .om-bento-6, .om-steps-3, .om-stats, .om-footer-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- Safarri-Style Compact Corner-Peeking Pikachu Chatbot ---------- */
+/* ---------- Infinite-Riding Motorcycle Round Chatbot Launcher ---------- */
 .om-peek-wrap {
   position: fixed;
-  right: 0;
-  bottom: 0;
+  right: 20px;
+  bottom: 20px;
   z-index: 9500;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
+  gap: 10px;
   pointer-events: none;
 }
 .om-peek-bubble {
   pointer-events: none;
-  margin-right: 2px;
-  margin-bottom: 20px;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 999px;
   background: #132230;
   color: #5EEAD4;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 6px 16px rgba(19,34,48,0.24);
-  border: 1px solid #0F766E;
+  box-shadow: 0 8px 20px rgba(19,34,48,0.28);
+  border: 1px solid rgba(94,234,212,0.45);
   opacity: 0;
   transform: translateX(10px);
   transition: opacity 0.22s ease, transform 0.22s ease;
 }
+.om-peek-wrap:hover .om-peek-bubble {
+  opacity: 1;
+  transform: translateX(0);
+}
 .om-chat-fab {
   pointer-events: auto;
-  background: transparent;
-  border: none;
+  position: relative;
+  width: 66px;
+  height: 66px;
   padding: 0;
-  margin-bottom: -6px;
-  margin-right: -3px;
+  border-radius: 50%;
+  border: 2px solid rgba(94,234,212,0.62);
+  background: radial-gradient(circle at 30% 25%, #1D3548 0%, #0F1D29 75%, #091219 100%);
   cursor: pointer;
-  width: 74px;
-  height: 84px;
   display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  filter: drop-shadow(-4px 4px 10px rgba(19,34,48,0.28));
-  transform-origin: 80% 85%;
-  transform: translateX(30px) translateY(4px) rotate(-7deg);
-  transition: transform 0.28s cubic-bezier(0.34, 1.35, 0.64, 1), filter 0.25s ease;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(15,118,110,0.42), 0 0 0 4px rgba(15,118,110,0.16);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
-.om-peek-wrap.peek .om-chat-fab {
-  transform: translateX(4px) translateY(2px) rotate(-2deg);
+.om-chat-fab:hover {
+  transform: translateY(-3px) scale(1.08);
+  border-color: #5EEAD4;
+  box-shadow: 0 16px 36px rgba(15,118,110,0.58), 0 0 0 6px rgba(94,234,212,0.22);
 }
-.om-peek-wrap:hover .om-chat-fab {
-  transform: translateX(2px) translateY(2px) rotate(0deg) scale(1.05) !important;
-  filter: drop-shadow(-6px 6px 14px rgba(15,118,110,0.34));
-}
-.om-peek-wrap.peek .om-peek-bubble,
-.om-peek-wrap:hover .om-peek-bubble {
-  opacity: 1 !important;
-  transform: translateX(0) !important;
-}
-.om-pika-rig {
-  width: 74px;
-  height: 84px;
-  transform-origin: 80% 85%;
-  transition: transform 0.18s ease-out;
-}
-.om-chat-fab img {
-  width: 74px;
-  height: 84px;
-  object-fit: contain;
-  object-position: bottom right;
+.om-chat-fab svg {
+  width: 64px;
+  height: 64px;
   display: block;
   pointer-events: none;
-  user-select: none;
 }
+.om-chat-avatar svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+/* 60fps Infinite Motorcycle Riding Animations */
+@keyframes omWheelSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes omRoadScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-28px); }
+}
+@keyframes omBikeBounce {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%      { transform: translateY(-1.8px) rotate(-1.2deg); }
+}
+@keyframes omWindZip {
+  0%   { transform: translateX(14px); opacity: 0; }
+  35%  { opacity: 0.85; }
+  100% { transform: translateX(-26px); opacity: 0; }
+}
+.om-moto-chassis { animation: omBikeBounce 0.42s ease-in-out infinite; transform-origin: 48px 50px; }
+.om-moto-wheel-l { transform-box: fill-box; transform-origin: center; animation: omWheelSpin 0.48s linear infinite; }
+.om-moto-wheel-r { transform-box: fill-box; transform-origin: center; animation: omWheelSpin 0.48s linear infinite; }
+.om-moto-road    { animation: omRoadScroll 0.42s linear infinite; }
+.om-moto-wind-1  { animation: omWindZip 0.7s linear infinite; }
+.om-moto-wind-2  { animation: omWindZip 0.7s linear infinite 0.35s; }
 
 .om-chat-win {
   position: fixed;
