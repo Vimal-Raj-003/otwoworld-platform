@@ -230,11 +230,7 @@
     if (location.pathname.startsWith("/admin")) return;
 
     var toyLauncherHtml =
-      '<div class="om-toy-stage" aria-hidden="true">' +
-        '<svg class="om-toy-road-ring" viewBox="0 0 120 44">' +
-          '<ellipse cx="60" cy="24" rx="48" ry="14" fill="#1E293B" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>' +
-          '<ellipse class="om-toy-road-dashes" cx="60" cy="24" rx="38" ry="9.5" fill="none" stroke="#FACC15" stroke-width="2.2" stroke-dasharray="9 9" stroke-linecap="round"/>' +
-        '</svg>' +
+      '<div class="om-toy-stage" id="omToyStage" aria-hidden="true">' +
         '<span class="om-toy-puff p1"></span>' +
         '<span class="om-toy-puff p2"></span>' +
         '<img class="om-toy-rider-img" src="/assets/chatbot-rider-toy.png" alt="Otwo Ride Assistant" />' +
@@ -429,6 +425,85 @@
         handleUserQuery(btn.getAttribute("data-q"));
       });
     });
+
+    /* ---------- 4-Corner Patrol: Ride corner-to-corner, pause 3s at each corner, repeat ---------- */
+    var toyStage = document.getElementById("omToyStage");
+    var cornerIdx = 0; // 0: BR, 1: BL, 2: TL, 3: TR
+    var patrolTimer = null;
+    var rideEndTimer = null;
+    var isHoveringToy = false;
+
+    function getCornerPos(idx) {
+      var padX = 16;
+      var topY = 58;
+      var botY = Math.max(topY + 40, window.innerHeight - 102);
+      var rightX = Math.max(padX + 40, window.innerWidth - 96);
+      if (idx === 0) return { x: rightX, y: botY }; // Bottom-Right
+      if (idx === 1) return { x: padX,   y: botY }; // Bottom-Left
+      if (idx === 2) return { x: padX,   y: topY }; // Top-Left
+      return               { x: rightX, y: topY };  // Top-Right
+    }
+
+    function placeAtCorner(idx, instant) {
+      var pos = getCornerPos(idx);
+      if (instant) {
+        peekWrap.style.transition = "none";
+        peekWrap.style.transform = "translate3d(" + pos.x + "px," + pos.y + "px,0)";
+        void peekWrap.offsetWidth;
+      } else {
+        peekWrap.style.transition = "transform 2.4s cubic-bezier(0.42, 0, 0.22, 1)";
+        peekWrap.style.transform = "translate3d(" + pos.x + "px," + pos.y + "px,0)";
+      }
+      // Keep bubble on the inward side of screen
+      peekWrap.classList.toggle("on-left", idx === 1 || idx === 2);
+    }
+
+    function scheduleNextRide() {
+      clearTimeout(patrolTimer);
+      patrolTimer = setTimeout(function () {
+        if (isHoveringToy || win.classList.contains("open")) {
+          scheduleNextRide();
+          return;
+        }
+        var from = cornerIdx;
+        var to = (cornerIdx + 1) % 4;
+        cornerIdx = to;
+
+        // Orient bike toward travel direction:
+        // 0->1 (Right to Left): flip left
+        // 1->2 (Bottom to Top on Left): face right + slight climb tilt
+        // 2->3 (Left to Right): face right
+        // 3->0 (Top to Bottom on Right): face left + slight descent tilt
+        var flip = (from === 0 && to === 1) || (from === 3 && to === 0);
+        var tilt = (from === 1 && to === 2) ? "-12deg" : ((from === 3 && to === 0) ? "10deg" : "0deg");
+        if (toyStage) {
+          toyStage.style.setProperty("--toy-flip", flip ? "-1" : "1");
+          toyStage.style.setProperty("--toy-tilt", tilt);
+          toyStage.classList.add("riding");
+        }
+        placeAtCorner(to, false);
+
+        clearTimeout(rideEndTimer);
+        rideEndTimer = setTimeout(function () {
+          if (toyStage) {
+            toyStage.classList.remove("riding");
+            toyStage.style.setProperty("--toy-tilt", "0deg");
+            // Park facing inward nicely
+            toyStage.style.setProperty("--toy-flip", (to === 0 || to === 3) ? "-1" : "1");
+          }
+          scheduleNextRide(); // Pause 3 seconds at this corner!
+        }, 2450);
+      }, 3000);
+    }
+
+    fab.addEventListener("mouseenter", function () { isHoveringToy = true; });
+    fab.addEventListener("mouseleave", function () { isHoveringToy = false; });
+    window.addEventListener("resize", function () { placeAtCorner(cornerIdx, true); });
+
+    // Start parked at Bottom-Right facing inward for 3s, then begin 4-corner patrol!
+    if (toyStage) toyStage.style.setProperty("--toy-flip", "-1");
+    placeAtCorner(0, true);
+    scheduleNextRide();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initMotoChatbot);
