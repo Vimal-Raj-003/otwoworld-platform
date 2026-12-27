@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/otwo-modern.css?v=72" />
+  <link rel="stylesheet" href="/static/otwo-modern.css?v=74" />
   <style>
     /* SECTION 1: MOTORBIKE HERO (Full-Bleed Autoplay HD Video — Full Headroom Below 48px Navbar) */
     .om-bike-hero {
@@ -153,18 +153,27 @@
       color: #0F766E;
       gap: 11px;
     }
+    html, body { overflow-x: clip !important; }
+    .om-co-runway {
+      position: relative;
+      height: 340vh;
+      background: #0C1A29;
+    }
     #internationalChapter .om-co-hero {
+      position: sticky;
+      top: 48px;
       margin-top: 0 !important;
-      height: 88vh;
-      min-height: 580px;
-      max-height: 820px;
+      height: calc(100vh - 48px);
+      height: calc(100dvh - 48px);
+      min-height: 540px;
+      max-height: none;
     }
 
-    /* INTERNATIONAL CHAPTER: LUXURY ANIMATED GLOBAL FLIGHT-MAP CANVAS (CLEAN & ZERO PHOTO CLASH) */
+    /* INTERNATIONAL CHAPTER: DEEP TWILIGHT-OCEAN ANIMATED FLIGHT-MAP CANVAS (NO PLAIN WHITE) */
     .om-intl-stage {
       position: relative;
-      background: linear-gradient(180deg, #F3F7FB 0%, #EEF4F9 52%, #F6F5F0 100%);
-      color: #132230;
+      background: linear-gradient(180deg, #0C1A29 0%, #112438 52%, #0D1E2E 100%);
+      color: #FFFFFF;
       overflow: hidden;
     }
     .om-intl-sticky-bg {
@@ -181,22 +190,22 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      opacity: 0.9;
+      opacity: 0.95;
     }
     .om-intl-arc {
       fill: none;
-      stroke: rgba(15, 118, 110, 0.24);
+      stroke: rgba(94, 234, 212, 0.34);
       stroke-width: 1.5;
       stroke-dasharray: 6 7;
       animation: omIntlArcFlow 26s linear infinite;
     }
     .om-intl-arc.a2 {
-      stroke: rgba(14, 116, 144, 0.18);
+      stroke: rgba(56, 189, 248, 0.28);
       animation-duration: 32s;
       animation-direction: reverse;
     }
     .om-intl-arc.a3 {
-      stroke: rgba(15, 118, 110, 0.16);
+      stroke: rgba(94, 234, 212, 0.22);
       animation-duration: 38s;
     }
     @keyframes omIntlArcFlow {
@@ -204,13 +213,13 @@
       to   { stroke-dashoffset: -260; }
     }
     .om-intl-beacon {
-      fill: #0F766E;
-      opacity: 0.35;
+      fill: #5EEAD4;
+      opacity: 0.55;
       animation: omIntlPulse 3.2s ease-in-out infinite;
     }
     @keyframes omIntlPulse {
-      0%, 100% { transform: scale(1); opacity: 0.45; }
-      50%      { transform: scale(1.6); opacity: 0.16; }
+      0%, 100% { transform: scale(1); opacity: 0.65; }
+      50%      { transform: scale(1.7); opacity: 0.2; }
     }
     .om-intl-content-flow {
       position: relative;
@@ -219,67 +228,115 @@
     .om-intl-content-flow > section {
       position: relative;
       background: transparent !important;
+      background-image: none !important;
       border-color: transparent !important;
     }
     .om-intl-stage .om-lux-eyebrow {
-      color: #0F766E !important;
+      color: #5EEAD4 !important;
       letter-spacing: 0.16em;
     }
     .om-intl-stage .om-lux-h2 {
-      color: #132230 !important;
-      text-shadow: none !important;
+      color: #FFFFFF !important;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
     }
     .om-intl-stage .om-lux-h2 .muted-line {
-      color: #64748B !important;
+      color: rgba(255, 255, 255, 0.68) !important;
     }
-    .om-intl-stage .om-btn-yellow {
-      background: #132230 !important;
+    .om-intl-stage .om-grid-text-link {
       color: #FFFFFF !important;
-      box-shadow: 0 8px 20px rgba(19, 34, 48, 0.18);
     }
-    .om-intl-stage .om-btn-yellow:hover {
-      background: #0F766E !important;
-      color: #FFFFFF !important;
+    .om-intl-stage .om-grid-text-link:hover {
+      color: #5EEAD4 !important;
     }
     .om-intl-stage .om-lux-card {
-      border: 1px solid rgba(19, 34, 48, 0.08);
-      box-shadow: 0 12px 28px rgba(19, 34, 48, 0.12);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.3s ease;
     }
     .om-intl-stage .om-lux-card:hover {
-      transform: translateY(-7px) scale(1.014);
-      box-shadow: 0 22px 44px rgba(19, 34, 48, 0.22);
+      transform: translateY(-7px) scale(1.015);
+      border-color: rgba(94, 234, 212, 0.62);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
     }
     .om-intl-stage .om-travel-sec {
       padding-top: 18px !important;
       padding-bottom: 64px !important;
     }
     .om-intl-glass-panel {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(19, 34, 48, 0.08);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-radius: 24px;
       padding: clamp(24px, 3.4vw, 42px);
-      box-shadow: 0 18px 46px rgba(19, 34, 48, 0.08);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.34);
     }
-    .om-intl-stage .om-travel-eyebrow { color: #0F766E !important; }
-    .om-intl-stage .om-travel-title { color: #132230 !important; }
-    .om-intl-stage .om-travel-title em { color: #0F766E !important; }
-    .om-intl-stage .om-travel-sub { color: #475569 !important; }
+    .om-intl-stage .om-travel-eyebrow { color: #5EEAD4 !important; }
+    .om-intl-stage .om-travel-title { color: #FFFFFF !important; }
+    .om-intl-stage .om-travel-title em { color: #5EEAD4 !important; }
+    .om-intl-stage .om-travel-sub { color: rgba(255, 255, 255, 0.8) !important; }
     .om-intl-stage .om-travel-stat {
-      background: #F4F8F7 !important;
-      border: 1px solid #D8EDE8 !important;
+      background: rgba(255, 255, 255, 0.07) !important;
+      border: 1px solid rgba(94, 234, 212, 0.24) !important;
     }
-    .om-intl-stage .om-travel-stat strong { color: #132230 !important; }
-    .om-intl-stage .om-travel-stat span { color: #52606D !important; }
+    .om-intl-stage .om-travel-stat strong { color: #FFFFFF !important; }
+    .om-intl-stage .om-travel-stat span { color: rgba(255, 255, 255, 0.72) !important; }
     .om-intl-stage .om-join-btn {
-      background: #132230 !important;
-      color: #FFFFFF !important;
+      background: #FFFFFF !important;
+      color: #132230 !important;
     }
     .om-intl-stage .om-join-btn:hover {
       background: #0F766E !important;
       color: #FFFFFF !important;
+    }
+
+    /* Home Page Responsive Rules (Tablet & Mobile First-Class UX) */
+    @media (max-width: 960px) {
+      .om-co-runway { height: auto !important; }
+      #internationalChapter .om-co-hero {
+        position: relative !important;
+        top: 0 !important;
+        height: auto !important;
+        min-height: 540px !important;
+        padding: 68px 18px 30px !important;
+      }
+      .om-intl-hero-badge {
+        top: 20px !important;
+        left: 18px !important;
+        font-size: 16px !important;
+      }
+      #internationalChapter .om-co-grid {
+        grid-template-columns: 1fr !important;
+        padding: 0 !important;
+        gap: 22px !important;
+      }
+      #internationalChapter .om-co-queue {
+        display: flex !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        gap: 10px !important;
+        padding-bottom: 6px;
+      }
+      #internationalChapter .om-co-card {
+        flex: 0 0 124px !important;
+        height: 174px !important;
+      }
+    }
+    @media (max-width: 640px) {
+      .om-bike-hero {
+        height: calc(100dvh - 48px);
+        min-height: 500px;
+        align-items: flex-end;
+        padding: 28px 16px 40px;
+      }
+      .om-bike-hero::after {
+        background: linear-gradient(180deg, rgba(10,16,24,0.18) 0%, rgba(10,16,24,0.22) 42%, rgba(10,16,24,0.86) 100%);
+      }
+      .om-bike-hero-inner { max-width: 100%; }
+      .om-bike-hero h1 { font-size: 25px; line-height: 1.18; }
+      .om-hero-btn-solid, .om-hero-btn-ghost { padding: 9px 16px; font-size: 10.5px; }
+      .om-intl-glass-panel { padding: 18px 16px !important; border-radius: 18px !important; }
+      .om-grid-link-row { margin-top: 18px; }
     }
   </style>
 </head>
@@ -317,7 +374,7 @@
   <!-- ====================================================================== -->
   <div id="motorbikeChapter">
     <section class="om-bike-hero">
-      <video id="omHeroBikeVideo" class="om-bike-hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" oncontextmenu="return false" poster="/assets/hero-rider-stand.jpg">
+      <video id="omHeroBikeVideo" class="om-bike-hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" oncontextmenu="return false">
         <source src="/assets/hero-bike-video.mp4" type="video/mp4" />
       </video>
       <div class="om-bike-hero-inner">
@@ -425,6 +482,7 @@
   <!-- SECTION 2 (BELOW): INTERNATIONAL TRIPS — CARDS OPENING HERO + PLACES   -->
   <!-- ====================================================================== -->
   <div id="internationalChapter">
+    <div class="om-co-runway" id="omCoRunway">
     <section class="om-co-hero" id="omCoHero">
       <div class="om-intl-hero-badge">Welcome to International Trips</div>
       <div class="om-co-bg-layer" id="omCoBgLayer"></div>
@@ -446,6 +504,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <div class="om-intl-stage" id="intlAmbientStage">
       <div class="om-intl-sticky-bg" aria-hidden="true">
@@ -470,18 +529,18 @@
           <circle class="om-intl-beacon" cx="1160" cy="112" r="5" style="animation-delay:1.6s;" />
           <circle class="om-intl-beacon" cx="440" cy="532" r="5" style="animation-delay:1.2s;" />
           <circle class="om-intl-beacon" cx="1040" cy="542" r="5" style="animation-delay:2.1s;" />
-          <g fill="#0F766E" opacity="0.65">
-            <path d="M-8,-2 L2,-2 L8,-8 L10,-8 L7,-2 L13,-2 L16,-5 L18,-5 L16,0 L18,5 L16,5 L13,2 L7,2 L10,8 L8,8 L2,2 L-8,2 Z" transform="scale(0.85)">
+          <g fill="#5EEAD4" opacity="0.88">
+            <path d="M-8,-2 L2,-2 L8,-8 L10,-8 L7,-2 L13,-2 L16,-5 L18,-5 L16,0 L18,5 L16,5 L13,2 L7,2 L10,8 L8,8 L2,2 L-8,2 Z" transform="scale(0.88)">
               <animateMotion dur="22s" repeatCount="indefinite" rotate="auto"><mpath href="#intlRoute1" /></animateMotion>
             </path>
           </g>
-          <g fill="#0284C7" opacity="0.52">
-            <path d="M-8,-2 L2,-2 L8,-8 L10,-8 L7,-2 L13,-2 L16,-5 L18,-5 L16,0 L18,5 L16,5 L13,2 L7,2 L10,8 L8,8 L2,2 L-8,2 Z" transform="scale(0.75)">
+          <g fill="#38BDF8" opacity="0.78">
+            <path d="M-8,-2 L2,-2 L8,-8 L10,-8 L7,-2 L13,-2 L16,-5 L18,-5 L16,0 L18,5 L16,5 L13,2 L7,2 L10,8 L8,8 L2,2 L-8,2 Z" transform="scale(0.78)">
               <animateMotion dur="28s" begin="-9s" repeatCount="indefinite" rotate="auto"><mpath href="#intlRoute2" /></animateMotion>
             </path>
           </g>
-          <g fill="#0F766E" opacity="0.45">
-            <path d="M-8,-2 L2,-2 L8,-8 L10,-8 L7,-2 L13,-2 L16,-5 L18,-5 L16,0 L18,5 L16,5 L13,2 L7,2 L10,8 L8,8 L2,2 L-8,2 Z" transform="scale(0.72)">
+          <g fill="#5EEAD4" opacity="0.72">
+            <path d="M-8,-2 L2,-2 L8,-8 L10,-8 L7,-2 L13,-2 L16,-5 L18,-5 L16,0 L18,5 L16,5 L13,2 L7,2 L10,8 L8,8 L2,2 L-8,2 Z" transform="scale(0.74)">
               <animateMotion dur="32s" begin="-14s" repeatCount="indefinite" rotate="auto"><mpath href="#intlRoute3" /></animateMotion>
             </path>
           </g>
@@ -634,12 +693,12 @@
 
       const BIKE_PLACES = [
         { name: 'Himalayas, India', desc: 'High-altitude passes, snowclad cliffs, alpine lakes and the ultimate Himalayan riding thrill.', img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', url: '/mustang-nepal' },
-        { name: 'North East, India', desc: 'Seven Sisters & Sikkim — misty valleys, rocky trails, roaring waterfalls and vibrant cultures.', img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', url: '/cherrapunji-meghalaya' },
-        { name: 'Rajasthan, India', desc: 'Land of Kings — royal forts, golden desert highways, heritage towns and glowing sunsets.', img: '/assets/2024_12_IMG20231102114358-scaled.jpg', url: '/static/expedition.html?place=rajasthan' },
-        { name: 'Western Ghats, India', desc: 'Lush biodiversity trails, misty hairpin bends, coffee estates and hidden emerald waterfalls.', img: '/assets/dest-hero-valley.jpg', url: '/sakleshpur-karnataka' },
-        { name: 'Kashmir, India', desc: 'Snow-peaked valleys, turquoise alpine lakes and unforgettable northern Himalayan riding roads.', img: '/assets/dest-hero-ladakh.jpg', url: '/static/expedition.html?place=kashmir' },
-        { name: 'Darjeeling, West Bengal', desc: 'Sunrise views of Kanchenjunga, rolling tea estates, hill monasteries and curving roads.', img: '/assets/dest-hero-alps.jpg', url: '/darjeeling-west-bengal' },
-        { name: 'Kaho, Arunachal Pradesh', desc: 'India’s first sunrise village near the border with pine valleys and suspension bridges.', img: '/assets/2024_04_walong-market-sudipta-sagar-kalita-scaled-1.jpg', url: '/kaho-arunachal-pradesh' },
+        { name: 'North East, India', desc: 'Seven Sisters & Sikkim — misty valleys, rocky trails, roaring waterfalls and vibrant cultures.', img: '/assets/bike-northeast.jpg', url: '/cherrapunji-meghalaya' },
+        { name: 'Rajasthan, India', desc: 'Land of Kings — royal forts, golden desert highways, heritage towns and glowing sunsets.', img: '/assets/bike-rajasthan.jpg', url: '/static/expedition.html?place=rajasthan' },
+        { name: 'Western Ghats, India', desc: 'Lush biodiversity trails, misty hairpin bends, coffee estates and hidden emerald waterfalls.', img: '/assets/bike-westernghats.jpg', url: '/sakleshpur-karnataka' },
+        { name: 'Kashmir, India', desc: 'Snow-peaked valleys, turquoise alpine lakes and unforgettable northern Himalayan riding roads.', img: '/assets/bike-kashmir.jpg', url: '/static/expedition.html?place=kashmir' },
+        { name: 'Darjeeling, West Bengal', desc: 'Sunrise views of Kanchenjunga, rolling tea estates, hill monasteries and curving roads.', img: '/assets/bike-darjeeling.jpg', url: '/darjeeling-west-bengal' },
+        { name: 'Kaho, Arunachal Pradesh', desc: 'India’s first sunrise village near the border with pine valleys and suspension bridges.', img: '/assets/bike-kaho.jpg', url: '/kaho-arunachal-pradesh' },
         { name: 'Masinagudi, Tamil Nadu', desc: 'Nilgiri biosphere trails, 36 hairpin bends, lush wildlife forests and misty hilltops.', img: '/assets/2024_04_MASINAGUDI.jpg', url: '/masinagudi-tamil-nadu' }
       ];
       const bikeGrid = document.getElementById('bikeDestGrid');
@@ -672,12 +731,13 @@
         intlGrid.appendChild(a);
       });
 
+      const coRunway = document.getElementById('omCoRunway');
       const coHero = document.getElementById('omCoHero');
       const coBg = document.getElementById('omCoBgLayer');
       const coLeft = document.getElementById('omCoLeft');
       const coQueue = document.getElementById('omCoQueue');
-      let coCur = 0, coTimer = null;
-      const CO_MS = 5200;
+      const SCROLL_STOP_COUNT = 5; // Paris, Malaysia, Switzerland, Dubai, Bali on scroll
+      let coCur = 0;
 
       const coImgs = INTL_SLIDES.map((s, i) => {
         const im = document.createElement('img');
@@ -710,8 +770,8 @@
       }
 
       function coGo(nextIdx, cardEl) {
-        clearTimeout(coTimer);
         nextIdx = (nextIdx + INTL_SLIDES.length) % INTL_SLIDES.length;
+        if (nextIdx === coCur) return;
         if (cardEl && coHero) {
           const hR = coHero.getBoundingClientRect();
           const cR = cardEl.getBoundingClientRect();
@@ -730,21 +790,38 @@
               exp.style.width = hR.width + 'px'; exp.style.height = hR.height + 'px';
               exp.style.borderRadius = '0px';
             });
-            setTimeout(() => { exp.style.opacity = '0'; }, 640);
-            setTimeout(() => exp.remove(), 1000);
+            setTimeout(() => { exp.style.opacity = '0'; }, 540);
+            setTimeout(() => exp.remove(), 900);
           }
         }
         coCur = nextIdx;
         coLeft.classList.add('switching');
-        setTimeout(() => { coSetText(coCur); coLeft.classList.remove('switching'); }, 220);
+        setTimeout(() => { coSetText(coCur); coLeft.classList.remove('switching'); }, 180);
         coImgs.forEach((im, i) => im.classList.toggle('active', i === coCur));
         coRenderQueue();
-        coTimer = setTimeout(() => coGo(coCur + 1, coQueue.querySelector('.om-co-card')), CO_MS);
       }
+
+      // Scroll-Driven International Hero (NO auto-change — changes ONLY when user scrolls or clicks a card!)
+      let coScrollRaf = false;
+      function onCoScroll() {
+        coScrollRaf = false;
+        if (!coRunway) return;
+        const rect = coRunway.getBoundingClientRect();
+        const scrollable = Math.max(1, rect.height - (window.innerHeight - 48));
+        if (rect.top > 48 || rect.bottom < 0) return;
+        const progress = Math.max(0, Math.min(0.9999, (48 - rect.top) / scrollable));
+        const targetIdx = Math.min(SCROLL_STOP_COUNT - 1, Math.floor(progress * SCROLL_STOP_COUNT));
+        if (targetIdx !== coCur) {
+          const matchingCard = targetIdx > coCur ? coQueue.querySelector('.om-co-card') : null;
+          coGo(targetIdx, matchingCard);
+        }
+      }
+      window.addEventListener('scroll', () => {
+        if (!coScrollRaf) { coScrollRaf = true; requestAnimationFrame(onCoScroll); }
+      }, { passive: true });
 
       coSetText(0);
       coRenderQueue();
-      coTimer = setTimeout(() => coGo(1, coQueue.querySelector('.om-co-card')), CO_MS);
     })();
   </script>
   <script src="/static/otwo-modern.js?v=25" defer></script>

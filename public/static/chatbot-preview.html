@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Otwo World — Professional AI Travel Concierge Preview</title>
+  <link rel="icon" href="/assets/2024_01_OTWO-Logo-01-150x150.png" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 15%, #162B3E 0%, #0C1824 55%, #08111A 100%);
+      color: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px clamp(20px, 5vw, 72px);
+      overflow-x: hidden;
+    }
+
+    /* Preview Showcase Left Info */
+    .pv-info { max-width: 520px; }
+    .pv-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(94, 234, 212, 0.12); border: 1px solid rgba(94, 234, 212, 0.3);
+      color: #5EEAD4; font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .pv-info h1 { margin: 0 0 12px; font-size: clamp(26px, 3vw, 38px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    .pv-info h1 em { font-style: normal; color: #5EEAD4; }
+    .pv-info p { margin: 0 0 22px; font-size: 14.5px; line-height: 1.65; color: rgba(255,255,255,0.74); }
+    .pv-features { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 10px; }
+    .pv-features li {
+      display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      padding: 10px 14px; border-radius: 12px;
+    }
+    .pv-features li span {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(15,118,110,0.28); color: #5EEAD4;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;
+    }
+    .pv-hint { font-size: 12px; color: #5EEAD4; font-weight: 700; }
+
+    /* =========================================================================
+       OTWO PRO TRAVEL CONCIERGE CHATBOT WIDGET (EXECUTIVE 2026 DESIGN)
+       ========================================================================= */
+    .oc-launcher-wrap {
+      position: fixed;
+      right: 22px;
+      bottom: 20px;
+      z-index: 9500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .oc-greeting-pill {
+      background: #FFFFFF;
+      color: #132230;
+      padding: 9px 14px;
+      border-radius: 14px 14px 4px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+      border: 1px solid rgba(19,34,48,0.08);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .oc-greeting-pill:hover { transform: translateY(-2px); }
+    .oc-greeting-pill.hidden { opacity: 0; pointer-events: none; transform: translateX(10px); }
+    .oc-greeting-close {
+      background: none; border: none; color: #94A3B8; font-size: 14px; cursor: pointer; padding: 0 2px; line-height: 1;
+    }
+    .oc-fab {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid rgba(94, 234, 212, 0.72);
+      background: linear-gradient(145deg, #132230 0%, #0F766E 100%);
+      box-shadow: 0 14px 34px rgba(15, 118, 110, 0.48), 0 0 0 4px rgba(94, 234, 212, 0.14);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .oc-fab:hover {
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 18px 40px rgba(15, 118, 110, 0.6), 0 0 0 6px rgba(94, 234, 212, 0.22);
+    }
+    .oc-fab img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+    .oc-online-dot {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #22C55E;
+      border: 2.5px solid #0F1C28;
+      box-shadow: 0 0 10px #22C55E;
+    }
+
+    /* Main Chat Window */
+    .oc-window {
+      position: fixed;
+      right: 22px;
+      bottom: 96px;
+      z-index: 9501;
+      width: min(380px, calc(100vw - 24px));
+      height: min(560px, calc(100vh - 120px));
+      background: #FFFFFF;
+      border-radius: 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .oc-window.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Header */
+    .oc-head {
+      background: linear-gradient(135deg, #0F1C28 0%, #123647 58%, #0F766E 100%);
+      color: #FFFFFF;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .oc-head-brand { display: flex; align-items: center; gap: 11px; }
+    .oc-head-avatar {
+      position: relative;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      border: 1.5px solid rgba(94, 234, 212, 0.55);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .oc-head-avatar img { width: 32px; height: 32px; object-fit: contain; }
+    .oc-head-avatar::after {
+      content: ""; position: absolute; bottom: 0; right: 0;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #22C55E; border: 2px solid #0F1C28;
+    }
+    .oc-head-title strong { display: block; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+    .oc-head-title span { display: block; font-size: 11px; color: #A7F3D0; font-weight: 600; }
+    .oc-head-actions { display: flex; align-items: center; gap: 6px; }
+    .oc-icon-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: none;
+      background: rgba(255,255,255,0.12); color: #FFFFFF;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 15px; transition: background 0.18s;
+    }
+    .oc-icon-btn:hover { background: rgba(255,255,255,0.24); }
+
+    /* Messages Body */
+    .oc-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px;
+      background: #F4F7FA;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      scroll-behavior: smooth;
+    }
+    .oc-body::-webkit-scrollbar { width: 5px; }
+    .oc-body::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+
+    .oc-msg-row { display: flex; flex-direction: column; max-width: 88%; animation: ocPop 0.24s ease; }
+    .oc-msg-row.bot { align-self: flex-start; }
+    .oc-msg-row.user { align-self: flex-end; }
+    @keyframes ocPop {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .oc-bubble {
+      padding: 10px 13px;
+      border-radius: 16px;
+      font-size: 12.8px;
+      line-height: 1.5;
+      color: #132230;
+    }
+    .oc-msg-row.bot .oc-bubble {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .oc-msg-row.user .oc-bubble {
+      background: linear-gradient(135deg, #132230 0%, #0F766E 100%);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+    }
+    .oc-time { font-size: 10px; color: #94A3B8; margin-top: 3px; padding: 0 4px; }
+    .oc-msg-row.user .oc-time { text-align: right; }
+
+    /* Typing Indicator */
+    .oc-typing {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 10px 14px; background: #FFFFFF; border: 1px solid #E2E8F0;
+      border-radius: 16px 16px 16px 4px; width: fit-content;
+    }
+    .oc-typing span {
+      width: 6px; height: 6px; border-radius: 50%; background: #0F766E;
+      animation: ocBounce 1.1s infinite ease-in-out;
+    }
+    .oc-typing span:nth-child(2) { animation-delay: 0.16s; }
+    .oc-typing span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes ocBounce {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* Interactive Mini Photo Carousel Inside Chat */
+    .oc-cards-rail {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 4px 2px 6px;
+      margin-top: 6px;
+      max-width: 100%;
+    }
+    .oc-cards-rail::-webkit-scrollbar { height: 4px; }
+    .oc-cards-rail::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+    .oc-mini-card {
+      flex: 0 0 176px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .oc-mini-card img { width: 100%; height: 92px; object-fit: cover; display: block; }
+    .oc-mini-card-b { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .oc-mini-card-b strong { font-size: 12px; color: #132230; }
+    .oc-mini-card-b span { font-size: 10.5px; color: #64748B; line-height: 1.35; }
+    .oc-mini-card-acts { display: flex; gap: 5px; margin-top: 6px; }
+    .oc-mini-btn {
+      flex: 1; text-align: center; padding: 5px 6px; border-radius: 7px;
+      font-size: 10px; font-weight: 800; text-decoration: none; cursor: pointer; border: none;
+      font-family: inherit;
+    }
+    .oc-mini-btn.pri { background: #0F766E; color: #FFFFFF; }
+    .oc-mini-btn.sec { background: #EEF2F6; color: #132230; }
+
+    /* Inline Quick Choice Buttons Inside Chat */
+    .oc-inline-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .oc-opt-btn {
+      padding: 6px 11px; border-radius: 999px;
+      border: 1.5px solid #0F766E; background: #F0FDFA; color: #0F766E;
+      font-size: 11.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+      transition: all 0.18s;
+    }
+    .oc-opt-btn:hover { background: #0F766E; color: #FFFFFF; }
+
+    /* Inline Mini Quote Form Inside Chat */
+    .oc-inline-form {
+      margin-top: 8px; display: grid; gap: 7px;
+      background: #F8FAFC; border: 1px solid #DCE7F0; border-radius: 12px; padding: 10px;
+    }
+    .oc-inline-form input {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1.5px solid #CBD5E1;
+      font-size: 12px; font-family: inherit; color: #132230; background: #FFFFFF;
+    }
+    .oc-inline-form input:focus { outline: none; border-color: #0F766E; }
+    .oc-inline-form button {
+      padding: 9px 12px; border-radius: 8px; border: none;
+      background: linear-gradient(135deg, #132230 0%, #0F766E 100%);
+      color: #FFFFFF; font-size: 11.5px; font-weight: 800; font-family: inherit; cursor: pointer;
+    }
+
+    /* Quick Action Bar Above Input */
+    .oc-quick-bar {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #FFFFFF;
+      border-top: 1px solid #EEF2F6;
+      overflow-x: auto;
+    }
+    .oc-quick-bar::-webkit-scrollbar { display: none; }
+    .oc-chip {
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #D8E3EC;
+      background: #F8FAFC;
+      color: #132230;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .oc-chip:hover { background: #0F766E; color: #FFFFFF; border-color: #0F766E; }
+
+    /* Input Footer */
+    .oc-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border-top: 1px solid #E2E8F0;
+    }
+    .oc-form input {
+      flex: 1;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #DCE5EE;
+      background: #F8FAFC;
+      font-size: 12.5px;
+      font-family: inherit;
+      color: #132230;
+      outline: none;
+    }
+    .oc-form input:focus { border-color: #0F766E; background: #FFFFFF; }
+    .oc-send {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, #132230 0%, #0F766E 100%);
+      color: #FFFFFF; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: transform 0.18s;
+    }
+    .oc-send:hover { transform: scale(1.06); }
+    .oc-powered {
+      text-align: center; font-size: 10px; color: #94A3B8; padding: 0 0 7px; background: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="pv-info">
+    <div class="pv-badge">&#9679; Live Interactive Preview</div>
+    <h1>Otwo World <em>Pro Travel Concierge</em></h1>
+    <p>A clean, executive-grade AI Travel Concierge built specifically for Otwo World — test the live conversation, destination photo carousels, and built-in BillionMail email quotation flow right here before we add it to the main website.</p>
+    <ul class="pv-features">
+      <li><span>1</span><strong>Interactive Destination Carousels:</strong> Visual trip cards for both India Bike Expeditions &amp; International Holidays inside the chat.</li>
+      <li><span>2</span><strong>Built-In Email Quote Flow:</strong> Guided step-by-step quote builder connected live to <code>/api/quotes</code> + BillionMail (zero prices leaked on screen).</li>
+      <li><span>3</span><strong>Smart Natural Answers + Typing Indicator:</strong> Instant replies for Bike Fleet, Safety &amp; Backup Van, Solo/Women Groups, Visas &amp; WhatsApp handoff.</li>
+      <li><span>4</span><strong>Polished Concierge Medallion Launcher:</strong> Crisp circular teal-slate badge with your 3D Bike Rider + live online dot &amp; greeting pill.</li>
+    </ul>
+    <div class="pv-hint">&#8594; Try clicking "Bike Expeditions", "International Trips", or "Get Email Quote" in the chat window on the right!</div>
+  </div>
+
+  <!-- CHATBOT WIDGET -->
+  <div class="oc-launcher-wrap">
+    <div class="oc-greeting-pill" id="ocGreet">
+      <span>Plan your ride or holiday?</span>
+      <button type="button" class="oc-greeting-close" id="ocGreetClose" aria-label="Dismiss">&times;</button>
+    </div>
+    <button type="button" class="oc-fab" id="ocFab" aria-label="Open Otwo Travel Concierge">
+      <img src="/assets/chatbot-rider-toy.png?v=2" alt="Otwo Concierge" />
+      <span class="oc-online-dot"></span>
+    </button>
+  </div>
+
+  <div class="oc-window open" id="ocWin" role="dialog" aria-label="Otwo World Travel Concierge">
+    <div class="oc-head">
+      <div class="oc-head-brand">
+        <div class="oc-head-avatar">
+          <img src="/assets/chatbot-rider-toy.png?v=2" alt="Otwo" />
+        </div>
+        <div class="oc-head-title">
+          <strong>Otwo Travel Concierge</strong>
+          <span>Online &middot; Instant Replies</span>
+        </div>
+      </div>
+      <div class="oc-head-actions">
+        <button type="button" class="oc-icon-btn" id="ocReset" title="Restart Chat">&#8635;</button>
+        <button type="button" class="oc-icon-btn" id="ocClose" title="Minimize">&times;</button>
+      </div>
+    </div>
+
+    <div class="oc-body" id="ocBody"></div>
+
+    <div class="oc-quick-bar" id="ocQuickBar">
+      <button type="button" class="oc-chip" data-act="bikes">Bike Expeditions</button>
+      <button type="button" class="oc-chip" data-act="intl">International Trips</button>
+      <button type="button" class="oc-chip" data-act="quote">Get Email Quote</button>
+      <button type="button" class="oc-chip" data-act="fleet">Bike Fleet</button>
+      <button type="button" class="oc-chip" data-act="safety">Safety &amp; Backup</button>
+    </div>
+
+    <form class="oc-form" id="ocForm">
+      <input type="text" id="ocInput" placeholder="Ask about Ladakh, Paris, bikes, quotes..." autocomplete="off" />
+      <button type="submit" class="oc-send" aria-label="Send">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+    <div class="oc-powered">Otwo World &middot; Motorbike Expeditions &amp; International Holidays</div>
+  </div>
+
+  <script>
+    (function () {
+      const body = document.getElementById('ocBody');
+      const win = document.getElementById('ocWin');
+      const fab = document.getElementById('ocFab');
+      const greet = document.getElementById('ocGreet');
+      const input = document.getElementById('ocInput');
+
+      const BIKE_CARDS = [
+        { title: 'Himalayas & Mustang', sub: 'High-altitude passes & snow peaks', img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', slug: 'mustang-nepal', url: '/mustang-nepal' },
+        { title: 'Rajasthan Desert', sub: 'Royal forts & golden highways', img: '/assets/bike-rajasthan.jpg', slug: 'rajasthan', url: '/static/expedition.html?place=rajasthan' },
+        { title: 'Kashmir Valleys', sub: 'Dal Lake & turquoise alpine roads', img: '/assets/bike-kashmir.jpg', slug: 'kashmir', url: '/static/expedition.html?place=kashmir' },
+        { title: 'Western Ghats', sub: 'Misty hairpin bends & waterfalls', img: '/assets/bike-westernghats.jpg', slug: 'sakleshpur-karnataka', url: '/sakleshpur-karnataka' }
+      ];
+      const INTL_CARDS = [
+        { title: 'Paris, France', sub: 'Eiffel Tower, Seine & Louvre', img: '/assets/intl-paris.jpg', slug: 'paris-france', url: '/static/expedition.html?place=paris-france' },
+        { title: 'Switzerland Alps', sub: 'Scenic trains & Matterhorn', img: '/assets/intl-swiss.jpg', slug: 'switzerland-alps', url: '/static/expedition.html?place=switzerland-alps' },
+        { title: 'Dubai Luxury', sub: 'Burj Khalifa & desert safaris', img: '/assets/intl-dubai.jpg', slug: 'dubai-uae', url: '/booking?trip=dubai-uae' },
+        { title: 'Bali Island', sub: 'Ubud terraces & ocean temples', img: '/assets/intl-bali.jpg', slug: 'bali-indonesia', url: '/booking?trip=bali-indonesia' }
+      ];
+
+      let quoteState = null;
+
+      function nowTime() {
+        return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      }
+      function scrollDown() {
+        requestAnimationFrame(() => { body.scrollTop = body.scrollHeight; });
+      }
+
+      function addUserMsg(text) {
+        const row = document.createElement('div');
+        row.className = 'oc-msg-row user';
+        row.innerHTML = `<div class="oc-bubble"></div><div class="oc-time">${nowTime()}</div>`;
+        row.querySelector('.oc-bubble').textContent = text;
+        body.appendChild(row);
+        scrollDown();
+      }
+
+      function showTyping(cb) {
+        const t = document.createElement('div');
+        t.className = 'oc-msg-row bot';
+        t.innerHTML = '<div class="oc-typing"><span></span><span></span><span></span></div>';
+        body.appendChild(t);
+        scrollDown();
+        setTimeout(() => { t.remove(); cb(); }, 380);
+      }
+
+      function addBotMsg(htmlText, extraNode) {
+        const row = document.createElement('div');
+        row.className = 'oc-msg-row bot';
+        row.innerHTML = `<div class="oc-bubble">${htmlText}</div><div class="oc-time">${nowTime()}</div>`;
+        if (extraNode) row.querySelector('.oc-bubble').appendChild(extraNode);
+        body.appendChild(row);
+        scrollDown();
+      }
+
+      function buildCardRail(cards) {
+        const rail = document.createElement('div');
+        rail.className = 'oc-cards-rail';
+        cards.forEach(c => {
+          const el = document.createElement('div');
+          el.className = 'oc-mini-card';
+          el.innerHTML =
+            `<img src="${c.img}" alt="${c.title}" />` +
+            `<div class="oc-mini-card-b">` +
+              `<strong>${c.title}</strong>` +
+              `<span>${c.sub}</span>` +
+              `<div class="oc-mini-card-acts">` +
+                `<a class="oc-mini-btn sec" href="${c.url}" target="_blank">View</a>` +
+                `<button type="button" class="oc-mini-btn pri" data-qslug="${c.slug}" data-qtitle="${c.title}">Get Quote</button>` +
+              `</div>` +
+            `</div>`;
+          el.querySelector('[data-qslug]').onclick = () => startQuoteFlow(c.slug, c.title);
+          rail.appendChild(el);
+        });
+        return rail;
+      }
+
+      function buildChoiceBtns(options, onSelect) {
+        const wrap = document.createElement('div');
+        wrap.className = 'oc-inline-opts';
+        options.forEach(opt => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'oc-opt-btn';
+          b.textContent = opt.label;
+          b.onclick = () => {
+            wrap.querySelectorAll('button').forEach(x => x.disabled = true);
+            onSelect(opt);
+          };
+          wrap.appendChild(b);
+        });
+        return wrap;
+      }
+
+      function startQuoteFlow(presetSlug, presetTitle) {
+        quoteState = { slug: presetSlug || '', title: presetTitle || '', days: 6, riders: 2 };
+        if (!presetSlug) {
+          showTyping(() => {
+            addBotMsg(
+              'I can email you an <strong>official itemized Otwo World quotation</strong> in 30 seconds! Which trip would you like a quote for?',
+              buildChoiceBtns([
+                { label: 'Mustang, Nepal', slug: 'mustang-nepal' },
+                { label: 'Sakleshpur, Karnataka', slug: 'sakleshpur-karnataka' },
+                { label: 'Cherrapunji, Meghalaya', slug: 'cherrapunji-meghalaya' },
+                { label: 'Darjeeling, WB', slug: 'darjeeling-west-bengal' },
+                { label: 'Paris / Switzerland / Dubai', slug: 'paris-france' }
+              ], (opt) => {
+                addUserMsg(opt.label);
+                quoteState.slug = opt.slug;
+                quoteState.title = opt.label;
+                askDurationAndRiders();
+              })
+            );
+          });
+        } else {
+          askDurationAndRiders();
+        }
+      }
+
+      function askDurationAndRiders() {
+        showTyping(() => {
+          addBotMsg(
+            `Great choice — <strong>${quoteState.title}</strong>! How many days are you planning?`,
+            buildChoiceBtns([
+              { label: '3–4 Days', days: 4 },
+              { label: '5–6 Days', days: 6 },
+              { label: '7–9 Days', days: 8 },
+              { label: '10+ Days', days: 10 }
+            ], (opt) => {
+              addUserMsg(opt.label);
+              quoteState.days = opt.days;
+              askContactForm();
+            })
+          );
+        });
+      }
+
+      function askContactForm() {
+        showTyping(() => {
+          const form = document.createElement('form');
+          form.className = 'oc-inline-form';
+          form.innerHTML =
+            '<input type="text" name="name" placeholder="Your Full Name *" required />' +
+            '<input type="email" name="email" placeholder="Your Email Address *" required />' +
+            '<input type="tel" name="phone" placeholder="WhatsApp Number *" required />' +
+            '<button type="submit">Email My Official Quotation &rarr;</button>';
+          form.onsubmit = async (e) => {
+            e.preventDefault();
+            const fd = new FormData(form);
+            const btn = form.querySelector('button');
+            btn.disabled = true;
+            btn.textContent = 'Sending to your email...';
+            try {
+              const r = await fetch('/api/quotes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  trip_slug: quoteState.slug,
+                  customer_name: fd.get('name'),
+                  email: fd.get('email'),
+                  phone: fd.get('phone'),
+                  departure_city: 'Chennai (MAA)',
+                  days: quoteState.days,
+                  riders: quoteState.riders,
+                  bike_option: 'himalayan',
+                  stay_option: 'sharing',
+                  pace: 'Balanced Explorer',
+                  notes: 'Requested via Otwo Pro Travel Concierge'
+                })
+              });
+              const j = await r.json();
+              if (j.ok) {
+                form.remove();
+                addBotMsg(
+                  `&#9989; <strong>Quotation Sent!</strong><br/>Ref: <strong>${j.quoteRef}</strong><br/>We've emailed your complete itemized quotation for <strong>${j.tripTitle}</strong> directly to <strong>${j.recipientEmail}</strong>. Please check your Inbox or Spam folder!`
+                );
+              } else {
+                btn.disabled = false;
+                btn.textContent = 'Email My Official Quotation →';
+                addBotMsg(j.error || 'Please enter a valid email address.');
+              }
+            } catch (_) {
+              btn.disabled = false;
+              btn.textContent = 'Email My Official Quotation →';
+              addBotMsg('Network issue — please try again or use our <a href="/booking" style="color:#0F766E;font-weight:700;">Quote Studio</a>.');
+            }
+          };
+          addBotMsg(
+            `Awesome! Enter your details below and I'll send the official <strong>${quoteState.title} (${quoteState.days} Days)</strong> quotation straight to your email:`,
+            form
+          );
+        });
+      }
+
+      function handleAction(act) {
+        if (act === 'bikes') {
+          addUserMsg('Show India Bike Expeditions');
+          showTyping(() => addBotMsg('Here are our top scouted <strong>India &amp; Himalayan Bike Expeditions</strong>:', buildCardRail(BIKE_CARDS)));
+        } else if (act === 'intl') {
+          addUserMsg('Show International Trips');
+          showTyping(() => addBotMsg('Explore our curated <strong>International Holidays</strong> (visa, 4&#9733;/5&#9733; stays &amp; sightseeing included):', buildCardRail(INTL_CARDS)));
+        } else if (act === 'quote') {
+          addUserMsg('I want an official quote on email');
+          startQuoteFlow();
+        } else if (act === 'fleet') {
+          addUserMsg('Which motorcycles do you provide?');
+          showTyping(() => addBotMsg('You can ride our 42-point inspected fleet — <strong>RE Himalayan 450</strong>, <strong>BMW G 310 GS</strong>, or <strong>RE Classic 350</strong> — or bring your own motorcycle!', buildChoiceBtns([{ label: 'Get Quote with Bike', act: 'quote' }], () => startQuoteFlow())));
+        } else if (act === 'safety') {
+          addUserMsg('Tell me about safety & backup support');
+          showTyping(() => addBotMsg('Every expedition includes a veteran <strong>Road Captain</strong>, dedicated <strong>Backup Luggage &amp; Sweep Van</strong>, trained <strong>Mechanic</strong>, spare parts, oxygen cylinders &amp; medical kit. Solo, Women-Only &amp; Family groups welcome!'));
+        }
+      }
+
+      function handleFreeText(q) {
+        const s = q.toLowerCase();
+        if (/(paris|swiss|dubai|bali|malaysia|thailand|spain|international|abroad|holiday)/.test(s)) {
+          showTyping(() => addBotMsg('Here are our most popular <strong>International Holidays</strong>:', buildCardRail(INTL_CARDS)));
+        } else if (/(ladakh|himalaya|mustang|nepal|kashmir|rajasthan|sakleshpur|cherrapunji|darjeeling|bike|ride|circuit)/.test(s)) {
+          showTyping(() => addBotMsg('Check out our signature <strong>Motorbike Expeditions</strong>:', buildCardRail(BIKE_CARDS)));
+        } else if (/(quote|price|cost|rate|budget|book|email|mail)/.test(s)) {
+          startQuoteFlow();
+        } else if (/(fleet|himalayan|bmw|classic|royal enfield|rent)/.test(s)) {
+          showTyping(() => addBotMsg('Our fleet includes <strong>Royal Enfield Himalayan 450</strong>, <strong>BMW G 310 GS</strong>, and <strong>RE Classic 350</strong> — or bring your own bike.'));
+        } else if (/(safe|backup|mechanic|women|solo|family|support)/.test(s)) {
+          showTyping(() => addBotMsg('All rides are 100% supported with a <strong>Road Captain, Backup Van, Mechanic, Spare Parts &amp; Medical/Oxygen Kit</strong>.'));
+        } else if (/(whatsapp|call|phone|contact|talk|human)/.test(s)) {
+          showTyping(() => addBotMsg('You can reach our Road Captain Desk directly on WhatsApp at <strong>+91 75981 30099</strong> or <a href="https://wa.me/917598130099" target="_blank" style="color:#0F766E;font-weight:800;">Open WhatsApp &rarr;</a>'));
+        } else {
+          showTyping(() => addBotMsg(
+            'I can help you explore <strong>India Bike Expeditions</strong>, <strong>International Holidays</strong>, or email you an <strong>instant custom quotation</strong>. What would you like to do?',
+            buildChoiceBtns([
+              { label: 'Bike Expeditions', act: 'bikes' },
+              { label: 'International Trips', act: 'intl' },
+              { label: 'Get Email Quote', act: 'quote' }
+            ], (o) => handleAction(o.act))
+          ));
+        }
+      }
+
+      function initChat() {
+        body.innerHTML = '';
+        quoteState = null;
+        addBotMsg(
+          'Welcome to <strong>Otwo World</strong>! &#127949;&#65039;&#9992;&#65039;<br/>I’m your 24&times;7 Travel Concierge. How can I help you plan your next adventure?',
+          buildChoiceBtns([
+            { label: 'Explore Bike Rides', act: 'bikes' },
+            { label: 'International Trips', act: 'intl' },
+            { label: 'Get Quote on Email', act: 'quote' }
+          ], (o) => handleAction(o.act))
+        );
+      }
+
+      fab.onclick = () => {
+        win.classList.toggle('open');
+        greet.classList.add('hidden');
+      };
+      document.getElementById('ocClose').onclick = () => win.classList.remove('open');
+      document.getElementById('ocReset').onclick = initChat;
+      document.getElementById('ocGreet').onclick = () => { win.classList.add('open'); greet.classList.add('hidden'); };
+      document.getElementById('ocGreetClose').onclick = (e) => { e.stopPropagation(); greet.classList.add('hidden'); };
+
+      document.querySelectorAll('#ocQuickBar .oc-chip').forEach(btn => {
+        btn.onclick = () => handleAction(btn.dataset.act);
+      });
+
+      document.getElementById('ocForm').onsubmit = (e) => {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (!val) return;
+        input.value = '';
+        addUserMsg(val);
+        handleFreeText(val);
+      };
+
+      initChat();
+    })();
+  </script>
+</body>
+</html>

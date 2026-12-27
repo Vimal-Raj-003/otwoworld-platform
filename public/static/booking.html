@@ -30,7 +30,8 @@
       margin: 0;
       padding-top: 48px;
       font-family: var(--font-sans);
-      background: #F6F7F9;
+      background-color: #EFE9DF;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23132230' stroke-opacity='0.055' stroke-width='1.1'%3E%3Cpath d='M-40 90 Q 90 20 210 95 T 460 85'/%3E%3Cpath d='M-40 165 Q 110 95 230 170 T 460 155'/%3E%3Cpath d='M-40 245 Q 85 185 215 250 T 460 235'/%3E%3Cpath d='M-40 330 Q 120 265 245 335 T 460 320'/%3E%3Cellipse cx='120' cy='140' rx='74' ry='42'/%3E%3Cellipse cx='320' cy='290' rx='82' ry='46'/%3E%3C/g%3E%3C/svg%3E");
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
     }
@@ -398,13 +399,28 @@
     .toast.err { background: #B91C1C; }
 
     @media (max-width: 960px) {
-      .bk-layout { grid-template-columns: 1fr; }
+      .bk-layout { grid-template-columns: 1fr; gap: 14px; }
       .bk-aside { position: static; }
       .bk-preview { aspect-ratio: 16 / 9; }
+      .bk-nav a { display: none; }
+      .bk-nav a:first-child { display: inline-flex; }
     }
     @media (max-width: 640px) {
-      .grid2, .grid3, .grid4, .q-actions { grid-template-columns: 1fr; }
-      .bk-nav a:not(:first-child) { display: none; }
+      .bk-header { padding: 0 14px; }
+      .bk-logo img { height: 24px; }
+      .bk-back { top: 56px; left: 10px; }
+      .bk-hero-band { min-height: 76px; padding: 14px 14px 28px; }
+      .bk-hero-inner { padding-left: 34px; gap: 8px; }
+      .bk-h1 { font-size: 20px; }
+      .bk-trust-pills { display: none; }
+      .bk-shell { padding: 0 12px 28px; margin-top: -16px; }
+      .bk-form-card { padding: 16px 14px; border-radius: 16px; }
+      .grid2, .grid3, .q-actions { grid-template-columns: 1fr; }
+      .grid4 { grid-template-columns: 1fr 1fr; }
+      .cta-wrap { grid-template-columns: 1fr; }
+      .cta-wrap .btn { width: 100%; }
+      .bk-summary { display: none; }
+      .trust-strip { gap: 8px; font-size: 10.5px; }
     }
   </style>
 </head>
