@@ -115,40 +115,45 @@
       max-height: 820px;
     }
 
-    /* INTERNATIONAL CHAPTER: FULL-PAGE ANIMATED TOUR PLACES BACKGROUND */
+    /* INTERNATIONAL CHAPTER: SCROLL-LINKED 100VH STICKY CINEMATIC BACKGROUND */
     .om-intl-stage {
       position: relative;
-      overflow: hidden;
       background: #0B1522;
       color: #FFFFFF;
+      overflow-x: clip;
+    }
+    .om-intl-sticky-bg {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
     }
     .om-intl-bg-stage {
       position: absolute;
       inset: 0;
-      z-index: 0;
-      pointer-events: none;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
     }
     .om-intl-bg-slide {
       position: absolute;
-      inset: -4%;
-      width: 108%;
-      height: 108%;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
+      object-position: center 42%;
       opacity: 0;
-      transform: scale(1.03) translate3d(0, 0, 0);
-      transition: opacity 1.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(1.04);
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
-      filter: saturate(1.12) contrast(1.04);
+      filter: saturate(1.16) contrast(1.06) brightness(0.95);
     }
     .om-intl-bg-slide.active {
       opacity: 1;
-      animation: omIntlKenBurns 13s ease-in-out infinite alternate;
-    }
-    @keyframes omIntlKenBurns {
-      0%   { transform: scale(1.02) translate3d(0%, 0%, 0); }
-      50%  { transform: scale(1.11) translate3d(-1.4%, -1.0%, 0); }
-      100% { transform: scale(1.07) translate3d(1.2%, -0.6%, 0); }
     }
     .om-intl-bg-scrim {
       position: absolute;
@@ -156,9 +161,7 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 18% 22%, rgba(15, 118, 110, 0.22) 0%, transparent 48%),
-        radial-gradient(circle at 84% 76%, rgba(14, 165, 233, 0.16) 0%, transparent 50%),
-        linear-gradient(180deg, rgba(10, 17, 27, 0.66) 0%, rgba(10, 17, 27, 0.54) 48%, rgba(10, 17, 27, 0.74) 100%);
+        linear-gradient(180deg, rgba(8, 14, 22, 0.56) 0%, rgba(8, 14, 22, 0.34) 42%, rgba(8, 14, 22, 0.58) 100%);
     }
     .om-intl-flight-fx {
       position: absolute;
@@ -169,15 +172,15 @@
     }
     .om-intl-flight-svg {
       position: absolute;
-      top: 18px;
-      left: -4%;
-      width: 108%;
-      height: 220px;
-      opacity: 0.42;
+      top: 56px;
+      left: 0;
+      width: 100%;
+      height: 200px;
+      opacity: 0.48;
     }
     .om-intl-arc {
       fill: none;
-      stroke: rgba(94, 234, 212, 0.52);
+      stroke: rgba(94, 234, 212, 0.58);
       stroke-width: 1.4;
       stroke-dasharray: 6 8;
       animation: omIntlArcFlow 22s linear infinite;
@@ -186,22 +189,13 @@
       from { stroke-dashoffset: 0; }
       to   { stroke-dashoffset: -280; }
     }
-    .om-intl-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(70px);
-      opacity: 0.24;
-      animation: omIntlOrbDrift 16s ease-in-out infinite alternate;
-    }
-    .om-intl-orb.o1 { width: 340px; height: 340px; top: 8%; left: -6%; background: #14B8A6; }
-    .om-intl-orb.o2 { width: 380px; height: 380px; bottom: 10%; right: -6%; background: #38BDF8; animation-delay: -7s; }
-    @keyframes omIntlOrbDrift {
-      0%   { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(42px, -28px, 0) scale(1.12); }
-    }
-    .om-intl-stage > section {
+    .om-intl-content-flow {
       position: relative;
       z-index: 3;
+      margin-top: -100vh;
+    }
+    .om-intl-content-flow > section {
+      position: relative;
       background: transparent !important;
       border-color: rgba(255, 255, 255, 0.08) !important;
     }
@@ -456,61 +450,63 @@
     </section>
 
     <div class="om-intl-stage" id="intlAmbientStage">
-      <div class="om-intl-bg-stage" id="intlBgStage" aria-hidden="true"></div>
-      <div class="om-intl-bg-scrim" aria-hidden="true"></div>
-      <div class="om-intl-flight-fx" aria-hidden="true">
-        <div class="om-intl-orb o1"></div>
-        <div class="om-intl-orb o2"></div>
-        <svg class="om-intl-flight-svg" viewBox="0 0 1440 220" preserveAspectRatio="none">
-          <path id="intlFlightPath" class="om-intl-arc" d="M -20 175 Q 380 20 740 110 T 1460 55" />
-          <g fill="#5EEAD4">
-            <path d="M-8,-2 L2,-2 L8,-8 L10,-8 L7,-2 L13,-2 L16,-5 L18,-5 L16,0 L18,5 L16,5 L13,2 L7,2 L10,8 L8,8 L2,2 L-8,2 Z" transform="scale(0.85)">
-              <animateMotion dur="18s" repeatCount="indefinite" rotate="auto">
-                <mpath href="#intlFlightPath" />
-              </animateMotion>
-            </path>
-          </g>
-        </svg>
+      <div class="om-intl-sticky-bg" aria-hidden="true">
+        <div class="om-intl-bg-stage" id="intlBgStage"></div>
+        <div class="om-intl-bg-scrim"></div>
+        <div class="om-intl-flight-fx">
+          <svg class="om-intl-flight-svg" viewBox="0 0 1440 220" preserveAspectRatio="none">
+            <path id="intlFlightPath" class="om-intl-arc" d="M -20 175 Q 380 20 740 110 T 1460 55" />
+            <g fill="#5EEAD4">
+              <path d="M-8,-2 L2,-2 L8,-8 L10,-8 L7,-2 L13,-2 L16,-5 L18,-5 L16,0 L18,5 L16,5 L13,2 L7,2 L10,8 L8,8 L2,2 L-8,2 Z" transform="scale(0.85)">
+                <animateMotion dur="18s" repeatCount="indefinite" rotate="auto">
+                  <mpath href="#intlFlightPath" />
+                </animateMotion>
+              </path>
+            </g>
+          </svg>
+        </div>
       </div>
 
-      <section class="om-lux-dest-sec">
-        <div class="om-wrap">
-          <div class="om-lux-head">
-            <div>
-              <div class="om-intl-live-pill"><span class="om-intl-live-dot"></span><span id="intlLiveLoc">Now Viewing · Paris, France</span></div>
-              <span class="om-lux-eyebrow">International Holidays &middot; 8 Countries</span>
-              <h2 class="om-lux-h2"><span class="muted-line">Explore Across Borders,</span>International Trips in Our Itinerary.</h2>
+      <div class="om-intl-content-flow">
+        <section class="om-lux-dest-sec">
+          <div class="om-wrap">
+            <div class="om-lux-head">
+              <div>
+                <div class="om-intl-live-pill"><span class="om-intl-live-dot"></span><span id="intlLiveLoc">Now Viewing · Paris, France</span></div>
+                <span class="om-lux-eyebrow">International Holidays &middot; 8 Countries</span>
+                <h2 class="om-lux-h2"><span class="muted-line">Explore Across Borders,</span>International Trips in Our Itinerary.</h2>
+              </div>
+              <a href="/booking" class="om-btn om-btn-yellow">Get International Quote &rarr;</a>
             </div>
-            <a href="/booking" class="om-btn om-btn-yellow">Get International Quote &rarr;</a>
+            <div class="om-lux-grid" id="intlDestGrid"></div>
           </div>
-          <div class="om-lux-grid" id="intlDestGrid"></div>
-        </div>
-      </section>
+        </section>
 
-      <section class="om-travel-sec">
-        <div class="om-wrap">
-          <div class="om-intl-glass-panel">
-            <div class="om-travel-grid">
-              <div class="om-group-frame">
-                <div class="om-group-frame-inner">
-                  <img src="/assets/intl-dubai.jpg" alt="International Luxury Holidays with Otwo" />
+        <section class="om-travel-sec">
+          <div class="om-wrap">
+            <div class="om-intl-glass-panel">
+              <div class="om-travel-grid">
+                <div class="om-group-frame">
+                  <div class="om-group-frame-inner">
+                    <img src="/assets/intl-dubai.jpg" alt="International Luxury Holidays with Otwo" />
+                  </div>
                 </div>
-              </div>
-              <div class="om-travel-copy">
-                <span class="om-travel-eyebrow">Global Travel Concierge</span>
-                <h2 class="om-travel-title">World Holidays With <em>Otwo</em></h2>
-                <p class="om-travel-sub">From Parisian boulevards and Swiss Alpine scenic trains to Dubai skylines, Bali beaches, Malaysia, and Thailand &mdash; we handle visa guidance, 4&#9733;/5&#9733; stays, private airport transfers, and guided sightseeing end-to-end.</p>
-                <div class="om-travel-stats">
-                  <div class="om-travel-stat"><strong>8+</strong><span>Countries</span></div>
-                  <div class="om-travel-stat"><strong>100%</strong><span>Curated Stays</span></div>
-                  <div class="om-travel-stat"><strong>24&times;7</strong><span>Global Desk</span></div>
+                <div class="om-travel-copy">
+                  <span class="om-travel-eyebrow">Global Travel Concierge</span>
+                  <h2 class="om-travel-title">World Holidays With <em>Otwo</em></h2>
+                  <p class="om-travel-sub">From Parisian boulevards and Swiss Alpine scenic trains to Dubai skylines, Bali beaches, Malaysia, and Thailand &mdash; we handle visa guidance, 4&#9733;/5&#9733; stays, private airport transfers, and guided sightseeing end-to-end.</p>
+                  <div class="om-travel-stats">
+                    <div class="om-travel-stat"><strong>8+</strong><span>Countries</span></div>
+                    <div class="om-travel-stat"><strong>100%</strong><span>Curated Stays</span></div>
+                    <div class="om-travel-stat"><strong>24&times;7</strong><span>Global Desk</span></div>
+                  </div>
+                  <a href="/booking" class="om-join-btn">Get International Quote &rarr;</a>
                 </div>
-                <a href="/booking" class="om-join-btn">Get International Quote &rarr;</a>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   </div>
 
@@ -640,6 +636,7 @@
       ];
 
       const intlGrid = document.getElementById('intlDestGrid');
+      const intlStageEl = document.getElementById('intlAmbientStage');
       const intlBgStage = document.getElementById('intlBgStage');
       const intlLiveLoc = document.getElementById('intlLiveLoc');
       const intlBgSlides = INTL_SLIDES.map((s, idx) => {
@@ -650,20 +647,40 @@
         if (intlBgStage) intlBgStage.appendChild(bg);
         return bg;
       });
-      let intlBgCur = 0, intlBgTimer = null;
+      let intlBgCur = 0, intlHoverLock = false, intlHoverTimer = null;
       function setIntlBg(idx) {
-        intlBgCur = (idx + INTL_SLIDES.length) % INTL_SLIDES.length;
+        const next = (idx + INTL_SLIDES.length) % INTL_SLIDES.length;
+        if (next === intlBgCur) return;
+        intlBgCur = next;
         intlBgSlides.forEach((el, k) => el.classList.toggle('active', k === intlBgCur));
         if (intlLiveLoc) {
           const niceTitle = INTL_SLIDES[intlBgCur].title.replace('\n', ', ').replace(/\b\w+/g, w => w.charAt(0) + w.slice(1).toLowerCase());
           intlLiveLoc.textContent = 'Now Viewing · ' + niceTitle;
         }
       }
-      function startIntlBgCycle() {
-        clearInterval(intlBgTimer);
-        intlBgTimer = setInterval(() => setIntlBg(intlBgCur + 1), 4600);
+      // Smooth Scroll-Driven International Landmark Parallax & Scene Transitions
+      let intlRaf = false;
+      function updateIntlScrollFx() {
+        intlRaf = false;
+        if (!intlStageEl) return;
+        const rect = intlStageEl.getBoundingClientRect();
+        const total = Math.max(1, rect.height - window.innerHeight);
+        const progress = Math.max(0, Math.min(1, -rect.top / total));
+        const activeImg = intlBgSlides[intlBgCur];
+        if (activeImg) {
+          const scale = 1.04 + progress * 0.14;
+          const shiftY = (progress - 0.5) * -36;
+          activeImg.style.transform = `scale(${scale.toFixed(4)}) translate3d(0, ${shiftY.toFixed(1)}px, 0)`;
+        }
+        if (!intlHoverLock && rect.top <= window.innerHeight * 0.6 && rect.bottom >= 0) {
+          const scrollIdx = Math.min(INTL_SLIDES.length - 1, Math.floor(progress * INTL_SLIDES.length));
+          setIntlBg(scrollIdx);
+        }
       }
-      startIntlBgCycle();
+      window.addEventListener('scroll', () => {
+        if (!intlRaf) { intlRaf = true; requestAnimationFrame(updateIntlScrollFx); }
+      }, { passive: true });
+      updateIntlScrollFx();
 
       INTL_SLIDES.forEach((p, idx) => {
         const a = document.createElement('a');
@@ -671,7 +688,12 @@
         a.className = 'om-lux-card';
         const cleanTitle = p.title.replace('\n', ', ');
         a.innerHTML = `<img src="${p.img}" alt="${cleanTitle}" loading="lazy" /><div class="om-lux-card-scrim"></div><span class="om-lux-pill-badge">${planeSvg} International</span><div class="om-lux-card-body"><div class="om-lux-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><h3 class="om-lux-card-title">${cleanTitle}</h3><p class="om-lux-card-desc">${p.desc}</p></div>`;
-        a.addEventListener('mouseenter', () => { setIntlBg(idx); startIntlBgCycle(); });
+        a.addEventListener('mouseenter', () => {
+          intlHoverLock = true;
+          clearTimeout(intlHoverTimer);
+          setIntlBg(idx);
+          intlHoverTimer = setTimeout(() => { intlHoverLock = false; }, 3500);
+        });
         intlGrid.appendChild(a);
       });
 
