@@ -560,7 +560,7 @@
         <div class="grid3">
           <input id="nameInput" type="text" placeholder="Full Name *" />
           <input id="phoneInput" type="tel" placeholder="WhatsApp Number *" />
-          <input id="emailInput" type="email" placeholder="Email Address" />
+          <input id="emailInput" type="email" placeholder="Email Address *" required />
         </div>
 
         <div class="cta-wrap">
@@ -577,70 +577,29 @@
     </div>
   </main>
 
-  <!-- Official Branded Travel Quotation Modal (Synced Live with Super Admin Packages & Format!) -->
+  <!-- Clean Zero-Price Email Sent Confirmation Modal (Prices Sent Only via BillionMail!) -->
   <div class="modal-bg" id="quoteModal">
-    <div class="modal q-modal-sheet">
+    <div class="modal q-modal-sheet" style="max-width:480px;">
       <div class="q-top-bar"></div>
       <button class="close" id="quoteClose" style="top:14px;right:16px;">&times;</button>
-      <div class="q-sheet-pad">
-        <div class="q-brand-hdr">
-          <div>
-            <img class="q-brand-logo" id="qBrandLogo" src="/assets/2024_01_OTWO-Logo-01-1-768x206.png" alt="Otwo World" />
-            <div class="q-brand-sub" id="qBrandSub">Otwo World Expeditions · Guided Motorbike Tours</div>
-          </div>
-          <div class="q-ref-box">
-            <span class="q-badge">OFFICIAL TRAVEL QUOTATION</span>
-            <div class="q-ref-code" id="quoteIdBadge">OTWO-Q-000000</div>
-            <div class="q-ref-dates" id="qValidityLine">Valid for 7 days</div>
-          </div>
-        </div>
+      <div class="q-sheet-pad" style="text-align:center;padding:28px 26px 24px;">
+        <div style="width:58px;height:58px;border-radius:50%;background:#ECFDF5;border:2px solid #10B981;color:#0F766E;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin-bottom:12px;">&#10003;</div>
+        <h2 style="margin:0 0 6px;font-size:22px;font-weight:800;color:#132230;">Quotation Sent to Your Email!</h2>
+        <p id="qMailStatusMsg" style="margin:0 0 16px;font-size:13px;line-height:1.55;color:#475569;">Your official itemized Otwo World quotation has been emailed directly to your inbox.</p>
 
-        <div class="q-pkg-bar">
-          <div>
-            <h2 id="qTripTitle">Your Expedition</h2>
-            <div class="q-meta" id="qMetaLine"></div>
-          </div>
-        </div>
-
-        <div class="q-client-strip">
-          <div><span>Prepared For</span><strong id="qClientName">Rider</strong></div>
-          <div><span>Contact</span><strong id="qClientContact">—</strong></div>
-          <div><span>Travel Schedule</span><strong id="qClientSchedule">Flexible Date</strong></div>
-        </div>
-
-        <table class="q-tbl">
-          <thead>
-            <tr>
-              <th>Description</th>
-              <th class="num">Rate / Basis</th>
-              <th class="num">Amount (INR)</th>
-            </tr>
-          </thead>
-          <tbody id="qBreakdownBody"></tbody>
-        </table>
-
-        <div class="q-pay-grid">
-          <div class="q-pay-card primary">
-            <div><div class="pl">20% Booking Advance</div><div class="ps">To lock riders &amp; bikes</div></div>
-            <div class="pa" id="qDepositVal">₹0</div>
-          </div>
-          <div class="q-pay-card">
-            <div><div class="pl">80% Balance Payable</div><div class="ps">7 days before departure</div></div>
-            <div class="pa" style="color:#0c3b4d;" id="qBalanceVal">₹0</div>
-          </div>
-        </div>
-
-        <div class="q-inc-box">
-          <h4>Package Inclusions</h4>
-          <ul class="q-inc-list" id="qInclusionsList"></ul>
+        <div style="background:#F4F8FB;border:1px solid #DCE7F0;border-radius:12px;padding:14px 16px;text-align:left;margin-bottom:16px;font-size:12.5px;display:grid;gap:7px;">
+          <div style="display:flex;justify-content:space-between;"><span style="color:#64748B;">Quote Ref</span><strong id="quoteIdBadge" style="color:#0F766E;">OTWO-Q-000000</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:#64748B;">Destination</span><strong id="qTripTitle" style="color:#132230;">Expedition</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:#64748B;">Schedule</span><strong id="qMetaLine" style="color:#132230;">5N / 6D</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:#64748B;">Bike &amp; Stay</span><strong id="qClientSchedule" style="color:#132230;">RE Himalayan 450</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:#64748B;">Sent To</span><strong id="qClientContact" style="color:#0F766E;">—</strong></div>
         </div>
 
         <div class="q-actions">
-          <button type="button" class="btn btn-outline" id="quotePrintPdfBtn">Download / Print Official PDF</button>
-          <button type="button" class="btn btn-wa" id="quoteWaShare">Share on WhatsApp</button>
+          <button type="button" class="btn btn-outline" id="quoteDoneBtn">Done</button>
+          <button type="button" class="btn btn-wa" id="quoteWaShare">Chat on WhatsApp</button>
         </div>
-        <button type="button" class="btn btn-dark" style="width:100%;margin-top:10px;" id="quoteProceedBook">Confirm Trip With WhatsApp OTP &rarr;</button>
-        <p style="font-size:11px;color:var(--muted);text-align:center;margin:10px 0 0;">Synced live with Otwo World Super Admin · Zero hidden fees · Final itinerary confirmed by your Road Captain.</p>
+        <p style="font-size:11px;color:#64748B;margin:12px 0 0;">Please check your Inbox (or Spam/Promotions folder) for the full itemized breakdown &amp; booking advance details.</p>
       </div>
     </div>
   </div>
@@ -1005,95 +964,81 @@
       const t = getSelectedTrip();
       if (!t) return;
       const days = Number($('daysRange').value);
-      const custName = $('nameInput').value.trim() || (currentSession?.name || 'Rider');
+      const custName = $('nameInput').value.trim() || (currentSession?.name || '');
       const custPhone = $('phoneInput').value.trim() || (currentSession?.phone || '');
       const custEmail = $('emailInput').value.trim() || (currentSession?.email || '');
+      if (!custName) { $('nameInput').focus(); return toast('Please enter your Full Name.', true); }
+      if (!custEmail || !custEmail.includes('@') || !custEmail.includes('.')) {
+        $('emailInput').focus();
+        return toast('Please enter a valid Email Address to receive your quotation!', true);
+      }
       const travelDate = ($('dateInput') && $('dateInput').value) ? $('dateInput').value : '';
-      const r = await fetch('/api/quotes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          trip_slug: t.slug,
-          customer_name: custName,
-          phone: custPhone,
-          email: custEmail,
-          travel_date: travelDate,
-          departure_city: $('citySelect').value,
-          pace: selectedPace,
-          addons: getSelectedAddons(),
-          notes: $('notesInput').value.trim(),
-          days, riders,
-          bike_option: selectedBike,
-          stay_option: selectedStay
-        })
-      });
-      const j = await r.json();
-      if (!j.ok) return toast(j.error || 'Could not generate quote', true);
-      if (j.whatsappSent) toast('Official Quotation sent to your WhatsApp!');
+      const btn = $('quoteBtn');
+      const prevTxt = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Sending Quote to Email...';
+      try {
+        const r = await fetch('/api/quotes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            trip_slug: t.slug,
+            customer_name: custName,
+            phone: custPhone,
+            email: custEmail,
+            travel_date: travelDate,
+            departure_city: $('citySelect').value,
+            pace: selectedPace,
+            addons: getSelectedAddons(),
+            notes: $('notesInput').value.trim(),
+            days, riders,
+            bike_option: selectedBike,
+            stay_option: selectedStay
+          })
+        });
+        const j = await r.json();
+        if (!j.ok) return toast(j.error || 'Could not send quotation', true);
 
-      const b = j.breakdown;
-      lastQuote = {
-        ...j,
-        id: j.quoteId,
-        title: j.tripTitle,
-        total: b.totalInr,
-        deposit: b.depositInr,
-        city: j.departureCity
-      };
+        lastQuote = {
+          ...j,
+          id: j.quoteId,
+          title: j.tripTitle,
+          city: j.departureCity
+        };
 
-      // Populate Official Branded Travel Quotation Modal (Synced with Super Admin!)
-      if (j.brand && j.brand.logoUrl) $('qBrandLogo').src = j.brand.logoUrl;
-      $('qBrandSub').textContent = `${j.brand?.name || 'Otwo World'} · ${j.brand?.phone || '+91 99432 00746'} · ${j.brand?.email || 'hello@otwoworld.com'}`;
-      $('quoteIdBadge').textContent = j.quoteRef || `OTWO-Q-${j.quoteId}`;
-      $('qValidityLine').textContent = `Issued ${fmtDateIn(j.issueDate)} · Valid until ${fmtDateIn(j.validUntil)}`;
-      $('qTripTitle').textContent = j.tripTitle;
-      $('qMetaLine').innerHTML = `<span>${j.nights}N / ${j.days}D</span><span>${j.riders} Rider${j.riders > 1 ? 's' : ''}</span><span>From ${esc(j.departureCity)}</span><span>${esc(j.pace)}</span>`;
+        $('quoteIdBadge').textContent = j.quoteRef || `OTWO-Q-${j.quoteId}`;
+        $('qTripTitle').textContent = j.tripTitle;
+        $('qMetaLine').textContent = `${j.nights}N / ${j.days}D · ${j.riders} Rider${j.riders > 1 ? 's' : ''} · ${j.departureCity}`;
+        $('qClientSchedule').textContent = `${j.bikeLabel} · ${j.stayLabel}`;
+        $('qClientContact').textContent = j.recipientEmail || custEmail;
+        $('qMailStatusMsg').textContent = j.emailSent
+          ? `Your official itemized Otwo World quotation has been sent to ${j.recipientEmail}.`
+          : (j.message || `Your quotation request (${j.quoteRef}) is saved — our team will email ${custEmail} shortly.`);
 
-      $('qClientName').textContent = j.customerName || 'Rider';
-      $('qClientContact').textContent = [j.phone, j.email].filter(Boolean).join(' · ') || 'Not provided yet';
-      $('qClientSchedule').textContent = `${j.travelDate || 'Flexible Date'} · ${j.bikeLabel}`;
-
-      const rows = [
-        `<tr><td><strong>Base Expedition Package</strong><br/><span style="font-size:11px;color:#567080;">${esc(j.tripTitle)}</span></td><td class="num">${inr(j.ratePerDay)}/d &times; ${j.days}d &times; ${j.riders}r</td><td class="num"><strong>${inr(b.basePackage)}</strong></td></tr>`,
-        `<tr><td><strong>${esc(j.bikeLabel)}</strong></td><td class="num">${b.bikeRental > 0 ? `${inr(j.bikeDaily)}/d &times; ${j.days}d &times; ${j.riders}r` : 'Own Bike'}</td><td class="num"><strong>${b.bikeRental > 0 ? inr(b.bikeRental) : '₹0'}</strong></td></tr>`,
-        `<tr><td><strong>${esc(j.stayLabel)}</strong></td><td class="num">${b.stayUpgrade > 0 ? `₹1,800/n &times; ${j.nights}n &times; ${j.riders}r` : 'Included'}</td><td class="num"><strong>${b.stayUpgrade > 0 ? inr(b.stayUpgrade) : 'Included'}</strong></td></tr>`,
-        ...(j.addons || []).map(a => `<tr><td><strong>${esc(a.name)}</strong></td><td class="num">Add-on</td><td class="num"><strong>${inr(a.amount)}</strong></td></tr>`),
-        `<tr><td><strong>Support Vehicle, Road Captain, Mechanic &amp; Permits</strong></td><td class="num">Complimentary</td><td class="num"><strong>Included</strong></td></tr>`,
-        `<tr class="sub-r"><td colspan="2">Subtotal</td><td class="num">${inr(b.subtotal)}</td></tr>`,
-        `<tr class="sub-r"><td colspan="2">GST (${b.gstPercent || 5}%)</td><td class="num">${inr(b.gst5)}</td></tr>`,
-        `<tr class="grand-r"><td colspan="2">GRAND TOTAL PAYABLE</td><td class="num">${inr(b.totalInr)}</td></tr>`
-      ];
-      $('qBreakdownBody').innerHTML = rows.join('');
-      $('qDepositVal').textContent = inr(b.depositInr);
-      $('qBalanceVal').textContent = inr(b.balanceInr);
-      $('qInclusionsList').innerHTML = (j.inclusions || []).map(item => `<li>${esc(item)}</li>`).join('');
-
-      $('quoteModal').classList.add('open');
+        $('quoteModal').classList.add('open');
+        toast(j.emailSent ? `Quotation emailed to ${j.recipientEmail}!` : 'Quotation saved!');
+      } catch (err) {
+        toast('Network error while sending quote. Please try again.', true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = prevTxt;
+      }
     };
 
-    $('quotePrintPdfBtn').onclick = () => openOfficialQuotationPdf(lastQuote);
     $('quoteClose').onclick = () => $('quoteModal').classList.remove('open');
+    if ($('quoteDoneBtn')) $('quoteDoneBtn').onclick = () => $('quoteModal').classList.remove('open');
     $('quoteWaShare').onclick = () => {
       if (!lastQuote) return;
-      const b = lastQuote.breakdown;
-      const waTarget = (lastQuote.brand && lastQuote.brand.whatsappNumber) ? lastQuote.brand.whatsappNumber : '919943200746';
       const txt = [
-        `*${lastQuote.brand?.name || 'Otwo World'} — Official Quotation (${lastQuote.quoteRef})*`,
-        `Rider: ${lastQuote.customerName}${lastQuote.phone ? ' (' + lastQuote.phone + ')' : ''}`,
-        `Package: *${lastQuote.title}*`,
+        `*Otwo World — Quotation Enquiry (${lastQuote.quoteRef})*`,
+        `Name: ${lastQuote.customerName}`,
+        `Email: ${lastQuote.recipientEmail}`,
+        `Destination: *${lastQuote.title}*`,
         `Duration: ${lastQuote.nights}N / ${lastQuote.days}D · ${lastQuote.riders} Rider(s)`,
-        `Departure: ${lastQuote.city}${lastQuote.travelDate ? ' · Date: ' + lastQuote.travelDate : ''}`,
-        `Bike: ${lastQuote.bikeLabel} · Stay: ${lastQuote.stayLabel}`,
-        `--------------------------------`,
-        `Base Package (${inr(lastQuote.ratePerDay)}/d): ${inr(b.basePackage)}`,
-        b.bikeRental > 0 ? `${lastQuote.bikeLabel}: ${inr(b.bikeRental)}` : null,
-        b.stayUpgrade > 0 ? `Private Room Upgrade: ${inr(b.stayUpgrade)}` : null,
-        b.addonsTotal > 0 ? `Add-ons: ${inr(b.addonsTotal)}` : null,
-        `GST (${b.gstPercent || 5}%): ${inr(b.gst5)}`,
-        `*Grand Total: ${inr(b.totalInr)}*`,
-        `*20% Advance: ${inr(b.depositInr)}* | Balance: ${inr(b.balanceInr)}`
-      ].filter(Boolean).join('\n');
-      window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+        `Departure: ${lastQuote.city}`,
+        `Bike: ${lastQuote.bikeLabel} · Stay: ${lastQuote.stayLabel}`
+      ].join('\n');
+      window.open(`https://wa.me/917598130099?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
     };
 
     async function finalizeBooking() {
@@ -1119,7 +1064,7 @@
       else toast(j.error || 'Booking failed', true);
     }
 
-    $('quoteProceedBook').onclick = () => {
+    if ($('quoteProceedBook')) $('quoteProceedBook').onclick = () => {
       $('quoteModal').classList.remove('open');
       if (!currentSession || !currentSession.token) {
         $('otpPhone').value = $('phoneInput').value.trim();

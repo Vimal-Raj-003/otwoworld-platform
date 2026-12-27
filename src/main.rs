@@ -27,6 +27,9 @@ struct AppState {
     db: Arc<Mutex<Connection>>,
     rzp_key_id: String,
     rzp_key_secret: String,
+    billionmail_url: String,
+    billionmail_api_key: String,
+    billionmail_from: String,
     http: reqwest::Client,
     pages_dir: PathBuf,
     static_dir: PathBuf,
@@ -501,23 +504,85 @@ async fn delete_trip(State(state): State<AppState>, Path(id): Path<i64>) -> impl
 }
 
 // ---------- QUOTE CALCULATOR + SAVE ----------
+fn fmt_inr(n: i64) -> String {
+    let s = n.abs().to_string();
+    let chars: Vec<char> = s.chars().collect();
+    let len = chars.len();
+    let formatted = if len <= 3 {
+        s
+    } else {
+        let mut out = String::new();
+        let prefix = len - 3;
+        for (i, ch) in chars[..prefix].iter().enumerate() {
+            if i > 0 && (prefix - i) % 2 == 0 { out.push(','); }
+            out.push(*ch);
+        }
+        out.push(',');
+        for ch in &chars[prefix..] { out.push(*ch); }
+        out
+    };
+    if n < 0 { format!("-₹{formatted}") } else { format!("₹{formatted}") }
+}
+
+fn esc_html(s: &str) -> String {
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+}
+
 async fn create_quote(State(state): State<AppState>, Json(body): Json<Value>) -> impl IntoResponse {
     let trip_slug = pick_str(&body, &["trip_slug"], 120);
     let customer_name = pick_str(&body, &["customer_name"], 120);
     let phone = pick_str(&body, &["phone"], 40);
+    let email = pick_str(&body, &["email"], 160);
+    let departure_city = pick_str(&body, &["departure_city"], 80);
+    let travel_date = pick_str(&body, &["travel_date"], 40);
+    let pace = pick_str(&body, &["pace"], 60);
+    let notes = pick_str(&body, &["notes"], 400);
     let days = pick_i64(&body, "days", 5).clamp(1, 30);
+    let nights = (days - 1).max(1);
     let riders = pick_i64(&body, "riders", 1).clamp(1, 30);
     let bike_option = pick_str(&body, &["bike_option"], 40); // own | classic350 | himalayan | bmw310
     let stay_option = pick_str(&body, &["stay_option"], 40); // sharing | private
 
-    let conn = state.db.lock().unwrap();
-    let (trip_title, base_per_day, default_bike_rent): (String, i64, i64) = conn
-        .query_row(
-            "SELECT title, base_price_per_day, bike_rent_per_day FROM trips WHERE slug = ?1 LIMIT 1",
-            params![trip_slug],
-            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
-        )
-        .unwrap_or(("Custom Expedition".to_string(), 3500, 1600));
+    if !email.contains('@') || !email.contains('.') {
+        return with_security_headers((
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "ok": false, "error": "Please enter a valid Email Address to receive your quotation." })),
+        ).into_response());
+    }
+
+    let (trip_title, base_per_day, default_bike_rent, quote_id) = {
+        let conn = state.db.lock().unwrap();
+        let (title, base_day, bike_day): (String, i64, i64) = conn
+            .query_row(
+                "SELECT title, base_price_per_day, bike_rent_per_day FROM trips WHERE slug = ?1 LIMIT 1",
+                params![trip_slug],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .unwrap_or(("Custom Expedition".to_string(), 3500, 1600));
+
+        let bike_daily_tmp = match bike_option.as_str() {
+            "classic350" => bike_day.saturating_sub(200).max(1200),
+            "himalayan" => bike_day,
+            "bmw310" => bike_day + 1100,
+            _ => 0,
+        };
+        let base_c = base_day * days * riders;
+        let bike_c = bike_daily_tmp * days * riders;
+        let stay_u = if stay_option == "private" { 1800 * nights * riders } else { 0 };
+        let supp_c = 2500 * riders;
+        let sub_c = base_c + bike_c + stay_u + supp_c;
+        let gst_c = (sub_c * 5) / 100;
+        let tot_c = sub_c + gst_c;
+        let dep_c = (tot_c * 20) / 100;
+
+        let _ = conn.execute(
+            "INSERT INTO quotes (trip_slug, trip_title, customer_name, phone, days, riders, bike_option, stay_option, total_inr, deposit_inr)
+             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",
+            params![trip_slug, title, customer_name, phone, days, riders, bike_option, stay_option, tot_c, dep_c],
+        );
+        let qid = conn.last_insert_rowid();
+        (title, base_day, bike_day, qid)
+    };
 
     let bike_daily = match bike_option.as_str() {
         "classic350" => default_bike_rent.saturating_sub(200).max(1200),
@@ -525,38 +590,235 @@ async fn create_quote(State(state): State<AppState>, Json(body): Json<Value>) ->
         "bmw310" => default_bike_rent + 1100,
         _ => 0,
     };
+    let bike_label = match bike_option.as_str() {
+        "classic350" => "Royal Enfield Classic 350",
+        "himalayan" => "Royal Enfield Himalayan 450",
+        "bmw310" => "BMW G 310 GS",
+        _ => "Own Motorcycle",
+    };
+    let stay_label = if stay_option == "private" { "Private Single Room" } else { "Twin Sharing Boutique Stay" };
 
     let base_cost = base_per_day * days * riders;
     let bike_cost = bike_daily * days * riders;
-    let stay_upgrade = if stay_option == "private" { 1800 * days * riders } else { 0 };
-    let support_permits = 2500 * riders; // Backup vehicle + mechanic + permits + road captain
+    let stay_upgrade = if stay_option == "private" { 1800 * nights * riders } else { 0 };
+    let support_permits = 2500 * riders;
     let subtotal = base_cost + bike_cost + stay_upgrade + support_permits;
     let gst = (subtotal * 5) / 100;
     let total_inr = subtotal + gst;
     let deposit_inr = (total_inr * 20) / 100;
+    let balance_inr = total_inr - deposit_inr;
 
-    let _ = conn.execute(
-        "INSERT INTO quotes (trip_slug, trip_title, customer_name, phone, days, riders, bike_option, stay_option, total_inr, deposit_inr)
-         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",
-        params![trip_slug, trip_title, customer_name, phone, days, riders, bike_option, stay_option, total_inr, deposit_inr],
+    let quote_ref = format!("OTWO-Q-{:06}", 100000 + quote_id);
+    let clean_name = if customer_name.is_empty() { "Traveller".to_string() } else { customer_name.clone() };
+    let clean_city = if departure_city.is_empty() { "Chennai (MAA)".to_string() } else { departure_city.clone() };
+    let clean_date = if travel_date.is_empty() { "Flexible / To Be Confirmed".to_string() } else { travel_date.clone() };
+    let clean_pace = if pace.is_empty() { "Balanced Explorer".to_string() } else { pace.clone() };
+
+    let email_subject = format!("Official Otwo World Quotation ({}) — {}", quote_ref, trip_title);
+    let plain_text = format!(
+        "Hello {},\n\nThank you for requesting a custom quotation with Otwo World!\n\nQuotation Ref: {}\nDestination: {}\nDuration: {} Nights / {} Days\nTravelers: {} Rider(s)\nDeparture: {}\nTravel Date: {}\nBike: {}\nStay: {}\n\n--- ITEMIZED QUOTATION ---\nBase Expedition Package: {}\nMotorcycle Rental: {}\nAccommodation Upgrade: {}\nSupport Van, Mechanic & Permits: {}\nSubtotal: {}\nGST (5%): {}\nGRAND TOTAL PAYABLE: {}\n\n20% Booking Advance: {}\n80% Balance (7 days before departure): {}\n\nFor instant confirmation or customization, reply to this email or WhatsApp us at +91 75981 30099.\n\nWarm regards,\nOtwo World Expeditions",
+        clean_name, quote_ref, trip_title, nights, days, riders, clean_city, clean_date, bike_label, stay_label,
+        fmt_inr(base_cost),
+        if bike_cost > 0 { fmt_inr(bike_cost) } else { "Own Bike (₹0)".to_string() },
+        if stay_upgrade > 0 { fmt_inr(stay_upgrade) } else { "Included".to_string() },
+        fmt_inr(support_permits),
+        fmt_inr(subtotal),
+        fmt_inr(gst),
+        fmt_inr(total_inr),
+        fmt_inr(deposit_inr),
+        fmt_inr(balance_inr),
     );
-    let quote_id = conn.last_insert_rowid();
+
+    let notes_html = if notes.is_empty() {
+        String::new()
+    } else {
+        format!(r#"<p style="margin:10px 0 0;font-size:12px;color:#475569;"><strong>Notes:</strong> {}</p>"#, esc_html(&notes))
+    };
+
+    let html_body = format!(
+        r#"<!DOCTYPE html><html><body style="margin:0;padding:24px;background:#F4F7FA;font-family:Segoe UI,Arial,sans-serif;color:#132230;">
+<div style="max-width:640px;margin:0 auto;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #DCE5EE;box-shadow:0 12px 32px rgba(19,34,48,0.08);">
+  <div style="height:6px;background:linear-gradient(90deg,#132230 0%,#0F766E 60%,#14B8A6 100%);"></div>
+  <div style="padding:26px 28px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #E6EEF5;padding-bottom:14px;margin-bottom:18px;">
+      <div>
+        <div style="font-size:20px;font-weight:800;letter-spacing:0.04em;color:#132230;">OTWO WORLD</div>
+        <div style="font-size:11px;color:#64748B;">Guided Motorbike Expeditions &amp; International Holidays</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="display:inline-block;background:#132230;color:#5EEAD4;font-size:10px;font-weight:800;letter-spacing:0.08em;padding:4px 10px;border-radius:999px;">OFFICIAL QUOTATION</div>
+        <div style="font-size:13px;font-weight:800;color:#0F766E;margin-top:5px;">{quote_ref}</div>
+      </div>
+    </div>
+
+    <p style="margin:0 0 14px;font-size:14px;color:#334155;">Hi <strong>{name}</strong>, here is your custom itemized travel quotation from <strong>Otwo World</strong>:</p>
+
+    <div style="background:linear-gradient(135deg,#132230 0%,#0F4C5C 100%);color:#FFFFFF;border-radius:12px;padding:16px 18px;margin-bottom:16px;">
+      <div style="font-size:18px;font-weight:800;margin-bottom:6px;">{title}</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.88);">{nights} Nights / {days} Days &nbsp;&middot;&nbsp; {riders} Rider(s) &nbsp;&middot;&nbsp; From {city} &nbsp;&middot;&nbsp; {date}</div>
+    </div>
+
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;">
+      <thead>
+        <tr style="background:#F1F6FA;color:#475569;font-size:11px;text-transform:uppercase;">
+          <th style="padding:9px 10px;text-align:left;border-bottom:1px solid #DCE5EE;">Description</th>
+          <th style="padding:9px 10px;text-align:right;border-bottom:1px solid #DCE5EE;">Rate / Basis</th>
+          <th style="padding:9px 10px;text-align:right;border-bottom:1px solid #DCE5EE;">Amount (INR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #EDF2F7;"><strong>Base Expedition Package</strong><br/><span style="font-size:11px;color:#64748B;">{title} &middot; {pace}</span></td>
+          <td style="padding:10px;text-align:right;border-bottom:1px solid #EDF2F7;color:#475569;">{rate}/d &times; {days}d &times; {riders}r</td>
+          <td style="padding:10px;text-align:right;border-bottom:1px solid #EDF2F7;font-weight:700;">{base_amt}</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #EDF2F7;"><strong>Motorcycle — {bike_lbl}</strong></td>
+          <td style="padding:10px;text-align:right;border-bottom:1px solid #EDF2F7;color:#475569;">{bike_basis}</td>
+          <td style="padding:10px;text-align:right;border-bottom:1px solid #EDF2F7;font-weight:700;">{bike_amt}</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #EDF2F7;"><strong>Accommodation — {stay_lbl}</strong></td>
+          <td style="padding:10px;text-align:right;border-bottom:1px solid #EDF2F7;color:#475569;">{stay_basis}</td>
+          <td style="padding:10px;text-align:right;border-bottom:1px solid #EDF2F7;font-weight:700;">{stay_amt}</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #EDF2F7;"><strong>Support Vehicle, Road Captain, Mechanic &amp; Permits</strong></td>
+          <td style="padding:10px;text-align:right;border-bottom:1px solid #EDF2F7;color:#475569;">₹2,500 &times; {riders}r</td>
+          <td style="padding:10px;text-align:right;border-bottom:1px solid #EDF2F7;font-weight:700;">{supp_amt}</td>
+        </tr>
+        <tr style="background:#FAFBFD;">
+          <td colspan="2" style="padding:9px 10px;border-bottom:1px solid #EDF2F7;font-weight:600;">Subtotal</td>
+          <td style="padding:9px 10px;text-align:right;border-bottom:1px solid #EDF2F7;font-weight:700;">{sub_amt}</td>
+        </tr>
+        <tr style="background:#FAFBFD;">
+          <td colspan="2" style="padding:9px 10px;border-bottom:1px solid #EDF2F7;font-weight:600;">GST (5%)</td>
+          <td style="padding:9px 10px;text-align:right;border-bottom:1px solid #EDF2F7;font-weight:700;">{gst_amt}</td>
+        </tr>
+        <tr style="background:#132230;color:#FFFFFF;">
+          <td colspan="2" style="padding:12px 10px;font-size:14px;font-weight:800;">GRAND TOTAL PAYABLE (INR)</td>
+          <td style="padding:12px 10px;text-align:right;font-size:15px;font-weight:800;color:#5EEAD4;">{tot_amt}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 16px;">
+      <tr>
+        <td style="width:50%;background:#F0FDFA;border:1px solid #99F6E4;border-radius:10px;padding:11px 13px;">
+          <div style="font-size:11px;font-weight:800;color:#0F766E;text-transform:uppercase;">20% Booking Advance</div>
+          <div style="font-size:17px;font-weight:800;color:#132230;margin-top:2px;">{dep_amt}</div>
+          <div style="font-size:11px;color:#64748B;">To lock slots &amp; bikes</div>
+        </td>
+        <td style="width:50%;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:11px 13px;">
+          <div style="font-size:11px;font-weight:800;color:#334155;text-transform:uppercase;">80% Balance Payable</div>
+          <div style="font-size:17px;font-weight:800;color:#132230;margin-top:2px;">{bal_amt}</div>
+          <div style="font-size:11px;color:#64748B;">7 days prior to departure</div>
+        </td>
+      </tr>
+    </table>
+
+    {notes_html}
+
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #E6EEF5;font-size:12px;color:#64748B;line-height:1.6;">
+      Quotation valid for 7 days &middot; Questions or custom tweaks? Call/WhatsApp <strong>+91 75981 30099</strong> or reply directly to this email.
+    </div>
+  </div>
+</div>
+</body></html>"#,
+        quote_ref = esc_html(&quote_ref),
+        name = esc_html(&clean_name),
+        title = esc_html(&trip_title),
+        nights = nights,
+        days = days,
+        riders = riders,
+        city = esc_html(&clean_city),
+        date = esc_html(&clean_date),
+        pace = esc_html(&clean_pace),
+        rate = fmt_inr(base_per_day),
+        base_amt = fmt_inr(base_cost),
+        bike_lbl = esc_html(bike_label),
+        bike_basis = if bike_cost > 0 { format!("{}/d &times; {}d &times; {}r", fmt_inr(bike_daily), days, riders) } else { "Own Bike".to_string() },
+        bike_amt = if bike_cost > 0 { fmt_inr(bike_cost) } else { "₹0".to_string() },
+        stay_lbl = esc_html(stay_label),
+        stay_basis = if stay_upgrade > 0 { format!("₹1,800/n &times; {}n &times; {}r", nights, riders) } else { "Included".to_string() },
+        stay_amt = if stay_upgrade > 0 { fmt_inr(stay_upgrade) } else { "Included".to_string() },
+        supp_amt = fmt_inr(support_permits),
+        sub_amt = fmt_inr(subtotal),
+        gst_amt = fmt_inr(gst),
+        tot_amt = fmt_inr(total_inr),
+        dep_amt = fmt_inr(deposit_inr),
+        bal_amt = fmt_inr(balance_inr),
+        notes_html = notes_html,
+    );
+
+    // Send Official Quotation directly to customer's email via BillionMail HTTPS API
+    let mut email_sent = false;
+    let mut email_error: Option<String> = None;
+    if !state.billionmail_api_key.is_empty() && !state.billionmail_url.is_empty() {
+        let bm_endpoint = format!("{}/api/batch_mail/api/send", state.billionmail_url.trim_end_matches('/'));
+        let bm_payload = json!({
+            "recipient": email,
+            "addresser": state.billionmail_from,
+            "attribs": {
+                "subject": email_subject,
+                "content": plain_text,
+                "body_html": html_body
+            }
+        });
+        match state.http
+            .post(&bm_endpoint)
+            .header("X-API-Key", &state.billionmail_api_key)
+            .header("Content-Type", "application/json")
+            .json(&bm_payload)
+            .send()
+            .await
+        {
+            Ok(resp) => {
+                let status = resp.status();
+                let txt = resp.text().await.unwrap_or_default();
+                if let Ok(parsed) = serde_json::from_str::<Value>(&txt) {
+                    let ok_flag = parsed.get("success").and_then(|v| v.as_bool()).unwrap_or(false)
+                        || parsed.get("code").and_then(|v| v.as_i64()).map(|c| c == 0 || c == 200).unwrap_or(false);
+                    if ok_flag {
+                        email_sent = true;
+                    } else {
+                        let msg = parsed.get("msg").and_then(|v| v.as_str()).unwrap_or(&txt);
+                        email_error = Some(format!("BillionMail ({}): {}", status, msg));
+                    }
+                } else if status.is_success() {
+                    email_sent = true;
+                } else {
+                    email_error = Some(format!("BillionMail HTTP {}: {}", status, txt));
+                }
+            }
+            Err(e) => {
+                email_error = Some(format!("BillionMail request failed: {}", e));
+            }
+        }
+    } else {
+        email_error = Some("BillionMail API key not configured on server.".to_string());
+    }
 
     with_security_headers(Json(json!({
         "ok": true,
         "quoteId": quote_id,
+        "quoteRef": quote_ref,
         "tripTitle": trip_title,
         "days": days,
+        "nights": nights,
         "riders": riders,
-        "breakdown": {
-            "basePackage": base_cost,
-            "bikeRental": bike_cost,
-            "stayUpgrade": stay_upgrade,
-            "supportAndPermits": support_permits,
-            "subtotal": subtotal,
-            "gst5": gst,
-            "totalInr": total_inr,
-            "depositInr": deposit_inr
+        "departureCity": clean_city,
+        "travelDate": clean_date,
+        "bikeLabel": bike_label,
+        "stayLabel": stay_label,
+        "customerName": clean_name,
+        "recipientEmail": email,
+        "emailSent": email_sent,
+        "emailError": email_error,
+        "message": if email_sent {
+            format!("Official quotation {} has been emailed to {}!", quote_ref, email)
+        } else {
+            format!("Quotation {} saved! Our team will email you at {} shortly.", quote_ref, email)
         }
     })).into_response())
 }
@@ -962,15 +1224,42 @@ async fn main() {
     let _ = fs::create_dir_all(&data_dir);
     let conn = init_db(&data_dir.join("otwo.db"));
 
-    let env_vars = load_env_file(r"c:\Users\CT\Desktop\automation\ai_automation_portal\.env");
-    let rzp_key_id = std::env::var("RAZORPAY_KEY_ID").ok().or_else(|| env_vars.get("RAZORPAY_KEY_ID").cloned()).unwrap_or_default();
-    let rzp_key_secret = std::env::var("RAZORPAY_KEY_SECRET").ok().or_else(|| env_vars.get("RAZORPAY_KEY_SECRET").cloned()).unwrap_or_default();
+    let local_env = load_env_file(base_dir.join(".env").to_str().unwrap_or(".env"));
+    let portal_env = load_env_file(r"c:\Users\CT\Desktop\automation\ai_automation_portal\.env");
+    let get_env = |key: &str| -> String {
+        std::env::var(key)
+            .ok()
+            .or_else(|| local_env.get(key).cloned())
+            .or_else(|| portal_env.get(key).cloned())
+            .unwrap_or_default()
+    };
+    let rzp_key_id = get_env("RAZORPAY_KEY_ID");
+    let rzp_key_secret = get_env("RAZORPAY_KEY_SECRET");
+    let billionmail_url = {
+        let u = get_env("BILLIONMAIL_URL");
+        if u.is_empty() { "https://billionmail.vimsenterprise.com".to_string() } else { u }
+    };
+    let billionmail_api_key = get_env("BILLIONMAIL_API_KEY");
+    let billionmail_from = {
+        let f = get_env("BILLIONMAIL_FROM");
+        if f.is_empty() {
+            let u = get_env("BILLIONMAIL_USER");
+            if u.is_empty() { "vimal@vimsenterprise.com".to_string() } else { u }
+        } else { f }
+    };
 
     let state = AppState {
         db: Arc::new(Mutex::new(conn)),
         rzp_key_id: rzp_key_id.clone(),
         rzp_key_secret,
-        http: reqwest::Client::new(),
+        billionmail_url,
+        billionmail_api_key: billionmail_api_key.clone(),
+        billionmail_from,
+        http: reqwest::Client::builder()
+            .danger_accept_invalid_certs(true)
+            .timeout(std::time::Duration::from_secs(15))
+            .build()
+            .unwrap_or_else(|_| reqwest::Client::new()),
         pages_dir: base_dir.join("public").join("pages"),
         static_dir: base_dir.join("public").join("static"),
     };
