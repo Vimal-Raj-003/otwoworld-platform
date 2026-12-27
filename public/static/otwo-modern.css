@@ -997,26 +997,20 @@ body.om-immersive-bg .om-footer { position: relative; z-index: 2; }
   .om-pillars-grid, .om-arch-grid, .om-bento-6, .om-steps-3, .om-stats, .om-footer-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- 3D Chibi Boy 4-Corner Patrolling Motorbike Toy Chatbot ---------- */
+/* ---------- 3D Chibi Boy Fixed Bottom-Right Motorbike Toy Chatbot ---------- */
 .om-peek-wrap {
   position: fixed;
-  top: 0;
-  left: 0;
+  right: 8px;
+  bottom: -2px;
   z-index: 9500;
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: flex-end;
+  gap: 8px;
   pointer-events: none;
-  will-change: transform;
-}
-.om-peek-wrap.on-left {
-  flex-direction: row-reverse;
 }
 .om-peek-bubble {
   pointer-events: none;
-  position: absolute;
-  right: 84px;
-  top: 26px;
+  margin-bottom: 32px;
   padding: 6px 12px;
   border-radius: 999px;
   background: #132230;
@@ -1030,11 +1024,6 @@ body.om-immersive-bg .om-footer { position: relative; z-index: 2; }
   transform: translateX(8px);
   transition: opacity 0.22s ease, transform 0.22s ease;
 }
-.om-peek-wrap.on-left .om-peek-bubble {
-  right: auto;
-  left: 84px;
-  transform: translateX(-8px);
-}
 .om-peek-wrap:hover .om-peek-bubble {
   opacity: 1;
   transform: translateX(0);
@@ -1042,40 +1031,40 @@ body.om-immersive-bg .om-footer { position: relative; z-index: 2; }
 .om-chat-fab {
   pointer-events: auto;
   position: relative;
-  width: 82px;
-  height: 88px;
+  width: 84px;
+  height: 96px;
   padding: 0;
   border: none;
   background: transparent;
   cursor: pointer;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   overflow: visible;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .om-chat-fab:hover {
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 .om-toy-stage {
   --toy-flip: -1;
   --toy-tilt: 0deg;
   position: relative;
   width: 84px;
-  height: 98px;
+  height: 96px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   transform: scaleX(var(--toy-flip)) rotate(var(--toy-tilt));
   transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .om-toy-ground-shadow {
   position: absolute;
-  bottom: 3px;
+  bottom: 1px;
   left: 50%;
   transform: translateX(-50%);
   width: 58px;
-  height: 10px;
+  height: 8px;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 72%);
   pointer-events: none;
