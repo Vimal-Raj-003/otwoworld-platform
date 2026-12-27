@@ -28,251 +28,273 @@
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      padding-top: 64px;
+      padding-top: 48px;
       font-family: var(--font-sans);
-      background: var(--sand);
+      background: #F6F7F9;
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
     }
     a { text-decoration: none; color: inherit; }
 
-    /* Crisp 64px Glassy Header matching the main website */
+    /* Slim 48px Glassy Header matching the main website */
     .bk-header {
-      position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 900;
-      background: rgba(14, 21, 30, 0.90);
+      position: fixed; top: 0; left: 0; right: 0; height: 48px; z-index: 900;
+      background: rgba(14, 21, 30, 0.92);
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      display: flex; align-items: center; justify-content: space-between; gap: 24px;
-      padding: 0 clamp(20px, 4vw, 48px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 0 clamp(16px, 3.6vw, 40px);
     }
     .bk-logo { display: inline-flex; align-items: center; flex-shrink: 0; line-height: 1; }
     .bk-logo img {
-      height: 34px; width: auto; display: block;
+      height: 27px; width: auto; display: block;
       filter: brightness(1.24) contrast(1.08) saturate(1.18) drop-shadow(0 2px 10px rgba(56,189,248,0.32));
     }
-    .bk-nav { display: flex; align-items: center; gap: clamp(14px, 1.9vw, 26px); }
+    .bk-nav { display: flex; align-items: center; gap: clamp(12px, 1.7vw, 22px); }
     .bk-nav a {
-      display: inline-flex; align-items: center; line-height: 1; padding: 6px 0;
-      font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      display: inline-flex; align-items: center; line-height: 1; padding: 4px 0;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
       color: #F3F4F6; white-space: nowrap; transition: color 0.2s;
     }
     .bk-nav a:hover { color: #5EEAD4; }
-    .bk-user { font-size: 11.5px; font-weight: 700; color: #5EEAD4; white-space: nowrap; }
+    .bk-user { font-size: 11px; font-weight: 700; color: #5EEAD4; white-space: nowrap; }
 
     /* Crisp Top-Left Back Arrow */
     .bk-back {
-      position: fixed; top: 76px; left: clamp(16px, 2.8vw, 32px); z-index: 880;
-      padding: 6px; background: rgba(14, 21, 30, 0.55); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.18); border-radius: 50%; color: #FFFFFF; cursor: pointer;
+      position: fixed; top: 58px; left: clamp(12px, 2vw, 24px); z-index: 880;
+      padding: 5px; background: rgba(14, 21, 30, 0.6); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; color: #FFFFFF; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.22);
       transition: color 0.2s var(--ease), background 0.2s var(--ease), transform 0.2s var(--ease);
     }
-    .bk-back:hover { color: #5EEAD4; background: rgba(14, 21, 30, 0.85); transform: translateX(-2px); }
+    .bk-back:hover { color: #5EEAD4; background: rgba(14, 21, 30, 0.88); transform: translateX(-2px); }
 
-    /* Cinematic Studio Banner Header */
+    /* Compact Studio Banner (Saves Vertical Space for Zero-Scroll UX) */
     .bk-hero-band {
       position: relative;
-      min-height: 245px;
+      min-height: 92px;
       background-image: url('/assets/dest-hero-ladakh.jpg');
       background-size: cover;
       background-position: center 42%;
       display: flex;
-      align-items: flex-end;
-      padding: 46px clamp(18px, 4vw, 36px) 78px;
+      align-items: center;
+      padding: 16px clamp(18px, 4vw, 36px) 34px;
       overflow: hidden;
     }
     .bk-hero-band::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(13,22,32,0.55) 0%, rgba(13,22,32,0.72) 60%, rgba(13,22,32,0.92) 100%);
+      background: linear-gradient(180deg, rgba(13,22,32,0.62) 0%, rgba(13,22,32,0.88) 100%);
     }
     .bk-hero-inner {
       position: relative;
       z-index: 2;
-      max-width: 1180px;
+      max-width: 1160px;
       width: 100%;
       margin: 0 auto;
+      padding-left: 34px;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
     }
     .bk-eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 11px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
-      color: #5EEAD4; margin-bottom: 8px;
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #5EEAD4; margin-bottom: 3px;
     }
-    .bk-eyebrow::before { content: ""; width: 20px; height: 2px; background: #5EEAD4; }
+    .bk-eyebrow::before { content: ""; width: 16px; height: 2px; background: #5EEAD4; }
     .bk-h1 {
-      margin: 0; font-family: var(--font-serif); font-size: clamp(28px, 3.6vw, 44px);
-      font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; color: #FFFFFF;
+      margin: 0; font-family: var(--font-serif); font-size: clamp(20px, 2.3vw, 28px);
+      font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: #FFFFFF;
     }
     .bk-h1 em { font-style: normal; color: #5EEAD4; font-weight: 800; }
-    .bk-trust-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bk-trust-pills { display: flex; gap: 7px; flex-wrap: wrap; }
     .bk-trust-pill {
-      padding: 7px 13px; border-radius: 999px;
+      padding: 5px 11px; border-radius: 999px;
       background: rgba(255,255,255,0.12); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.22);
-      color: #FFFFFF; font-size: 11.5px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #FFFFFF; font-size: 10.5px; font-weight: 700;
     }
 
-    /* Page Shell Overlapping Hero Banner for Magazine Depth */
-    .bk-shell { position: relative; z-index: 4; max-width: 1180px; margin: -52px auto 0; padding: 0 clamp(18px, 4vw, 36px) 76px; }
+    /* Compact One-Screen Shell */
+    .bk-shell { position: relative; z-index: 4; max-width: 1160px; margin: -22px auto 0; padding: 0 clamp(16px, 3.6vw, 32px) 28px; }
     .bk-top { display: none; }
 
-    /* Modern 2-Column Split Studio Layout */
+    /* Clean 2-Column Split Studio Layout */
     .bk-layout {
-      display: grid; grid-template-columns: 360px 1fr; gap: 26px; align-items: start;
+      display: grid; grid-template-columns: 310px 1fr; gap: 20px; align-items: start;
     }
 
-    /* Left Sticky Expedition Preview + Live Summary */
-    .bk-aside { position: sticky; top: 76px; display: grid; gap: 16px; }
+    /* Left Compact Preview + Live Summary */
+    .bk-aside { position: sticky; top: 62px; display: grid; gap: 12px; }
     .bk-preview {
-      position: relative; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden;
-      background: var(--dark); box-shadow: 0 20px 44px rgba(28, 25, 23, 0.14);
+      position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden;
+      background: var(--dark); box-shadow: 0 14px 32px rgba(19, 34, 48, 0.14);
     }
     .bk-preview img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
     .bk-preview:hover img { transform: scale(1.04); }
     .bk-preview-scrim {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(14,18,24,0.08) 0%, rgba(14,18,24,0.18) 45%, rgba(14,18,24,0.92) 100%);
+      background: linear-gradient(180deg, rgba(14,18,24,0.06) 0%, rgba(14,18,24,0.22) 45%, rgba(14,18,24,0.92) 100%);
     }
-    .bk-preview-body { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 2; color: #FFFFFF; }
+    .bk-preview-body { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; color: #FFFFFF; }
     .bk-preview-badge {
-      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
       background: rgba(255,255,255,0.16); backdrop-filter: blur(8px);
       border: 1px solid rgba(255,255,255,0.24);
-      font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-      color: #FFFFFF; margin-bottom: 8px;
+      font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #FFFFFF; margin-bottom: 5px;
     }
     .bk-preview-body h2 {
-      margin: 0 0 6px; font-family: var(--font-serif); font-size: 24px; font-weight: 600; line-height: 1.16;
+      margin: 0 0 3px; font-family: var(--font-serif); font-size: 18px; font-weight: 800; line-height: 1.16;
     }
     .bk-preview-body p {
-      margin: 0; font-size: 12.5px; line-height: 1.5; color: rgba(255,255,255,0.84);
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      margin: 0; font-size: 11px; line-height: 1.4; color: rgba(255,255,255,0.82);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
 
     .bk-summary {
-      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-      padding: 18px 20px; box-shadow: 0 10px 26px rgba(28, 25, 23, 0.05);
+      background: var(--card); border: 1px solid rgba(19,34,48,0.08); border-radius: 16px;
+      padding: 14px 16px; box-shadow: 0 8px 22px rgba(19, 34, 48, 0.05);
     }
     .bk-sum-title {
-      font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--accent); margin: 0 0 12px;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin: 0 0 9px;
     }
-    .bk-sum-list { display: grid; gap: 9px; font-size: 13px; }
-    .bk-sum-row { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); }
+    .bk-sum-list { display: grid; gap: 6px; font-size: 12px; }
+    .bk-sum-row { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px dashed #E6E9EE; }
     .bk-sum-row:last-child { border-bottom: none; padding-bottom: 0; }
     .bk-sum-row span { color: var(--muted); }
     .bk-sum-row strong { color: var(--ink); font-weight: 700; text-align: right; }
 
-    /* Right Configuration Card */
+    /* Right Ultra-Clean Compact Form Card */
     .bk-form-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
-      padding: clamp(22px, 3vw, 34px);
-      box-shadow: 0 14px 36px rgba(28, 25, 23, 0.05);
+      background: var(--card); border: 1px solid rgba(19,34,48,0.08); border-radius: 18px;
+      padding: 18px 22px 20px;
+      box-shadow: 0 12px 30px rgba(19, 34, 48, 0.06);
     }
     .bk-sec-hd {
-      display: flex; align-items: center; gap: 10px;
-      margin: 26px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--sand-2);
+      display: flex; align-items: center; gap: 8px;
+      margin: 14px 0 9px; padding-bottom: 6px; border-bottom: 1px solid #EEF0F3;
     }
     .bk-sec-hd:first-child { margin-top: 0; }
     .bk-step-num {
-      width: 24px; height: 24px; border-radius: 50%;
+      width: 20px; height: 20px; border-radius: 50%;
       background: var(--accent-soft); color: var(--accent);
-      font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
     }
     .bk-sec-hd h3 {
-      margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: 0.04em;
+      margin: 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em;
       text-transform: uppercase; color: var(--ink);
     }
 
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 
     label.lbl {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 7px;
+      font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px;
     }
-    .accent-val { color: var(--accent); font-weight: 800; font-size: 12.5px; }
+    .accent-val { color: var(--accent); font-weight: 800; font-size: 11.5px; }
 
     input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
-      width: 100%; padding: 11px 14px;
-      border: 1.5px solid var(--line); border-radius: 12px;
-      font-size: 13.5px; font-family: var(--font-sans); color: var(--ink);
-      background: #FAF8F5; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      width: 100%; padding: 8.5px 11px;
+      border: 1.5px solid #E2E6EC; border-radius: 10px;
+      font-size: 12.5px; font-family: var(--font-sans); color: var(--ink);
+      background: #FAFBFD; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }
     textarea { resize: vertical; }
     input:focus, select:focus, textarea:focus {
       outline: none; border-color: var(--accent); background: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
     }
 
-    /* Expedition Teal Duration Slider */
+    /* Compact Duration Slider */
     input[type="range"] {
-      -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--pct, 40%), #DDD5C8 var(--pct, 40%), #DDD5C8 100%);
-      outline: none; cursor: pointer; margin: 12px 0 4px;
+      -webkit-appearance: none; appearance: none; width: 100%; height: 5px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--pct, 40%), #DCE2EA var(--pct, 40%), #DCE2EA 100%);
+      outline: none; cursor: pointer; margin: 10px 0 2px;
     }
     input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
-      background: var(--dark); border: 3px solid #FFFFFF;
-      box-shadow: 0 2px 10px rgba(15, 118, 110, 0.42); cursor: pointer;
+      -webkit-appearance: none; width: 17px; height: 17px; border-radius: 50%;
+      background: var(--dark); border: 2.5px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.42); cursor: pointer;
     }
     input[type="range"]::-moz-range-thumb {
-      width: 20px; height: 20px; border-radius: 50%;
-      background: var(--dark); border: 3px solid #FFFFFF; cursor: pointer;
+      width: 17px; height: 17px; border-radius: 50%;
+      background: var(--dark); border: 2.5px solid #FFFFFF; cursor: pointer;
     }
 
-    /* Riders Stepper */
+    /* Compact Riders Stepper */
     .stepper {
-      display: inline-flex; align-items: center; gap: 14px;
-      border: 1.5px solid var(--line); border-radius: 12px; padding: 5px 10px; background: #FAF8F5;
+      display: inline-flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px;
+      border: 1.5px solid #E2E6EC; border-radius: 10px; padding: 3px 8px; background: #FAFBFD;
     }
     .step-btn {
-      width: 30px; height: 30px; border-radius: 8px; border: none;
-      background: var(--sand-2); color: var(--ink); font-size: 16px; font-weight: 700; cursor: pointer;
+      width: 26px; height: 26px; border-radius: 7px; border: none;
+      background: #EAEFF4; color: var(--ink); font-size: 15px; font-weight: 700; cursor: pointer;
       transition: background 0.2s, color 0.2s;
     }
     .step-btn:hover { background: var(--accent); color: #FFFFFF; }
-    .step-val { font-weight: 700; min-width: 66px; text-align: center; font-size: 13.5px; }
+    .step-val { font-weight: 700; min-width: 64px; text-align: center; font-size: 12.5px; }
 
-    /* Clean Option Cards (Zero Default Prices) */
+    /* Compact 1-Line Option Pills */
     .opt-card {
-      border: 1.5px solid var(--line); background: #FAF8F5; border-radius: 13px;
-      padding: 12px 14px; cursor: pointer; text-align: left; font-family: var(--font-sans);
+      border: 1.5px solid #E2E6EC; background: #FAFBFD; border-radius: 10px;
+      padding: 8px 10px; cursor: pointer; text-align: center; font-family: var(--font-sans);
       transition: all 0.2s var(--ease);
     }
     .opt-card:hover { border-color: #99F6E4; background: #FFFFFF; }
     .opt-card.active {
       border-color: var(--accent); background: var(--accent-soft);
-      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.12);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.12);
     }
-    .opt-card .t { font-weight: 700; font-size: 13px; color: var(--ink); display: block; }
+    .opt-card .t { font-weight: 700; font-size: 11.5px; color: var(--ink); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .opt-card.active .t { color: var(--accent); }
-    .opt-card .s { font-size: 11px; color: var(--muted); margin-top: 2px; display: block; }
+    .opt-card .s { display: none; }
+
+    /* Collapsible Optional Preferences */
+    .bk-more-details {
+      margin-top: 10px;
+      border: 1px dashed #DCE2EA;
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: #FAFBFD;
+    }
+    .bk-more-details summary {
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bk-more-details summary::-webkit-details-marker { display: none; }
+    .bk-more-body { margin-top: 10px; display: grid; gap: 10px; }
 
     /* Add-on Toggle Pills */
-    .addon-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .addon-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .addon-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 14px; border-radius: 999px;
-      border: 1.5px solid var(--line); background: #FAF8F5;
-      font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 999px;
+      border: 1.5px solid #E2E6EC; background: #FFFFFF;
+      font-size: 11px; font-weight: 600; color: var(--ink); cursor: pointer;
       transition: all 0.2s var(--ease);
     }
-    .addon-pill.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .addon-pill.active { background: var(--dark); color: #FFFFFF; border-color: var(--dark); }
 
-    /* Primary Terracotta GET QUOTE CTA */
-    .cta-wrap { margin-top: 24px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    /* Primary GET QUOTE CTA */
+    .cta-wrap { margin-top: 14px; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
     .btn {
-      padding: 13px 28px; border-radius: 999px; border: none;
-      font-family: var(--font-sans); font-size: 12.5px; font-weight: 700;
+      padding: 11px 24px; border-radius: 999px; border: none;
+      font-family: var(--font-sans); font-size: 12px; font-weight: 700;
       letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.2s;
@@ -280,17 +302,17 @@
     .btn:hover { transform: translateY(-2px); }
     .btn-primary {
       background: linear-gradient(135deg, #132230 0%, #1B3245 100%); color: #FFFFFF;
-      box-shadow: 0 10px 24px rgba(19, 34, 48, 0.3);
+      box-shadow: 0 8px 20px rgba(19, 34, 48, 0.26);
     }
-    .btn-primary:hover { background: linear-gradient(135deg, #0F766E 0%, #134E4A 100%); box-shadow: 0 14px 30px rgba(15, 118, 110, 0.4); }
+    .btn-primary:hover { background: linear-gradient(135deg, #0F766E 0%, #134E4A 100%); box-shadow: 0 12px 26px rgba(15, 118, 110, 0.36); }
     .btn-dark { background: var(--ink); color: #FFFFFF; }
     .btn-wa { background: var(--wa); color: #04140a; }
     .btn-outline { background: #FFFFFF; color: var(--ink); border: 1.5px solid var(--line); }
 
     .trust-strip {
-      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px;
-      padding-top: 16px; border-top: 1px solid var(--sand-2);
-      font-size: 12px; color: var(--muted); font-weight: 500;
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px;
+      padding-top: 10px; border-top: 1px solid #EEF0F3;
+      font-size: 11px; color: var(--muted); font-weight: 600;
     }
 
     /* Modals (Quote Proposal & OTP Login) */
@@ -452,23 +474,16 @@
         </div>
       </aside>
 
-      <!-- Right Configuration Card -->
+      <!-- Right Compact One-Screen Quote Form -->
       <section class="bk-form-card">
         <div class="bk-sec-hd">
           <span class="bk-step-num">1</span>
-          <h3>Destination &amp; Schedule</h3>
+          <h3>Trip Essentials</h3>
         </div>
-        <div style="margin-bottom:14px;">
-          <label class="lbl" for="tripSelect"><span>Choose Destination / Place</span></label>
-          <select id="tripSelect"></select>
-        </div>
-        <div class="grid2" style="margin-bottom:14px;align-items:center;">
+        <div class="grid3" style="margin-bottom:10px;">
           <div>
-            <label class="lbl" for="daysRange">
-              <span>Duration</span>
-              <span class="accent-val" id="daysLabel">5 Nights / 6 Days</span>
-            </label>
-            <input id="daysRange" type="range" min="3" max="14" value="6" />
+            <label class="lbl" for="tripSelect"><span>Destination</span></label>
+            <select id="tripSelect"></select>
           </div>
           <div>
             <label class="lbl" for="citySelect"><span>Departure City</span></label>
@@ -483,106 +498,79 @@
               <option value="Kolkata (CCU)">Kolkata (CCU)</option>
             </select>
           </div>
+          <div>
+            <label class="lbl" for="dateInput"><span>Travel Date</span></label>
+            <input id="dateInput" type="date" />
+          </div>
         </div>
         <div class="grid2" style="align-items:center;">
           <div>
-            <label class="lbl"><span>Group Size / Riders</span></label>
+            <label class="lbl" for="daysRange">
+              <span>Duration</span>
+              <span class="accent-val" id="daysLabel">5 Nights / 6 Days</span>
+            </label>
+            <input id="daysRange" type="range" min="3" max="14" value="6" />
+          </div>
+          <div>
+            <label class="lbl"><span>Group Size / Travelers</span></label>
             <div class="stepper">
               <button type="button" class="step-btn" id="rMinus">&minus;</button>
               <span class="step-val" id="ridersVal">1 Rider</span>
               <button type="button" class="step-btn" id="rPlus">+</button>
             </div>
           </div>
-          <div>
-            <label class="lbl" for="dateInput"><span>Preferred Travel Date</span></label>
-            <input id="dateInput" type="date" />
-          </div>
         </div>
 
         <div class="bk-sec-hd">
           <span class="bk-step-num">2</span>
-          <h3>Riding Style</h3>
+          <h3>Bike &amp; Stay</h3>
         </div>
-        <div class="grid3" id="paceGroup">
-          <button type="button" class="opt-card" data-val="Scenic Cruiser">
-            <span class="t">Scenic Cruiser</span>
-            <span class="s">Relaxed pace &amp; viewpoints</span>
-          </button>
-          <button type="button" class="opt-card active" data-val="Balanced Explorer">
-            <span class="t">Balanced Explorer</span>
-            <span class="s">Curves, culture &amp; comfort</span>
-          </button>
-          <button type="button" class="opt-card" data-val="Off-Road Adventure">
-            <span class="t">Off-Road Adventure</span>
-            <span class="s">Mountain passes &amp; trails</span>
-          </button>
+        <div class="grid4" id="bikeGroup">
+          <button type="button" class="opt-card" data-val="own" data-label="Own Bike"><span class="t">Own Bike</span></button>
+          <button type="button" class="opt-card" data-val="classic350" data-label="RE Classic 350"><span class="t">RE Classic 350</span></button>
+          <button type="button" class="opt-card active" data-val="himalayan" data-label="RE Himalayan 450"><span class="t">RE Himalayan 450</span></button>
+          <button type="button" class="opt-card" data-val="bmw310" data-label="BMW G 310 GS"><span class="t">BMW G 310 GS</span></button>
         </div>
+        <div class="grid2" style="margin-top:8px;" id="stayGroup">
+          <button type="button" class="opt-card active" data-val="sharing" data-label="Twin Sharing"><span class="t">Twin Sharing Stay</span></button>
+          <button type="button" class="opt-card" data-val="private" data-label="Private Room"><span class="t">Private Single Room</span></button>
+        </div>
+
+        <details class="bk-more-details">
+          <summary><span>Optional: Riding Style &amp; Add-Ons (Defaults Selected)</span><span>+ Customize</span></summary>
+          <div class="bk-more-body">
+            <div class="grid3" id="paceGroup">
+              <button type="button" class="opt-card" data-val="Scenic Cruiser"><span class="t">Scenic Cruiser</span></button>
+              <button type="button" class="opt-card active" data-val="Balanced Explorer"><span class="t">Balanced Explorer</span></button>
+              <button type="button" class="opt-card" data-val="Off-Road Adventure"><span class="t">Off-Road Adventure</span></button>
+            </div>
+            <div class="addon-row" id="addonGroup">
+              <button type="button" class="addon-pill active" data-val="Backup Van & Mechanic">&#10003; Backup Van &amp; Mechanic</button>
+              <button type="button" class="addon-pill" data-val="Riding Gear Kit">Riding Gear Kit</button>
+              <button type="button" class="addon-pill" data-val="Trip Photographer">Trip Photographer</button>
+              <button type="button" class="addon-pill" data-val="Airport Pickup">Airport Pickup</button>
+            </div>
+          </div>
+        </details>
 
         <div class="bk-sec-hd">
           <span class="bk-step-num">3</span>
-          <h3>Motorcycle &amp; Stay</h3>
+          <h3>Your Contact</h3>
         </div>
-        <div class="grid4" id="bikeGroup">
-          <button type="button" class="opt-card" data-val="own" data-label="Bring My Own Bike">
-            <span class="t">Bring My Own Bike</span>
-            <span class="s">Join with your motorcycle</span>
-          </button>
-          <button type="button" class="opt-card" data-val="classic350" data-label="RE Classic 350">
-            <span class="t">RE Classic 350</span>
-            <span class="s">Comfortable highway cruiser</span>
-          </button>
-          <button type="button" class="opt-card active" data-val="himalayan" data-label="RE Himalayan 450">
-            <span class="t">RE Himalayan 450</span>
-            <span class="s">Built for all terrains</span>
-          </button>
-          <button type="button" class="opt-card" data-val="bmw310" data-label="BMW G 310 GS">
-            <span class="t">BMW G 310 GS</span>
-            <span class="s">Premium adventure tourer</span>
-          </button>
-        </div>
-        <div class="grid2" style="margin-top:10px;" id="stayGroup">
-          <button type="button" class="opt-card active" data-val="sharing" data-label="Twin Sharing">
-            <span class="t">Twin Sharing Stay</span>
-            <span class="s">Handpicked boutique hotels</span>
-          </button>
-          <button type="button" class="opt-card" data-val="private" data-label="Private Room">
-            <span class="t">Private Single Room</span>
-            <span class="s">Your own dedicated room</span>
-          </button>
-        </div>
-
-        <div class="bk-sec-hd">
-          <span class="bk-step-num">4</span>
-          <h3>Optional Add-Ons</h3>
-        </div>
-        <div class="addon-row" id="addonGroup">
-          <button type="button" class="addon-pill active" data-val="Backup Van & Mechanic">&#10003; Backup Van &amp; Mechanic</button>
-          <button type="button" class="addon-pill" data-val="Riding Gear Kit">Riding Gear Kit</button>
-          <button type="button" class="addon-pill" data-val="Trip Photographer">Trip Photographer</button>
-          <button type="button" class="addon-pill" data-val="Airport Pickup">Airport Pickup</button>
-        </div>
-
-        <div class="bk-sec-hd">
-          <span class="bk-step-num">5</span>
-          <h3>Rider Details</h3>
-        </div>
-        <div class="grid2" style="margin-bottom:12px;">
-          <input id="nameInput" type="text" placeholder="Your Full Name" />
-          <input id="phoneInput" type="tel" placeholder="WhatsApp Number" />
-        </div>
-        <div style="margin-bottom:12px;">
+        <div class="grid3">
+          <input id="nameInput" type="text" placeholder="Full Name *" />
+          <input id="phoneInput" type="tel" placeholder="WhatsApp Number *" />
           <input id="emailInput" type="email" placeholder="Email Address" />
         </div>
-        <textarea id="notesInput" rows="2" placeholder="Special requests, pillion rider, dietary preferences..."></textarea>
 
         <div class="cta-wrap">
-          <button type="button" class="btn btn-primary" id="quoteBtn" style="flex:1;">Get Instant Quote &rarr;</button>
+          <input id="notesInput" type="text" placeholder="Optional note (pillion, hotel preference...)" />
+          <button type="button" class="btn btn-primary" id="quoteBtn">Get Instant Quote &rarr;</button>
         </div>
 
         <div class="trust-strip">
           <span>&#10003; Road Captain Led</span>
           <span>&#10003; Mechanic &amp; Backup Van</span>
-          <span>&#10003; Transparent GST Quote</span>
           <span>&#10003; Instant PDF &amp; WhatsApp Summary</span>
         </div>
       </section>
