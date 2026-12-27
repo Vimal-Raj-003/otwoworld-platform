@@ -1061,65 +1061,148 @@ body.om-immersive-bg .om-footer { position: relative; z-index: 2; }
   --toy-flip: -1;
   --toy-tilt: 0deg;
   position: relative;
-  width: 82px;
-  height: 88px;
+  width: 84px;
+  height: 98px;
   display: flex;
   align-items: center;
   justify-content: center;
   transform: scaleX(var(--toy-flip)) rotate(var(--toy-tilt));
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.om-toy-ground-shadow {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 72%);
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.om-toy-stage.launching .om-toy-ground-shadow {
+  transform: translateX(-50%) scaleX(0.82);
+  opacity: 0.7;
+}
+.om-toy-chassis {
+  position: relative;
+  width: 76px;
+  height: 99.6px;
+  transform-origin: 35% 88%;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: omToyIdle 2.1s ease-in-out infinite;
+}
+.om-toy-stage.launching .om-toy-chassis {
+  animation: none;
+  transform: translateY(-3px) rotate(-12deg) scale(1.02);
+}
+.om-toy-stage.riding .om-toy-chassis {
+  animation: omToyDriveSuspension 0.26s ease-in-out infinite;
+}
+.om-toy-stage.braking .om-toy-chassis {
+  animation: none;
+  transform: translateY(2px) rotate(8deg);
 }
 .om-toy-rider-img {
   position: relative;
   z-index: 2;
-  width: 76px;
-  height: auto;
+  width: 100%;
+  height: 100%;
   display: block;
   pointer-events: none;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.32));
-  animation: omToyIdle 2.2s ease-in-out infinite;
-  transform-origin: 50% 85%;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
 }
-.om-toy-stage.riding .om-toy-rider-img {
-  animation: omToyRideFast 0.38s ease-in-out infinite;
+.om-toy-fx-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+.om-toy-beam {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.om-toy-stage.launching .om-toy-beam,
+.om-toy-stage.riding .om-toy-beam {
+  opacity: 1;
+}
+.om-toy-wheel-spin {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.om-toy-stage.launching .om-toy-wheel-spin,
+.om-toy-stage.riding .om-toy-wheel-spin {
+  opacity: 1;
+  animation: omToyWheelRPM 0.22s linear infinite;
+}
+.om-toy-stage.braking .om-toy-wheel-spin {
+  opacity: 0.55;
+  animation: omToyWheelRPM 0.75s linear infinite;
+}
+@keyframes omToyWheelRPM {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
 }
 @keyframes omToyIdle {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50%      { transform: translateY(-2.5px) rotate(-1deg); }
+  50%      { transform: translateY(-1.6px) rotate(-0.6deg); }
 }
-@keyframes omToyRideFast {
-  0%, 100% { transform: translateY(0px) rotate(-2.5deg); }
-  50%      { transform: translateY(-4px) rotate(2deg); }
+@keyframes omToyDriveSuspension {
+  0%   { transform: translateY(0px) rotate(3.5deg); }
+  50%  { transform: translateY(-3.2px) rotate(5.2deg); }
+  100% { transform: translateY(0px) rotate(3.5deg); }
 }
 .om-toy-puff {
   position: absolute;
   left: -4px;
-  bottom: 18px;
-  width: 11px;
-  height: 11px;
+  bottom: 22px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 4px -2px 0 -1px rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 4px -2px 0 -1px rgba(255, 255, 255, 0.8);
   z-index: 1;
   pointer-events: none;
   opacity: 0;
 }
+.om-toy-stage.launching .om-toy-puff,
 .om-toy-stage.riding .om-toy-puff {
-  animation: omToyPuff 0.72s ease-out infinite;
+  animation: omToyPuff 0.62s ease-out infinite;
 }
-.om-toy-puff.p2 {
-  width: 8px;
-  height: 8px;
-  left: 2px;
-  bottom: 16px;
-}
-.om-toy-stage.riding .om-toy-puff.p2 {
-  animation-delay: 0.36s;
-}
+.om-toy-puff.p2 { width: 9px; height: 9px; left: 1px; bottom: 20px; }
+.om-toy-puff.p3 { width: 7px; height: 7px; left: 4px; bottom: 25px; }
+.om-toy-stage.launching .om-toy-puff.p2,
+.om-toy-stage.riding .om-toy-puff.p2 { animation-delay: 0.2s; }
+.om-toy-stage.launching .om-toy-puff.p3,
+.om-toy-stage.riding .om-toy-puff.p3 { animation-delay: 0.4s; }
 @keyframes omToyPuff {
-  0%   { transform: translate3d(6px, 0px, 0) scale(0.45); opacity: 0.92; }
-  65%  { opacity: 0.65; }
-  100% { transform: translate3d(-22px, -10px, 0) scale(1.4); opacity: 0; }
+  0%   { transform: translate3d(8px, 0px, 0) scale(0.4); opacity: 0.95; }
+  60%  { opacity: 0.7; }
+  100% { transform: translate3d(-28px, -12px, 0) scale(1.55); opacity: 0; }
+}
+.om-toy-speed {
+  position: absolute;
+  left: -14px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.85));
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+}
+.om-toy-speed.s1 { top: 30px; width: 22px; }
+.om-toy-speed.s2 { top: 54px; width: 16px; }
+.om-toy-stage.riding .om-toy-speed {
+  animation: omToySpeedLine 0.44s linear infinite;
+}
+.om-toy-stage.riding .om-toy-speed.s2 { animation-delay: 0.22s; }
+@keyframes omToySpeedLine {
+  0%   { transform: translateX(12px); opacity: 0; }
+  30%  { opacity: 0.9; }
+  100% { transform: translateX(-28px); opacity: 0; }
 }
 .om-chat-avatar-img {
   width: 30px;

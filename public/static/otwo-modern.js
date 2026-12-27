@@ -231,9 +231,45 @@
 
     var toyLauncherHtml =
       '<div class="om-toy-stage" id="omToyStage" aria-hidden="true">' +
+        '<span class="om-toy-ground-shadow"></span>' +
         '<span class="om-toy-puff p1"></span>' +
         '<span class="om-toy-puff p2"></span>' +
-        '<img class="om-toy-rider-img" src="/assets/chatbot-rider-toy.png" alt="Otwo Ride Assistant" />' +
+        '<span class="om-toy-puff p3"></span>' +
+        '<span class="om-toy-speed s1"></span>' +
+        '<span class="om-toy-speed s2"></span>' +
+        '<div class="om-toy-chassis">' +
+          '<img class="om-toy-rider-img" src="/assets/chatbot-rider-toy.png?v=2" alt="Otwo Ride Assistant" />' +
+          '<svg class="om-toy-fx-svg" viewBox="0 0 244 320" overflow="visible">' +
+            '<defs>' +
+              '<linearGradient id="omBeamGrad" x1="0" y1="0.5" x2="1" y2="0.5">' +
+                '<stop offset="0%" stop-color="#FEF08A" stop-opacity="0.72"/>' +
+                '<stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            /* Headlight Driving Beam */
+            '<polygon class="om-toy-beam" points="196,178 292,146 292,232 196,202" fill="url(#omBeamGrad)"/>' +
+            /* Spinning Rear Wheel Spokes Overlay (exact center 70, 248) */
+            '<g transform="translate(70,248) scale(0.84,1)">' +
+              '<g class="om-toy-wheel-spin">' +
+                '<circle r="19" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="6 6"/>' +
+                '<line x1="-16" y1="0" x2="16" y2="0" stroke="rgba(255,255,255,0.58)" stroke-width="1.8"/>' +
+                '<line x1="0" y1="-16" x2="0" y2="16" stroke="rgba(255,255,255,0.58)" stroke-width="1.8"/>' +
+                '<line x1="-11" y1="-11" x2="11" y2="11" stroke="rgba(255,255,255,0.42)" stroke-width="1.5"/>' +
+                '<line x1="11" y1="-11" x2="-11" y2="11" stroke="rgba(255,255,255,0.42)" stroke-width="1.5"/>' +
+              '</g>' +
+            '</g>' +
+            /* Spinning Front Wheel Spokes Overlay (exact center 196, 268) */
+            '<g transform="translate(196,268) scale(0.84,1)">' +
+              '<g class="om-toy-wheel-spin">' +
+                '<circle r="24" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2.2" stroke-dasharray="7 7"/>' +
+                '<line x1="-21" y1="0" x2="21" y2="0" stroke="rgba(255,255,255,0.62)" stroke-width="2"/>' +
+                '<line x1="0" y1="-21" x2="0" y2="21" stroke="rgba(255,255,255,0.62)" stroke-width="2"/>' +
+                '<line x1="-15" y1="-15" x2="15" y2="15" stroke="rgba(255,255,255,0.45)" stroke-width="1.6"/>' +
+                '<line x1="15" y1="-15" x2="-15" y2="15" stroke="rgba(255,255,255,0.45)" stroke-width="1.6"/>' +
+              '</g>' +
+            '</g>' +
+          '</svg>' +
+        '</div>' +
       '</div>';
     var toyAvatarHtml = '<img class="om-chat-avatar-img" src="/assets/chatbot-rider-toy.png" alt="Otwo" />';
     var sendSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
@@ -475,24 +511,39 @@
         // 2->3 (Left to Right): face right
         // 3->0 (Top to Bottom on Right): face left + slight descent tilt
         var flip = (from === 0 && to === 1) || (from === 3 && to === 0);
-        var tilt = (from === 1 && to === 2) ? "-12deg" : ((from === 3 && to === 0) ? "10deg" : "0deg");
+        var tilt = (from === 1 && to === 2) ? "-10deg" : ((from === 3 && to === 0) ? "9deg" : "0deg");
         if (toyStage) {
           toyStage.style.setProperty("--toy-flip", flip ? "-1" : "1");
           toyStage.style.setProperty("--toy-tilt", tilt);
-          toyStage.classList.add("riding");
+          toyStage.classList.remove("braking");
+          toyStage.classList.add("launching");
         }
-        placeAtCorner(to, false);
+
+        // Phase 1: 320ms Wheelie Rev-Up Launch -> Phase 2: Full-Throttle Drive
+        setTimeout(function () {
+          if (toyStage) {
+            toyStage.classList.remove("launching");
+            toyStage.classList.add("riding");
+          }
+          placeAtCorner(to, false);
+        }, 320);
 
         clearTimeout(rideEndTimer);
+        // Phase 3: Brake & Nose-Dive Park at destination corner
         rideEndTimer = setTimeout(function () {
           if (toyStage) {
             toyStage.classList.remove("riding");
+            toyStage.classList.add("braking");
             toyStage.style.setProperty("--toy-tilt", "0deg");
-            // Park facing inward nicely
-            toyStage.style.setProperty("--toy-flip", (to === 0 || to === 3) ? "-1" : "1");
           }
-          scheduleNextRide(); // Pause 3 seconds at this corner!
-        }, 2450);
+          setTimeout(function () {
+            if (toyStage) {
+              toyStage.classList.remove("braking");
+              toyStage.style.setProperty("--toy-flip", (to === 0 || to === 3) ? "-1" : "1");
+            }
+            scheduleNextRide(); // Pause 3 seconds at this corner!
+          }, 340);
+        }, 2700);
       }, 3000);
     }
 
