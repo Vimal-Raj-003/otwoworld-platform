@@ -254,7 +254,6 @@
   <!-- ====================================================================== -->
   <div id="internationalChapter">
     <section class="om-co-hero" id="omCoHero">
-      <div class="om-co-topbar" id="omCoTopbar"></div>
       <div class="om-co-bg-layer" id="omCoBgLayer"></div>
       <div class="om-co-scrim"></div>
 
@@ -459,7 +458,6 @@
       const coBg = document.getElementById('omCoBgLayer');
       const coLeft = document.getElementById('omCoLeft');
       const coQueue = document.getElementById('omCoQueue');
-      const coTop = document.getElementById('omCoTopbar');
       const coFill = document.getElementById('omCoFill');
       const coIdxEl = document.getElementById('omCoIndex');
       let coCur = 0, coTimer = null;
@@ -496,14 +494,6 @@
         }
       }
 
-      function coAnimBar() {
-        coTop.style.transition = 'none';
-        coTop.style.width = '0%';
-        void coTop.offsetWidth;
-        coTop.style.transition = `width ${CO_MS}ms linear`;
-        coTop.style.width = '100%';
-      }
-
       function coGo(nextIdx, cardEl) {
         clearTimeout(coTimer);
         nextIdx = (nextIdx + INTL_SLIDES.length) % INTL_SLIDES.length;
@@ -534,7 +524,6 @@
         setTimeout(() => { coSetText(coCur); coLeft.classList.remove('switching'); }, 220);
         coImgs.forEach((im, i) => im.classList.toggle('active', i === coCur));
         coRenderQueue();
-        coAnimBar();
         coTimer = setTimeout(() => coGo(coCur + 1, coQueue.querySelector('.om-co-card')), CO_MS);
       }
 
@@ -542,7 +531,6 @@
       document.getElementById('omCoPrev').onclick = () => coGo(coCur - 1, null);
       coSetText(0);
       coRenderQueue();
-      coAnimBar();
       coTimer = setTimeout(() => coGo(1, coQueue.querySelector('.om-co-card')), CO_MS);
     })();
   </script>
