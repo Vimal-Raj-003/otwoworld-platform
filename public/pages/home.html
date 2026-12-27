@@ -270,14 +270,6 @@
 
         <div class="om-co-right">
           <div class="om-co-queue" id="omCoQueue"></div>
-          <div class="om-co-controls">
-            <div class="om-co-arrows">
-              <button type="button" class="om-co-arrow" id="omCoPrev" aria-label="Previous">&#8249;</button>
-              <button type="button" class="om-co-arrow" id="omCoNext" aria-label="Next">&#8250;</button>
-            </div>
-            <div class="om-co-track"><div class="om-co-track-fill" id="omCoFill" style="width:12.5%;"></div></div>
-            <div class="om-co-index" id="omCoIndex">01</div>
-          </div>
         </div>
       </div>
     </section>
@@ -458,8 +450,6 @@
       const coBg = document.getElementById('omCoBgLayer');
       const coLeft = document.getElementById('omCoLeft');
       const coQueue = document.getElementById('omCoQueue');
-      const coFill = document.getElementById('omCoFill');
-      const coIdxEl = document.getElementById('omCoIndex');
       let coCur = 0, coTimer = null;
       const CO_MS = 5200;
 
@@ -477,8 +467,6 @@
         document.getElementById('omCoTitle').innerHTML = s.title.replace('\n', '<br>');
         document.getElementById('omCoDesc').textContent = s.desc;
         document.getElementById('omCoCta').href = '/booking?trip=' + encodeURIComponent(s.slug);
-        coIdxEl.textContent = String(i + 1).padStart(2, '0');
-        coFill.style.width = (((i + 1) / INTL_SLIDES.length) * 100) + '%';
       }
 
       function coRenderQueue() {
@@ -527,8 +515,6 @@
         coTimer = setTimeout(() => coGo(coCur + 1, coQueue.querySelector('.om-co-card')), CO_MS);
       }
 
-      document.getElementById('omCoNext').onclick = () => coGo(coCur + 1, coQueue.querySelector('.om-co-card'));
-      document.getElementById('omCoPrev').onclick = () => coGo(coCur - 1, null);
       coSetText(0);
       coRenderQueue();
       coTimer = setTimeout(() => coGo(1, coQueue.querySelector('.om-co-card')), CO_MS);
