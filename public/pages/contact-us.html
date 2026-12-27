@@ -10,280 +10,384 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/otwo-modern.css?v=52" />
   <style>
-    /* Contact Us — Compact 2026 Expedition Concierge Studio */
-    .om-ct-hero {
-      position: relative;
-      min-height: 310px;
+    /* ==========================================================================
+       OTWO WORLD — SINGLE-SCREEN TOP & BOTTOM CURVED SPLIT CONTACT US
+       Top    : Full-Width Travel Expedition Hero + Contact Us + Story + S-Wave
+       Bottom : Side-by-Side Contact Details (Left) & Glass Message Form (Right)
+       ========================================================================== */
+    html, body {
+      background: #F4F2EC;
+      color: #0E151E;
+    }
+
+    .ct-page {
+      min-height: calc(100vh - 64px);
       display: flex;
-      align-items: flex-end;
-      padding: 110px 6vw 68px;
-      background-image: url('/assets/dest-hero-alps.jpg');
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 10% 82%, rgba(15, 118, 110, 0.10) 0%, transparent 42%),
+        radial-gradient(circle at 90% 78%, rgba(12, 59, 77, 0.11) 0%, transparent 45%),
+        linear-gradient(180deg, #F5F3EE 0%, #EFECE4 100%);
+    }
+
+    .ct-wrap {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 36px);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ---------- TOP HALF: FULL-WIDTH TRAVEL IMAGE HERO + CURVED WAVE ---------- */
+    .ct-hero {
+      position: relative;
+      height: 242px;
+      display: flex;
+      align-items: center;
+      background-image: url('/assets/prep-expedition-bike.jpg');
       background-size: cover;
       background-position: center 42%;
-      color: #fff;
+      color: #FFFFFF;
       overflow: hidden;
+      flex-shrink: 0;
     }
-    .om-ct-hero::after {
+    .ct-hero::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(14,17,22,0.52) 0%, rgba(14,17,22,0.48) 45%, rgba(14,17,22,0.88) 100%);
+      background: linear-gradient(
+        98deg,
+        rgba(8, 20, 30, 0.84) 0%,
+        rgba(12, 42, 56, 0.66) 52%,
+        rgba(10, 26, 38, 0.42) 100%
+      );
       z-index: 1;
     }
-    .om-ct-hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 720px;
+    .ct-hero-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding-bottom: 24px;
     }
-    .om-ct-hero-inner .om-eyebrow {
-      color: #5EEAD4;
-      font-size: 12px;
+    .ct-hero-copy {
+      max-width: 600px;
+    }
+    .ct-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      display: inline-block;
+      color: #5EEAD4;
       margin-bottom: 8px;
     }
-    .om-ct-hero-inner h1 {
-      font-size: clamp(32px, 4.4vw, 48px);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      margin: 0 0 10px;
-      color: #fff;
+    .ct-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: #5EEAD4;
+      border-radius: 99px;
     }
-    .om-ct-hero-inner p {
-      font-size: 15.5px;
-      line-height: 1.6;
-      color: rgba(255,255,255,0.86);
+    .ct-hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(32px, 3.8vw, 46px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+    .ct-hero-sub {
       margin: 0;
-      max-width: 560px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.90);
+      max-width: 540px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.30);
     }
 
-    .om-ct-section {
-      background: #F5F1EA;
-      padding: 0 0 80px;
+    /* Right Glassy Live Status Pill on Hero */
+    .ct-hero-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(14, 24, 34, 0.56);
+      backdrop-filter: blur(18px) saturate(175%);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 16px 36px rgba(0, 0, 0, 0.26);
+      flex-shrink: 0;
     }
-    .om-ct-shell {
+    .ct-live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 12px #34D399;
+      flex-shrink: 0;
+    }
+    .ct-hero-pill strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .ct-hero-pill span {
+      display: block;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.80);
+      margin-top: 1px;
+    }
+
+    /* Flowing Curved S-Wave Bottom Divider */
+    .ct-hero-wave {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 54px;
+      z-index: 3;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* ---------- BOTTOM HALF: SIDE-BY-SIDE CONTACT DETAILS + SEND MESSAGE ---------- */
+    .ct-lower {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 6px 0 22px;
       position: relative;
       z-index: 4;
-      margin-top: -38px;
+    }
+    .ct-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 24px;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 26px;
       align-items: stretch;
     }
 
-    /* Left Compact 2-Col Form Card */
-    .om-ct-form-card {
-      background: #FFFFFF;
-      border-radius: 22px;
-      padding: 34px 36px;
-      border: 1px solid rgba(20,23,26,0.08);
-      box-shadow: 0 20px 48px rgba(20,23,26,0.09);
-    }
-    .om-ct-form-head {
-      margin-bottom: 22px;
-    }
-    .om-ct-form-head span {
-      font-size: 11.5px;
+    .ct-col-head h2 {
+      margin: 0 0 3px;
+      font-size: 21px;
       font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #0F766E;
-    }
-    .om-ct-form-head h2 {
-      font-size: 26px;
-      font-weight: 800;
-      color: #14171A;
-      margin: 4px 0 0;
       letter-spacing: -0.02em;
+      color: #0E151E;
     }
-    .om-ct-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .om-ct-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .om-ct-row .om-ct-field {
-      margin-bottom: 0;
-    }
-    .om-ct-field label {
-      font-size: 12px;
-      font-weight: 700;
-      color: #374151;
-      letter-spacing: 0.02em;
-    }
-    .om-ct-field input,
-    .om-ct-field textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid rgba(20,23,26,0.15);
-      border-radius: 12px;
-      background: #F9FAFB;
-      font-family: inherit;
-      font-size: 14px;
-      color: #14171A;
-      outline: none;
-      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-      box-sizing: border-box;
-    }
-    .om-ct-field input:focus,
-    .om-ct-field textarea:focus {
-      border-color: #0F766E;
-      background: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(15,118,110,0.12);
-    }
-    .om-ct-submit {
-      width: 100%;
-      padding: 14px 24px;
-      border: none;
-      border-radius: 999px;
-      background: #14171A;
-      color: #FFFFFF;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .om-ct-submit:hover {
-      background: #0F766E;
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(15,118,110,0.3);
+    .ct-col-head p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: #525E6C;
     }
 
-    /* Right Dark Concierge Panel (Zero Bullets) */
-    .om-ct-info-card {
-      background: #14171A;
-      color: #FFFFFF;
-      border-radius: 22px;
-      padding: 34px 32px;
+    /* Left Column: 4 Stacked Frosted Glass Contact Details Cards */
+    .ct-details-col {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 22px;
-      box-shadow: 0 20px 48px rgba(20,23,26,0.22);
     }
-    .om-ct-info-card h3 {
-      font-size: 24px;
-      font-weight: 800;
-      color: #FFFFFF;
-      margin: 6px 0 8px;
-      letter-spacing: -0.02em;
-    }
-    .om-ct-info-card .sub {
-      font-size: 14px;
-      line-height: 1.6;
-      color: rgba(255,255,255,0.74);
-      margin: 0 0 20px;
-    }
-    .om-ct-tiles {
+    .ct-detail-stack {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
     }
-    .om-ct-tile {
+    .ct-glass-tile {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 14px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.09);
-      transition: background 0.2s ease, border-color 0.2s ease;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.62) 100%);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 26px rgba(14, 21, 30, 0.055), inset 0 1px 0 #FFFFFF;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .om-ct-tile:hover {
-      background: rgba(255,255,255,0.09);
-      border-color: rgba(94,234,212,0.35);
+    .ct-glass-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(15, 118, 110, 0.36);
+      box-shadow: 0 14px 30px rgba(12, 59, 77, 0.11);
     }
-    .om-ct-tile-ico {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(94,234,212,0.14);
-      color: #5EEAD4;
+    .ct-tile-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(15, 118, 110, 0.14), rgba(12, 59, 77, 0.08));
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      color: #0F766E;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .om-ct-tile small {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.58);
-      margin-bottom: 3px;
+    .ct-tile-txt h3 {
+      margin: 0 0 1px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0E151E;
     }
-    .om-ct-tile a,
-    .om-ct-tile strong {
+    .ct-tile-txt .ct-val {
       display: block;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      color: #FFFFFF;
-      text-decoration: none;
-      line-height: 1.45;
+      color: #0C3B4D;
+      line-height: 1.35;
     }
-    .om-ct-tile a:hover { color: #5EEAD4; }
+    .ct-tile-txt a.ct-val:hover {
+      color: #0F766E;
+    }
+    .ct-tile-txt small {
+      display: block;
+      font-size: 11.2px;
+      color: #64707D;
+      margin-top: 1px;
+    }
 
-    .om-ct-actions {
+    /* Right Column: Elevated Frosted Specular Glass "Send Us a Message" Card */
+    .ct-form-glass {
+      padding: 22px 26px;
+      border-radius: 22px;
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.70) 100%);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 22px 52px rgba(14, 21, 30, 0.085), inset 0 1px 0 #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ct-f-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding-top: 8px;
+      gap: 11px;
+      margin-bottom: 10px;
     }
-    .om-ct-btn-white {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px 16px;
-      border-radius: 999px;
+    .ct-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .ct-f-row .ct-field {
+      margin-bottom: 0;
+    }
+    .ct-field label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #34414E;
+      letter-spacing: 0.02em;
+    }
+    .ct-field input,
+    .ct-field select,
+    .ct-field textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(14, 21, 30, 0.13);
+      background: rgba(255, 255, 255, 0.92);
+      font-family: inherit;
+      font-size: 13.4px;
+      color: #0E151E;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .ct-field input::placeholder,
+    .ct-field textarea::placeholder {
+      color: #84909D;
+    }
+    .ct-field input:focus,
+    .ct-field select:focus,
+    .ct-field textarea:focus {
+      border-color: #0F766E;
       background: #FFFFFF;
-      color: #14171A;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: background 0.2s, color 0.2s, transform 0.2s;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.13);
     }
-    .om-ct-btn-white:hover { background: #0F766E; color: #FFFFFF; transform: translateY(-1px); }
-    .om-ct-btn-wa {
+    .ct-field textarea {
+      resize: none;
+      height: 78px;
+    }
+
+    .ct-btn-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .ct-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0E151E 0%, #0C3B4D 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(12, 59, 77, 0.24);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ct-btn-primary:hover {
+      background: linear-gradient(135deg, #0F766E 0%, #0C3B4D 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(15, 118, 110, 0.34);
+    }
+    .ct-btn-ghost {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 12px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
-      background: rgba(34,197,94,0.16);
-      border: 1px solid rgba(34,197,94,0.45);
-      color: #86EFAC;
-      font-size: 12px;
+      background: rgba(15, 118, 110, 0.09);
+      border: 1px solid rgba(15, 118, 110, 0.24);
+      color: #0F766E;
+      font-size: 12.5px;
       font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: background 0.2s, color 0.2s, transform 0.2s;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
-    .om-ct-btn-wa:hover { background: #16A34A; color: #FFFFFF; transform: translateY(-1px); }
+    .ct-btn-ghost:hover {
+      background: #0F766E;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .ct-wa-link {
+      margin-left: auto;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0F766E;
+    }
+    .ct-wa-link:hover {
+      text-decoration: underline;
+    }
 
-    @media (max-width: 920px) {
-      .om-ct-shell { grid-template-columns: 1fr; margin-top: 24px; }
-      .om-ct-form-card, .om-ct-info-card { padding: 26px 22px; }
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 960px) {
+      .ct-page { min-height: auto; }
+      .ct-hero { height: auto; padding: 36px 0 64px; }
+      .ct-hero-row { flex-direction: column; align-items: flex-start; padding-bottom: 0; }
+      .ct-grid { grid-template-columns: 1fr; }
+      .ct-lower { padding: 14px 0 36px; }
     }
     @media (max-width: 580px) {
-      .om-ct-row, .om-ct-actions { grid-template-columns: 1fr; }
+      .ct-f-row { grid-template-columns: 1fr; }
+      .ct-form-glass { padding: 20px 18px; }
+      .ct-wa-link { margin-left: 0; }
     }
   </style>
 </head>
@@ -297,7 +401,7 @@
         <a href="/destinations">DESTINATION TRAVEL</a>
         <a href="/customised-itineraries">CUSTOMISED ITINERARIES</a>
         <a href="/all-about-motorbiking">MOTORBIKING BLOG</a>
-        <a href="/contact-us">CONTACT US</a>
+        <a href="/contact-us" class="active">CONTACT US</a>
       </nav>
       <button type="button" class="om-login-btn" id="omLoginBtn" title="Login" aria-label="Login">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -316,119 +420,145 @@
     <a href="/booking">GET QUOTE</a>
   </div>
 
-  <!-- Crisp Compact Motorbiking Hero -->
-  <section class="om-ct-hero">
-    <div class="om-ct-hero-inner">
-      <span class="om-eyebrow">Expedition Concierge</span>
-      <h1>Contact Us</h1>
-      <p>Planning a group ride, solo pass crossing, or international motorbike loop? Connect directly with our Road Captains.</p>
-    </div>
-  </section>
-
-  <section class="om-ct-section">
-    <div class="om-wrap">
-      <div class="om-ct-shell">
-        <!-- Left Compact 2-Column Enquiry Form -->
-        <div class="om-ct-form-card">
-          <div class="om-ct-form-head">
-            <span>Quick Enquiry</span>
-            <h2>Tell Us About Your Ride</h2>
+  <!-- ==================== TOP & BOTTOM CURVED SPLIT CONTACT PAGE ==================== -->
+  <main class="ct-page">
+    <!-- TOP HALF: FULL-WIDTH TRAVEL IMAGE HERO WITH CURVED WAVE -->
+    <section class="ct-hero">
+      <div class="ct-wrap">
+        <div class="ct-hero-row">
+          <div class="ct-hero-copy">
+            <div class="ct-eyebrow">Otwo World &middot; Expeditions</div>
+            <h1>Contact Us</h1>
+            <p class="ct-hero-sub">Planning a solo mountain ride, private group expedition, or bespoke Himalayan &amp; international motorbike tour? Connect directly with our Road Captains.</p>
           </div>
-          <form id="omContactForm">
-            <div class="om-ct-row">
-              <div class="om-ct-field">
-                <label>Full Name</label>
-                <input name="name" required placeholder="Your full name" />
-              </div>
-              <div class="om-ct-field">
-                <label>Email Address</label>
-                <input name="email" type="email" required placeholder="you@example.com" />
-              </div>
+
+          <div class="ct-hero-pill">
+            <span class="ct-live-dot"></span>
+            <div>
+              <strong>Road Captains Online</strong>
+              <span>25+ Years Experience &middot; India &amp; Nepal</span>
             </div>
-            <div class="om-ct-row">
-              <div class="om-ct-field">
-                <label>Phone / WhatsApp</label>
-                <input name="phone" type="tel" placeholder="+91 9876543210" />
-              </div>
-              <div class="om-ct-field">
-                <label>Country &middot; Group Size</label>
-                <div style="display:grid;grid-template-columns:1.4fr 0.8fr;gap:8px;">
-                  <input name="country" placeholder="India" />
-                  <input name="group_size" type="number" min="1" value="1" title="Group Size" />
-                </div>
-              </div>
-            </div>
-            <div class="om-ct-field">
-              <label>Message / Preferred Route</label>
-              <textarea name="message" rows="3" placeholder="Share your dream destination, preferred month, or bike choice..."></textarea>
-            </div>
-            <button type="submit" class="om-ct-submit">Send Enquiry &rarr;</button>
-          </form>
+          </div>
         </div>
+      </div>
 
-        <!-- Right Interactive Concierge Desk -->
-        <aside class="om-ct-info-card">
-          <div>
-            <span style="font-size:11.5px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#5EEAD4;">Direct Support</span>
-            <h3>Otwo Basecamp</h3>
-            <p class="sub">Speak directly with riders who have scouted every pass, stay, and backup route firsthand.</p>
+      <svg class="ct-hero-wave" viewBox="0 0 1440 68" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,18 C360,72 980,-10 1440,36 L1440,68 L0,68 Z" fill="#F4F2EC"></path>
+      </svg>
+    </section>
 
-            <div class="om-ct-tiles">
-              <div class="om-ct-tile">
-                <div class="om-ct-tile-ico">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <!-- BOTTOM HALF: SIDE-BY-SIDE CONTACT DETAILS + SEND US A MESSAGE -->
+    <section class="ct-lower">
+      <div class="ct-wrap">
+        <div class="ct-grid">
+          <!-- Left: Our Contact Details (4 Frosted Glass Cards) -->
+          <div class="ct-details-col">
+            <div class="ct-col-head">
+              <h2>Our Contact Details</h2>
+              <p>Feel free to reach out — our Road Captains respond within 24 hours.</p>
+            </div>
+            <div class="ct-detail-stack">
+              <div class="ct-glass-tile">
+                <div class="ct-tile-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 </div>
-                <div>
-                  <small>Call / Road Captain Desk</small>
-                  <a href="tel:+917598130099">+91 75981 30099</a>
-                  <a href="tel:+917598130022">+91 75981 30022</a>
+                <div class="ct-tile-txt">
+                  <h3>Phone &amp; WhatsApp</h3>
+                  <a href="tel:+917598130099" class="ct-val">+91 75981 30099 &middot; +91 75981 30022</a>
+                  <small>Mon &ndash; Sun &middot; 9:00 AM &ndash; 8:00 PM IST</small>
                 </div>
               </div>
 
-              <div class="om-ct-tile">
-                <div class="om-ct-tile-ico">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <div class="ct-glass-tile">
+                <div class="ct-tile-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 </div>
-                <div>
-                  <small>Email</small>
-                  <a href="mailto:info@otwoworld.com">info@otwoworld.com</a>
-                  <a href="mailto:otwotours@gmail.com">otwotours@gmail.com</a>
+                <div class="ct-tile-txt">
+                  <h3>Email Address</h3>
+                  <a href="mailto:info@otwoworld.com" class="ct-val">info@otwoworld.com</a>
+                  <small>Direct itinerary &amp; booking support</small>
                 </div>
               </div>
 
-              <div class="om-ct-tile">
-                <div class="om-ct-tile-ico">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div class="ct-glass-tile">
+                <div class="ct-tile-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                 </div>
-                <div>
-                  <small>Office &amp; Hours</small>
-                  <strong>Tamil Nadu, India</strong>
-                  <span style="font-size:12.5px;color:rgba(255,255,255,0.68);">Mon &ndash; Sun &middot; 9:00 AM &ndash; 8:00 PM IST</span>
+                <div class="ct-tile-txt">
+                  <h3>Our Basecamp</h3>
+                  <span class="ct-val">Otwo World Expeditions HQ, Tamil Nadu, India</span>
+                  <small>Guided Expeditions Across India, Nepal &amp; Beyond</small>
+                </div>
+              </div>
+
+              <div class="ct-glass-tile">
+                <div class="ct-tile-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div class="ct-tile-txt">
+                  <h3>Expedition Desk Hours</h3>
+                  <span class="ct-val">Mon &ndash; Sun: 9:00 AM &ndash; 8:00 PM</span>
+                  <small>24/7 On-Road Backup Support for Active Rides</small>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="om-ct-actions">
-            <a href="/booking" class="om-ct-btn-white">Get Quote &rarr;</a>
-            <a href="https://wa.me/917598130099" target="_blank" rel="noopener noreferrer" class="om-ct-btn-wa">WhatsApp Us</a>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
+          <!-- Right: Frosted Glass "Send Us a Message" Card -->
+          <div class="ct-form-glass">
+            <div class="ct-col-head">
+              <h2>Send Us a Message</h2>
+              <p>Share your dream route, preferred dates, or bike choice — we’ll get right back to you.</p>
+            </div>
 
-  <section class="om-newsletter">
-    <img class="bg" src="/assets/2024_04_gs4skqpuhhk41-scaled.jpg" alt="" />
-    <div class="om-newsletter-inner">
-      <h2>Newsletter</h2>
-      <p>Sign up our newsletter to get update information, promotion and insight.</p>
-      <form class="om-news-form">
-        <input type="email" name="email" required placeholder="Enter your email address" />
-        <button type="submit">Subscribe</button>
-      </form>
-    </div>
-  </section>
+            <form id="omContactForm">
+              <div class="ct-f-row">
+                <div class="ct-field">
+                  <label for="ctName">Your Name *</label>
+                  <input id="ctName" name="name" type="text" required placeholder="Full name" />
+                </div>
+                <div class="ct-field">
+                  <label for="ctEmail">Your Email *</label>
+                  <input id="ctEmail" name="email" type="email" required placeholder="you@example.com" />
+                </div>
+              </div>
+
+              <div class="ct-f-row">
+                <div class="ct-field">
+                  <label for="ctPhone">WhatsApp / Phone</label>
+                  <input id="ctPhone" name="phone" type="tel" placeholder="+91 98765 43210" />
+                </div>
+                <div class="ct-field">
+                  <label for="ctService">Expedition Type</label>
+                  <select id="ctService" name="country">
+                    <option value="Guided Group Expedition (India & Nepal)">Guided Group Expedition</option>
+                    <option value="Customised Private Itinerary">Customised Private Itinerary</option>
+                    <option value="Women-Only Biking Expedition">Women-Only Biking Expedition</option>
+                    <option value="Motorcycle Rental & Fleet Inquiry">Motorcycle Rental &amp; Fleet</option>
+                    <option value="International Expedition">International Expedition</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="ct-field">
+                <label for="ctMsg">Your Message *</label>
+                <textarea id="ctMsg" name="message" required placeholder="Tell us your preferred destination, travel month, group size, or bike preference..."></textarea>
+              </div>
+
+              <div class="ct-btn-row">
+                <button type="submit" class="ct-btn-primary">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  Send Message &rarr;
+                </button>
+                <a href="/booking" class="ct-btn-ghost">Get Instant Quote &rarr;</a>
+                <a href="https://wa.me/917598130099" target="_blank" rel="noopener noreferrer" class="ct-wa-link">WhatsApp &rarr;</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="om-footer">
     <div class="om-footer-grid">
