@@ -475,36 +475,57 @@ body.om-immersive-bg .om-footer { position: relative; z-index: 2; }
   .om-co-controls { padding-right: 0; }
 }
 
-/* ---------- 4 Leaf-Shaped Value Pillars ---------- */
-.om-pillars-band, .om-pillars-sec { background: #F5F1EA; padding: 26px 0; border-bottom: 1px solid #E7DFD3; }
-.om-pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+/* ---------- 4 Architectural Value Pillars (Seamless Unified Flow) ---------- */
+.om-pillars-band, .om-pillars-sec {
+  background: #F8F9FA;
+  padding: 28px 0 12px;
+  border-bottom: none;
+}
+.om-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
 .om-pillar {
   background: #FFFFFF;
-  border: 1.5px solid #E8DFD1;
-  border-radius: 30px 8px 30px 8px;
-  padding: 16px 18px;
-  display: flex; flex-direction: row; align-items: center; gap: 14px;
-  box-shadow: 0 5px 16px rgba(19, 34, 48, 0.06);
-  transition: transform 0.22s var(--ease), border-color 0.22s, box-shadow 0.22s;
+  border: 1px solid rgba(19, 34, 48, 0.08);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: 0 4px 18px rgba(19, 34, 48, 0.045);
+  transition: transform 0.24s var(--ease), border-color 0.24s, box-shadow 0.24s;
 }
-.om-pillar:hover { transform: translateY(-3px); border-color: #0F766E; box-shadow: 0 12px 26px rgba(15, 118, 110, 0.14); }
+.om-pillar:hover {
+  transform: translateY(-3px);
+  border-color: rgba(15, 118, 110, 0.42);
+  box-shadow: 0 12px 28px rgba(19, 34, 48, 0.09);
+}
 .om-p-icon, .om-pillar-ico {
-  flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%;
-  background: linear-gradient(135deg, #0F766E 0%, #115E59 100%); color: #FFFFFF;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 5px 14px rgba(15, 118, 110, 0.28);
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #132230 0%, #0F766E 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(19, 34, 48, 0.16);
 }
-.om-p-icon svg, .om-pillar-ico svg { width: 20px; height: 20px; stroke: #FFFFFF; display: block; }
+.om-p-icon svg, .om-pillar-ico svg { width: 19px; height: 19px; stroke: #FFFFFF; display: block; }
 .om-pillar-body { min-width: 0; flex: 1; }
-.om-pillar h3 { margin: 0 0 4px; font-family: var(--font-head); font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; color: #14171A; line-height: 1.25; }
+.om-pillar h3 { margin: 0 0 4px; font-family: var(--font-head); font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; color: #132230; line-height: 1.25; }
 .om-pillar:hover h3 { color: #0F766E; }
-.om-pillar p { margin: 0; font-size: 12px; line-height: 1.45; color: #525860; }
+.om-pillar p { margin: 0; font-size: 12px; line-height: 1.5; color: #525B65; }
 
 /* ---------- Popular Trips Clean 4x2 Portrait Cards (Cards-Only) ---------- */
 .om-lux-dest-sec {
-  background: #EFF1F5;
+  background: #F8F9FA;
   color: #111315;
-  padding: clamp(28px, 3.6vw, 44px) 0 clamp(48px, 6vw, 72px);
+  padding: clamp(22px, 2.8vw, 34px) 0 clamp(48px, 6vw, 72px);
 }
 .om-lux-head {
   display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
