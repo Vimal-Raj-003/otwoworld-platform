@@ -48,11 +48,7 @@ img { display: block; max-width: 100%; }
   background: rgba(14, 21, 30, 0.96);
   box-shadow: 0 8px 28px rgba(0,0,0,0.28);
 }
-.om-scroll-bar {
-  position: fixed; top: 0; left: 0; height: 2px; width: 0%; z-index: 999;
-  background: linear-gradient(90deg, #E06324, #F2B880);
-  pointer-events: none; transition: width 0.08s linear;
-}
+.om-scroll-bar { display: none !important; }
 
 /* Signature Expedition Ticker Marquee */
 .om-marquee {
@@ -368,10 +364,7 @@ body.om-immersive-bg .om-footer { position: relative; z-index: 2; }
   flex-direction: column;
   justify-content: flex-end;
 }
-.om-co-topbar {
-  position: absolute; top: 0; left: 0; height: 3px; width: 0%; z-index: 920;
-  background: #E06324; pointer-events: none;
-}
+.om-co-topbar { display: none !important; }
 .om-co-bg-layer { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
 .om-co-bg-img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
