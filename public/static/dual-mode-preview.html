@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dual-Mode Home Preview (Bike 🏍️ + International ✈️) — Otwo World</title>
+  <link rel="icon" href="/assets/2024_01_OTWO-Logo-01-150x150.png" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/otwo-modern.css?v=52" />
+  <style>
+    /* Icon-Only Dual-Mode Switcher right beside OTWO Logo (Bike + Airplane ONLY) */
+    .om-mode-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      backdrop-filter: blur(10px);
+    }
+    .om-mode-btn {
+      width: 34px;
+      height: 30px;
+      padding: 0;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.78);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .om-mode-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .om-mode-btn:hover { color: #FFFFFF; background: rgba(255,255,255,0.12); }
+    .om-mode-btn.active {
+      background: #FFFFFF;
+      color: #132230;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .om-mode-btn.active.intl {
+      background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+      color: #FFFFFF;
+    }
+
+    /* Mode View Containers */
+    .om-mode-view { display: none; animation: modeFade 0.4s ease; }
+    .om-mode-view.active { display: block; }
+    @keyframes modeFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Simple Clean Motorbike Hero (Single Rider Focus — Zero Carousel Clutter) */
+    .om-bike-hero {
+      position: relative;
+      margin-top: -54px;
+      height: 92vh;
+      min-height: 580px;
+      max-height: 860px;
+      background-image: url('/assets/dest-hero-moto.jpg');
+      background-size: cover;
+      background-position: center 48%;
+      display: flex;
+      align-items: center;
+      padding: 96px 6vw 60px;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    .om-bike-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(13,20,28,0.82) 0%, rgba(13,20,28,0.46) 52%, rgba(13,20,28,0.18) 100%),
+                  linear-gradient(180deg, rgba(13,20,28,0.45) 0%, rgba(13,20,28,0.05) 35%, rgba(13,20,28,0.62) 100%);
+      z-index: 1;
+    }
+    .om-bike-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+    }
+    .om-bike-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #5EEAD4;
+      margin-bottom: 14px;
+    }
+    .om-bike-eyebrow::before { content: ""; width: 22px; height: 2px; background: #5EEAD4; }
+    .om-bike-hero h1 {
+      font-size: clamp(34px, 4.6vw, 56px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+      color: #FFFFFF;
+    }
+    .om-bike-author {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 26px;
+    }
+    .om-bike-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .om-hero-btn-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #132230;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.34);
+      transition: all 0.22s ease;
+    }
+    .om-hero-btn-solid:hover { background: #0F766E; color: #FFFFFF; transform: translateY(-2px); }
+    .om-hero-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.34);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .om-hero-btn-ghost:hover { background: rgba(255,255,255,0.22); }
+
+    /* Preview Notice Banner at very bottom-left */
+    .om-preview-pill {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 9400;
+      background: #132230;
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid rgba(94,234,212,0.4);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .om-preview-pill span { color: #5EEAD4; }
+
+    @media (max-width: 900px) {
+      .om-mode-btn span { display: none; }
+      .om-mode-btn { padding: 7px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared Sleek Header with 🏍️ Bike + ✈️ International Switcher right next to Logo/Home -->
+  <header class="om-header">
+    <div style="display:flex;align-items:center;gap:18px;">
+      <a class="om-logo" href="/"><img src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" /></a>
+      <div class="om-mode-switch" role="tablist" aria-label="Travel Mode">
+        <button type="button" class="om-mode-btn active" id="btnModeBike" role="tab" aria-selected="true" title="Motorbike Expeditions" aria-label="Motorbike Expeditions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+        </button>
+        <button type="button" class="om-mode-btn intl" id="btnModeIntl" role="tab" aria-selected="false" title="International Trips" aria-label="International Trips">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="om-right">
+      <nav class="om-nav" aria-label="Primary">
+        <a href="/" class="active">HOME</a>
+        <a href="/know-our-story">OUR STORY</a>
+        <a href="/destinations">DESTINATION TRAVEL</a>
+        <a href="/customised-itineraries">CUSTOMISED ITINERARIES</a>
+        <a href="/all-about-motorbiking">MOTORBIKING BLOG</a>
+        <a href="/contact-us">CONTACT US</a>
+      </nav>
+      <button type="button" class="om-login-btn" id="omLoginBtn" title="Login" aria-label="Login">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- VIEW 1: 🏍️ MOTORBIKE EXPEDITIONS MODE                                  -->
+  <!-- ====================================================================== -->
+  <div class="om-mode-view active" id="viewBike">
+    <!-- Clean, Focused Single-Rider Bike Hero -->
+    <section class="om-bike-hero">
+      <div class="om-bike-hero-inner">
+        <span class="om-bike-eyebrow">Motorbike Expeditions &middot; Since 2001</span>
+        <h1>The Only Impossible Journey Is The One You Never Begin</h1>
+        <div class="om-bike-author">&mdash; Anthony Robbins</div>
+        <div class="om-bike-hero-actions">
+          <a href="/booking" class="om-hero-btn-solid">Get Quote &rarr;</a>
+          <button type="button" class="om-hero-btn-ghost" id="switchToIntlFromHero">
+            Explore International Trips &#9992;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bike Expedition Marquee -->
+    <div class="om-marquee" aria-hidden="true">
+      <div class="om-marquee-track">
+        <span>HIMALAYAS</span><span class="dot">&#9670;</span>
+        <span>LADAKH PASSES</span><span class="dot">&#9670;</span>
+        <span>CHERRAPUNJI</span><span class="dot">&#9670;</span>
+        <span>SAKLESHPUR</span><span class="dot">&#9670;</span>
+        <span>RAJASTHAN</span><span class="dot">&#9670;</span>
+        <span>KASHMIR</span><span class="dot">&#9670;</span>
+        <span>MASINAGUDI</span><span class="dot">&#9670;</span>
+        <span>DARJEELING</span><span class="dot">&#9670;</span>
+        <span>HIMALAYAS</span><span class="dot">&#9670;</span>
+        <span>LADAKH PASSES</span><span class="dot">&#9670;</span>
+        <span>CHERRAPUNJI</span><span class="dot">&#9670;</span>
+        <span>SAKLESHPUR</span><span class="dot">&#9670;</span>
+      </div>
+    </div>
+
+    <!-- Bike Mode Destinations Grid -->
+    <section class="om-lux-dest-sec">
+      <div class="om-wrap">
+        <div class="om-lux-head">
+          <div>
+            <span class="om-lux-eyebrow">Motorbike Circuits</span>
+            <h2 class="om-lux-h2"><span class="muted-line">India on Two Wheels,</span>Bike Expeditions in Our Itinerary.</h2>
+          </div>
+          <a href="/booking" class="om-btn om-btn-yellow">Get Quote &rarr;</a>
+        </div>
+        <div class="om-lux-grid" id="bikeDestGrid"></div>
+      </div>
+    </section>
+
+    <!-- Travel With Otwo (Bike Riding Stories) -->
+    <section class="om-travel-sec">
+      <div class="om-wrap">
+        <div class="om-travel-grid">
+          <div class="om-group-frame">
+            <div class="om-group-frame-inner">
+              <img src="/assets/hero-ride-snow.jpg" alt="Otwo Riders at Himalayan Snow Pass" />
+            </div>
+          </div>
+          <div class="om-travel-copy">
+            <span class="om-travel-eyebrow">Riding Stories</span>
+            <h2 class="om-travel-title">Travel With <em>Otwo</em></h2>
+            <p class="om-travel-sub">Trusted by 500+ riders across India &amp; the Himalayas &mdash; real motorcycle expeditions led by experienced road captains with full mechanical &amp; backup support.</p>
+            <div class="om-travel-stats">
+              <div class="om-travel-stat"><strong>500+</strong><span>Happy Riders</span></div>
+              <div class="om-travel-stat"><strong>10+ Yrs</strong><span>Experience</span></div>
+              <div class="om-travel-stat"><strong>100%</strong><span>Supported</span></div>
+            </div>
+            <a href="/all-about-motorbiking" class="om-join-btn">Read Our Blog &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Good Motorcycle Tours Begin With Great Prep -->
+    <section class="om-prep">
+      <div class="om-wrap">
+        <div class="om-prep-grid">
+          <div>
+            <span class="om-prep-eyebrow">Expedition Readiness</span>
+            <h2 class="om-h2">Good Motorcycle Tours Begin With <em>Great Prep</em></h2>
+            <p>As seasoned motorcyclists, we craft every solo and group ride across India with curated itineraries, route precision, maintained fleet bikes, and complete on-road support.</p>
+            <a href="/booking" class="om-prep-btn">Get Quote &rarr;</a>
+          </div>
+          <div class="om-prep-img">
+            <img src="/assets/prep-expedition-bike.jpg" alt="RE Himalayan 450 & Expedition Fleet" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- VIEW 2: ✈️ INTERNATIONAL TRIPS MODE (EXACT CARDS OPENING HERO!)        -->
+  <!-- ====================================================================== -->
+  <div class="om-mode-view" id="viewIntl">
+    <!-- EXACT Cards Opening Interactive Hero (100% identical classes & morph animation as screenshot!) -->
+    <section class="om-co-hero" id="omCoHero">
+      <div class="om-co-topbar" id="omCoTopbar"></div>
+      <div class="om-co-bg-layer" id="omCoBgLayer"></div>
+      <div class="om-co-scrim"></div>
+
+      <div class="om-co-grid">
+        <div class="om-co-left" id="omCoLeft">
+          <div class="om-co-dash"></div>
+          <div class="om-co-mask"><p class="om-co-eyebrow" id="omCoEyebrow">Europe &middot; France</p></div>
+          <div class="om-co-mask"><h1 class="om-co-title" id="omCoTitle">PARIS<br>FRANCE</h1></div>
+          <div class="om-co-mask"><p class="om-co-desc" id="omCoDesc">Cruise iconic French boulevards, the Seine riverfront, Eiffel Tower viewpoints and Loire Valley routes.</p></div>
+          <div class="om-co-cta-row">
+            <a href="/booking?trip=paris-france" class="om-co-pill" id="omCoCta">Get Quote</a>
+          </div>
+        </div>
+
+        <div class="om-co-right">
+          <div class="om-co-queue" id="omCoQueue"></div>
+          <div class="om-co-controls">
+            <div class="om-co-arrows">
+              <button type="button" class="om-co-arrow" id="omCoPrev" aria-label="Previous">&#8249;</button>
+              <button type="button" class="om-co-arrow" id="omCoNext" aria-label="Next">&#8250;</button>
+            </div>
+            <div class="om-co-track"><div class="om-co-track-fill" id="omCoFill" style="width:12.5%;"></div></div>
+            <div class="om-co-index" id="omCoIndex">01</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- International Marquee (100% Pure International Travel — Zero Bikes) -->
+    <div class="om-marquee" aria-hidden="true">
+      <div class="om-marquee-track">
+        <span>PARIS, FRANCE</span><span class="dot">&#9670;</span>
+        <span>SWITZERLAND ALPS</span><span class="dot">&#9670;</span>
+        <span>DUBAI, UAE</span><span class="dot">&#9670;</span>
+        <span>MALAYSIA</span><span class="dot">&#9670;</span>
+        <span>BALI, INDONESIA</span><span class="dot">&#9670;</span>
+        <span>THAILAND ISLANDS</span><span class="dot">&#9670;</span>
+        <span>SPAIN, EUROPE</span><span class="dot">&#9670;</span>
+        <span>BHUTAN</span><span class="dot">&#9670;</span>
+        <span>PARIS, FRANCE</span><span class="dot">&#9670;</span>
+        <span>SWITZERLAND ALPS</span><span class="dot">&#9670;</span>
+      </div>
+    </div>
+
+    <!-- International Destinations Grid (8 Pure Luxury International Places — Zero Bikes!) -->
+    <section class="om-lux-dest-sec">
+      <div class="om-wrap">
+        <div class="om-lux-head">
+          <div>
+            <span class="om-lux-eyebrow">Global Holidays &middot; Curated World Tours</span>
+            <h2 class="om-lux-h2"><span class="muted-line">Explore Across Borders,</span>International Trips in Our Itinerary.</h2>
+          </div>
+          <a href="/booking" class="om-btn om-btn-yellow">Get International Quote &rarr;</a>
+        </div>
+        <div class="om-lux-grid" id="intlDestGrid"></div>
+      </div>
+    </section>
+
+    <!-- Pure International Travel Concierge Split (Zero Bike Mention) -->
+    <section class="om-travel-sec">
+      <div class="om-wrap">
+        <div class="om-travel-grid">
+          <div class="om-group-frame">
+            <div class="om-group-frame-inner">
+              <img src="/assets/intl-dubai.jpg" alt="International Luxury Holidays with Otwo" />
+            </div>
+          </div>
+          <div class="om-travel-copy">
+            <span class="om-travel-eyebrow">Global Travel Concierge</span>
+            <h2 class="om-travel-title">World Holidays With <em>Otwo</em></h2>
+            <p class="om-travel-sub">From Parisian boulevards and Swiss Alpine scenic trains to Dubai skylines, Bali beaches, Malaysia, and Thailand &mdash; we handle visa guidance, 4&#9733;/5&#9733; stays, private airport transfers, and guided sightseeing end-to-end.</p>
+            <div class="om-travel-stats">
+              <div class="om-travel-stat"><strong>8+</strong><span>Countries</span></div>
+              <div class="om-travel-stat"><strong>100%</strong><span>Curated Stays</span></div>
+              <div class="om-travel-stat"><strong>24&times;7</strong><span>Global Desk</span></div>
+            </div>
+            <a href="/booking" class="om-join-btn">Get International Quote &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Shared Footer -->
+  <footer class="om-footer">
+    <div class="om-footer-grid">
+      <div>
+        <img class="om-footer-logo" src="/assets/2024_01_OTWO-Logo-01-1-1024x275.png" alt="Otwo World" />
+        <p>Motorbike Tours &amp; International Expeditions customized to your requirements and choices.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/know-our-story">About Us</a></li>
+          <li><a href="/all-about-motorbiking">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+          <li><a href="/contact-us">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our Office</h4>
+        <ul>
+          <li>Tamil Nadu</li>
+          <li><a href="mailto:info@otwoworld.com">info@otwoworld.com</a></li>
+          <li><a href="tel:+917598130099">7598130099</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="om-footer-bottom">
+      <span>Otwo World &middot; Motorbike Tours &amp; International Expeditions</span>
+      <span>Preview Mode</span>
+    </div>
+  </footer>
+
+  <div class="om-preview-pill">
+    <span>PREVIEW MODE:</span> Click <strong>Bike Rides</strong> or <strong>International &#9992;</strong> in the top header to switch!
+  </div>
+
+  <script>
+    (function () {
+      const btnBike = document.getElementById('btnModeBike');
+      const btnIntl = document.getElementById('btnModeIntl');
+      const viewBike = document.getElementById('viewBike');
+      const viewIntl = document.getElementById('viewIntl');
+      const switchHeroBtn = document.getElementById('switchToIntlFromHero');
+
+      function setMode(mode) {
+        const isIntl = mode === 'intl';
+        btnBike.classList.toggle('active', !isIntl);
+        btnIntl.classList.toggle('active', isIntl);
+        viewBike.classList.toggle('active', !isIntl);
+        viewIntl.classList.toggle('active', isIntl);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      btnBike.addEventListener('click', () => setMode('bike'));
+      btnIntl.addEventListener('click', () => setMode('intl'));
+      if (switchHeroBtn) switchHeroBtn.addEventListener('click', () => setMode('intl'));
+
+      // ===== 1. BIKE DESTINATIONS GRID (8 India Motorbike Circuits) =====
+      const BIKE_PLACES = [
+        { name: 'Himalayas, India', desc: 'High-altitude passes, snowclad cliffs, alpine lakes and the ultimate Himalayan riding thrill.', img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg', url: '/mustang-nepal' },
+        { name: 'North East, India', desc: 'Seven Sisters & Sikkim — misty valleys, rocky trails, roaring waterfalls and vibrant cultures.', img: '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg', url: '/cherrapunji-meghalaya' },
+        { name: 'Rajasthan, India', desc: 'Land of Kings — royal forts, golden desert highways, heritage towns and glowing sunsets.', img: '/assets/2024_12_IMG20231102114358-scaled.jpg', url: '/static/expedition.html?place=rajasthan' },
+        { name: 'Western Ghats, India', desc: 'Lush biodiversity trails, misty hairpin bends, coffee estates and hidden emerald waterfalls.', img: '/assets/dest-hero-valley.jpg', url: '/sakleshpur-karnataka' },
+        { name: 'Kashmir, India', desc: 'Snow-peaked valleys, turquoise alpine lakes and unforgettable northern Himalayan riding roads.', img: '/assets/dest-hero-ladakh.jpg', url: '/static/expedition.html?place=kashmir' },
+        { name: 'Darjeeling, West Bengal', desc: 'Sunrise views of Kanchenjunga, rolling tea estates, hill monasteries and curving roads.', img: '/assets/dest-hero-alps.jpg', url: '/darjeeling-west-bengal' },
+        { name: 'Kaho, Arunachal Pradesh', desc: 'India’s first sunrise village near the border with pine valleys and suspension bridges.', img: '/assets/2024_04_walong-market-sudipta-sagar-kalita-scaled-1.jpg', url: '/kaho-arunachal-pradesh' },
+        { name: 'Masinagudi, Tamil Nadu', desc: 'Nilgiri biosphere trails, 36 hairpin bends, lush wildlife forests and misty hilltops.', img: '/assets/2024_04_MASINAGUDI.jpg', url: '/masinagudi-tamil-nadu' }
+      ];
+      const bikeSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>';
+      const planeSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>';
+
+      const bikeGrid = document.getElementById('bikeDestGrid');
+      BIKE_PLACES.forEach(p => {
+        const a = document.createElement('a');
+        a.href = p.url;
+        a.className = 'om-lux-card';
+        a.innerHTML = `<img src="${p.img}" alt="${p.name}" loading="lazy" /><div class="om-lux-card-scrim"></div><span class="om-lux-pill-badge">${bikeSvg} Bike Ride</span><div class="om-lux-card-body"><div class="om-lux-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><h3 class="om-lux-card-title">${p.name}</h3><p class="om-lux-card-desc">${p.desc}</p></div>`;
+        bikeGrid.appendChild(a);
+      });
+
+      // ===== 2. 100% PURE INTERNATIONAL TRIPS (ZERO BIKES, ZERO BIKE IMAGES!) =====
+      const INTL_SLIDES = [
+        { loc: 'Europe · France', title: 'PARIS\nFRANCE', desc: 'Stroll iconic French boulevards, Seine river cruises, Eiffel Tower viewpoints and Louvre art heritage.', img: '/assets/intl-paris.jpg', slug: 'paris-france', url: '/static/expedition.html?place=paris-france' },
+        { loc: 'Europe · Switzerland', title: 'SWITZERLAND\nALPS', desc: 'Scenic Alpine trains, glacial lakes, Interlaken villages and snow-crowned Matterhorn panoramas.', img: '/assets/intl-swiss.jpg', slug: 'switzerland-alps', url: '/static/expedition.html?place=switzerland-alps' },
+        { loc: 'Middle East · UAE', title: 'DUBAI\nLUXURY', desc: 'Iconic Burj Khalifa skylines, luxury marina cruises, golden desert safaris and world-class hospitality.', img: '/assets/intl-dubai.jpg', slug: 'dubai-uae', url: '/booking?trip=dubai-uae' },
+        { loc: 'South East Asia · Malaysia', title: 'MALAYSIA\nHIGHLANDS', desc: 'Kuala Lumpur Petronas skylines, Langkawi island resorts and misty Cameron Highlands tea gardens.', img: '/assets/intl-malaysia.jpg', slug: 'malaysia-highlands', url: '/static/expedition.html?place=malaysia-highlands' },
+        { loc: 'Indonesia · Bali', title: 'BALI\nISLAND', desc: 'Emerald Ubud rice terraces, clifftop ocean temples, tropical beach villas and golden sunsets.', img: '/assets/intl-bali.jpg', slug: 'bali-indonesia', url: '/booking?trip=bali-indonesia' },
+        { loc: 'South East Asia · Thailand', title: 'THAILAND\nISLANDS', desc: 'Turquoise Phi Phi lagoons, limestone cliffs, serene temples, vibrant markets and island hopping.', img: '/assets/intl-thailand.jpg', slug: 'thailand', url: '/static/expedition.html?place=thailand' },
+        { loc: 'Europe · Spain', title: 'SPAIN\nHERITAGE', desc: 'Sunlit Barcelona boulevards, historic royal plazas, Mediterranean coastlines and rich cuisine.', img: '/assets/intl-spain.jpg', slug: 'spain', url: '/static/expedition.html?place=spain' },
+        { loc: 'Himalayan Kingdom · Bhutan', title: 'BHUTAN\nKINGDOM', desc: 'Serene mountain monasteries, majestic dzongs, pine valleys and timeless Himalayan culture.', img: '/assets/dest-hero-ladakh.jpg', slug: 'bhubhu-nepal', url: '/bhubhu-nepal' }
+      ];
+
+      const INTL_GRID_ALL = INTL_SLIDES;
+
+      const intlGrid = document.getElementById('intlDestGrid');
+      INTL_GRID_ALL.forEach(p => {
+        const a = document.createElement('a');
+        a.href = p.url;
+        a.className = 'om-lux-card';
+        const cleanTitle = p.title.replace('\n', ', ');
+        a.innerHTML = `<img src="${p.img}" alt="${cleanTitle}" loading="lazy" /><div class="om-lux-card-scrim"></div><span class="om-lux-pill-badge">${planeSvg} International</span><div class="om-lux-card-body"><div class="om-lux-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><h3 class="om-lux-card-title">${cleanTitle}</h3><p class="om-lux-card-desc">${p.desc}</p></div>`;
+        intlGrid.appendChild(a);
+      });
+
+      // EXACT Cards Opening Hero Engine (100% identical to home.html!)
+      const coHero = document.getElementById('omCoHero');
+      const coBg = document.getElementById('omCoBgLayer');
+      const coLeft = document.getElementById('omCoLeft');
+      const coQueue = document.getElementById('omCoQueue');
+      const coTop = document.getElementById('omCoTopbar');
+      const coFill = document.getElementById('omCoFill');
+      const coIdxEl = document.getElementById('omCoIndex');
+      let coCur = 0, coTimer = null;
+      const CO_MS = 5200;
+
+      const coImgs = INTL_SLIDES.map((s, i) => {
+        const im = document.createElement('img');
+        im.src = s.img; im.alt = s.loc;
+        im.className = 'om-co-bg-img' + (i === 0 ? ' active' : '');
+        coBg.appendChild(im);
+        return im;
+      });
+
+      function coSetText(i) {
+        const s = INTL_SLIDES[i];
+        document.getElementById('omCoEyebrow').textContent = s.loc;
+        document.getElementById('omCoTitle').innerHTML = s.title.replace('\n', '<br>');
+        document.getElementById('omCoDesc').textContent = s.desc;
+        document.getElementById('omCoCta').href = '/booking?trip=' + encodeURIComponent(s.slug);
+        coIdxEl.textContent = String(i + 1).padStart(2, '0');
+        coFill.style.width = (((i + 1) / INTL_SLIDES.length) * 100) + '%';
+      }
+
+      function coRenderQueue() {
+        coQueue.innerHTML = '';
+        for (let k = 1; k <= 4; k++) {
+          const idx = (coCur + k) % INTL_SLIDES.length;
+          const s = INTL_SLIDES[idx];
+          const card = document.createElement('div');
+          card.className = 'om-co-card';
+          card.innerHTML = `<img src="${s.img}" alt="${s.loc}" /><div class="om-co-card-scrim"></div><div class="om-co-card-body"><div class="om-co-card-dash"></div><span class="om-co-card-sub">${s.loc}</span><h3 class="om-co-card-title">${s.title.replace('\n', '<br>')}</h3></div>`;
+          card.onclick = () => coGo(idx, card);
+          coQueue.appendChild(card);
+        }
+      }
+
+      function coAnimBar() {
+        coTop.style.transition = 'none';
+        coTop.style.width = '0%';
+        void coTop.offsetWidth;
+        coTop.style.transition = `width ${CO_MS}ms linear`;
+        coTop.style.width = '100%';
+      }
+
+      function coGo(nextIdx, cardEl) {
+        clearTimeout(coTimer);
+        nextIdx = (nextIdx + INTL_SLIDES.length) % INTL_SLIDES.length;
+        if (cardEl && coHero && viewIntl.classList.contains('active')) {
+          const hR = coHero.getBoundingClientRect();
+          const cR = cardEl.getBoundingClientRect();
+          if (cR.width > 0) {
+            const exp = document.createElement('img');
+            exp.src = INTL_SLIDES[nextIdx].img;
+            exp.className = 'om-co-expander';
+            exp.style.left = (cR.left - hR.left) + 'px';
+            exp.style.top = (cR.top - hR.top) + 'px';
+            exp.style.width = cR.width + 'px';
+            exp.style.height = cR.height + 'px';
+            exp.style.borderRadius = '12px';
+            coHero.appendChild(exp);
+            requestAnimationFrame(() => {
+              exp.style.left = '0px'; exp.style.top = '0px';
+              exp.style.width = hR.width + 'px'; exp.style.height = hR.height + 'px';
+              exp.style.borderRadius = '0px';
+            });
+            setTimeout(() => { exp.style.opacity = '0'; }, 640);
+            setTimeout(() => exp.remove(), 1000);
+          }
+        }
+        coCur = nextIdx;
+        coLeft.classList.add('switching');
+        setTimeout(() => { coSetText(coCur); coLeft.classList.remove('switching'); }, 220);
+        coImgs.forEach((im, i) => im.classList.toggle('active', i === coCur));
+        coRenderQueue();
+        coAnimBar();
+        coTimer = setTimeout(() => coGo(coCur + 1, coQueue.querySelector('.om-co-card')), CO_MS);
+      }
+
+      document.getElementById('omCoNext').onclick = () => coGo(coCur + 1, coQueue.querySelector('.om-co-card'));
+      document.getElementById('omCoPrev').onclick = () => coGo(coCur - 1, null);
+      coSetText(0);
+      coRenderQueue();
+      coAnimBar();
+      coTimer = setTimeout(() => coGo(1, coQueue.querySelector('.om-co-card')), CO_MS);
+    })();
+  </script>
+  <script src="/static/otwo-modern.js?v=19" defer></script>
+</body>
+</html>
