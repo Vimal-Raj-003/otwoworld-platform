@@ -76,16 +76,11 @@
       };
     }
 
-    // Dynamic scroll-aware glass header + top reading progress hairline + smooth scroll-reveal animations
+    // Dynamic scroll-aware glass header + smooth scroll-reveal animations
     const hdr = document.querySelector('.om-header');
-    const bar = document.createElement('div');
-    bar.className = 'om-scroll-bar';
-    document.body.prepend(bar);
     function onScroll() {
       const y = window.scrollY || 0;
       if (hdr) hdr.classList.toggle('scrolled', y > 50);
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      bar.style.width = Math.min(100, (y / max) * 100) + '%';
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
