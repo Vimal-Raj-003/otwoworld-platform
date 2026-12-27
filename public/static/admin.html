@@ -646,41 +646,189 @@
     .two-col { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 12px; flex: 1; min-height: 0; overflow: hidden; }
     .two-col .white-card { min-height: 0; overflow: hidden; }
 
-    /* Analytics Calendar Grid (Continuous Multi-Day Spanning Bars + Graph Popover) */
-    .cal-wrap { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 4px; position: relative; }
-    .cal-hdr-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; flex-shrink: 0; }
-    .cal-hdr { text-align: center; font-size: 10.5px; font-weight: 700; color: var(--muted); padding: 2px 0; }
-    .cal-weeks { display: flex; flex-direction: column; gap: 5px; flex: 1; min-height: 0; }
-    .cal-week-row { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; flex: 1; min-height: 58px; }
-    .cal-cell {
-      background: #f8fbfd; border: 1px solid #e1ecf2; border-radius: 9px; padding: 5px 7px;
-      display: flex; flex-direction: column; gap: 2px; font-size: 11px; min-height: 0;
+    /* ================= ANALYTICS EXCEL + CALENDAR MATRIX (X: 1–31 DAYS × Y: TRIPS) ================= */
+    .cal-wrap { display: flex; flex-direction: column; flex: 1; min-height: 0; position: relative; overflow: hidden; }
+    .xl-kpi-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .xl-kpi-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+      background: #f1f7fa; border: 1px solid #d5e5ef; font-size: 11px; font-weight: 700; color: var(--ink-soft);
     }
-    .cal-cell.has-trip {
-      background: #eef9fd;
-      border-color: #93c5fd;
+    .xl-kpi-pill strong { color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; }
+    .xl-kpi-pill.ok strong { color: #059669; }
+    .xl-kpi-pill.loss strong { color: #dc2626; }
+
+    .xl-sheet-scroll {
+      flex: 1; min-height: 0; overflow: auto; border: 1.5px solid #cfe0ea; border-radius: 12px;
+      background: #ffffff; position: relative;
     }
-    .cal-cell.is-loss { background: #fff5f5; border-color: #fca5a5; }
-    .cal-day-top { display: flex; align-items: center; justify-content: space-between; }
-    .cal-day-num { font-weight: 800; color: var(--ink); font-size: 11px; }
+    .xl-matrix {
+      display: flex; flex-direction: column; min-width: 940px; width: 100%; height: 100%;
+    }
+    .xl-row {
+      display: grid;
+      grid-template-columns: 146px repeat(var(--xl-days, 31), minmax(20px, 1fr)) 76px;
+      position: relative;
+      border-bottom: 1px solid #e2edf4;
+    }
+    .xl-row.xl-head {
+      position: sticky; top: 0; z-index: 8;
+      background: linear-gradient(180deg, #0c3b4d 0%, #0f4c63 100%);
+      color: #ffffff; border-bottom: 2px solid #092c3a; flex-shrink: 0;
+    }
+    .xl-row.xl-body-row { flex: 1; min-height: 42px; background: #ffffff; }
+    .xl-row.xl-body-row:nth-child(even) { background: #f9fcfe; }
+    .xl-row.xl-body-row:hover { background: #f0f8fc; }
+    .xl-row.xl-foot {
+      position: sticky; bottom: 0; z-index: 7; flex-shrink: 0;
+      background: #eef6fa; border-top: 2px solid #bcd4e2; border-bottom: none;
+    }
+
+    /* Sticky Left Trip Column (Y-Axis) */
+    .xl-trip-col {
+      position: sticky; left: 0; z-index: 5;
+      padding: 5px 10px; display: flex; align-items: center; gap: 8px;
+      border-right: 1.5px solid #cfe0ea; background: inherit; min-width: 0;
+    }
+    .xl-head .xl-trip-col {
+      z-index: 9; background: #0c3b4d; font-size: 10px; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #c7eaf2;
+    }
+    .xl-foot .xl-trip-col {
+      z-index: 8; background: #eef6fa; font-size: 10px; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal);
+    }
+    .xl-trip-thumb {
+      width: 24px; height: 24px; border-radius: 6px; object-fit: cover; flex-shrink: 0;
+      border: 1px solid #cfe0ea;
+    }
+    .xl-trip-meta { min-width: 0; flex: 1; }
+    .xl-trip-name {
+      font-size: 10.8px; font-weight: 800; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
+    }
+    .xl-trip-reg {
+      font-size: 9px; font-weight: 600; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* X-Axis 1..31 Day Cells */
+    .xl-day-hdr {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 5px 1px; border-right: 1px solid rgba(255,255,255,0.12);
+      font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.1; user-select: none;
+    }
+    .xl-day-hdr .dn { font-size: 10.5px; font-weight: 800; color: #ffffff; }
+    .xl-day-hdr .dw { font-size: 8.5px; font-weight: 600; color: rgba(255,255,255,0.68); margin-top: 1px; }
+    .xl-day-hdr.wknd { background: rgba(14, 165, 164, 0.24); }
+    .xl-day-hdr.wknd .dw { color: #7dd3fc; }
+
+    .xl-cell {
+      border-right: 1px solid #e6eff5; position: relative; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.12s ease;
+    }
+    .xl-cell.wknd { background: rgba(224, 242, 254, 0.34); }
+    .xl-cell:hover { background: rgba(14, 165, 164, 0.14); }
+    .xl-cell:hover::after {
+      content: "+"; font-size: 11px; font-weight: 800; color: #0ea5a4; opacity: 0.75;
+    }
+
+    /* Footer Daily Activity Cell */
+    .xl-foot-cell {
+      border-right: 1px solid #d7e6ef; display: flex; align-items: center; justify-content: center;
+      padding: 6px 1px; font-size: 9.5px; font-weight: 800; color: #94a3b8;
+    }
+    .xl-foot-cell.busy { color: #0c3b4d; background: rgba(14, 165, 164, 0.14); }
+
+    /* Sticky Right P&L Column */
+    .xl-sum-col {
+      position: sticky; right: 0; z-index: 5;
+      padding: 4px 8px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
+      border-left: 1.5px solid #cfe0ea; background: inherit; font-variant-numeric: tabular-nums;
+    }
+    .xl-head .xl-sum-col {
+      z-index: 9; background: #0c3b4d; font-size: 9.5px; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase; color: #c7eaf2; align-items: center;
+    }
+    .xl-foot .xl-sum-col { z-index: 8; background: #eef6fa; }
+    .xl-sum-sales { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+    .xl-sum-pl { font-size: 9.2px; font-weight: 800; color: #059669; }
+    .xl-sum-pl.loss { color: #dc2626; }
+
+    /* Continuous Gantt Spanning Trip Bar (Smart Multi-Lane Non-Overlapping Stack!) */
+    .xl-bars-layer {
+      position: absolute; top: 0; bottom: 0; left: 146px; right: 76px;
+      pointer-events: none; z-index: 3;
+    }
     .cal-span-bar {
-      position: absolute; bottom: 6px; height: 32px; z-index: 4; border-radius: 9px;
-      background: linear-gradient(135deg, #0c3b4d, #0ea5a4); color: #fff;
-      display: flex; align-items: center; gap: 8px; padding: 3px 10px 3px 5px;
-      cursor: pointer; box-shadow: 0 6px 16px rgba(12, 59, 77, 0.24);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      overflow: hidden;
+      position: absolute;
+      height: 26px; z-index: 4; border-radius: 7px; pointer-events: auto;
+      background: linear-gradient(135deg, #0c3b4d 0%, #0ea5a4 100%); color: #fff;
+      display: flex; align-items: center; gap: 5px; padding: 2px 8px;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(12, 59, 77, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      overflow: hidden; border: 1px solid rgba(255,255,255,0.28);
     }
-    .cal-span-bar:hover { transform: translateY(-1px); box-shadow: 0 9px 22px rgba(12, 59, 77, 0.32); }
+    .cal-span-bar.lane-1 { background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); }
+    .cal-span-bar.lane-2 { background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%); }
+    .cal-span-bar:hover { transform: translateY(-1px); box-shadow: 0 7px 18px rgba(12, 59, 77, 0.34); z-index: 6; }
     .cal-span-bar.loss { background: linear-gradient(135deg, #dc2626, #ef4444); }
-    .cal-span-bar.selected { box-shadow: 0 0 0 2.5px #edc100, 0 8px 20px rgba(12, 59, 77, 0.3); }
-    .cal-span-bar img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.4); }
-    .cal-span-meta { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cal-span-meta .cs-time { font-size: 9.5px; font-weight: 600; opacity: 0.88; }
-    .cal-span-sales {
-      margin-left: auto; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.26);
-      padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+    .cal-span-bar.selected { box-shadow: 0 0 0 2.5px #edc100, 0 8px 20px rgba(12, 59, 77, 0.34); z-index: 6; }
+
+    /* Compact Segmented Tabs & 4-Card WhatsApp Template Grid */
+    .nav-ico { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .mini-tabs { display: inline-flex; background: #e8f1f6; border-radius: 999px; padding: 3px; gap: 3px; }
+    .mini-tab { border: none; background: transparent; color: var(--ink-soft); font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+    .mini-tab.active { background: var(--teal); color: #fff; }
+    .wa-tpl-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      flex: 1; min-height: 0; align-items: stretch;
     }
+    .wa-tpl-card {
+      background: #f4f7fa; border: 1px solid #d5e4ef; border-radius: 14px; padding: 13px;
+      display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden;
+    }
+    .wa-tpl-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; flex-shrink: 0; }
+    .wa-tpl-head h3 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .wa-tpl-badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      background: #e1effe; color: #1a56db; white-space: nowrap; flex-shrink: 0;
+    }
+    .wa-tpl-ta {
+      flex: 1; min-height: 0; width: 100%; resize: none; padding: 10px 11px;
+      border-radius: 10px; border: 1px solid #cbd9e2; background: #ffffff;
+      font-family: inherit; font-size: 12px; color: var(--ink); line-height: 1.5; outline: none;
+    }
+    .wa-tpl-ta[readonly] { background: #fbfdff; color: #243b4a; }
+    .wa-tpl-ta:not([readonly]) { border-color: #0ea5a4; box-shadow: 0 0 0 2px rgba(14,165,164,0.14); }
+    .wa-tpl-vars { font-size: 10.5px; color: #526978; line-height: 1.4; flex-shrink: 0; }
+    .wa-tpl-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px; border-top: 1px solid #dde9f1; flex-shrink: 0; }
+    .wa-tpl-btns { display: flex; gap: 4px; }
+    .wa-tpl-st { font-size: 10px; font-weight: 700; color: #059669; }
+    .wa-rem-sel {
+      width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid #bcd4e2;
+      background: #ffffff; font-size: 11.5px; font-weight: 700; color: var(--teal); outline: none; flex-shrink: 0;
+    }
+    @media (max-width: 1120px) { .wa-tpl-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .wa-tpl-grid { grid-template-columns: 1fr; } }
+    .seo-preview {
+      background: #f8fbfd; border: 1px solid #d5e5ef; border-radius: 10px; padding: 9px 11px;
+    }
+    .seo-preview .sp-url { font-size: 10px; color: #059669; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .seo-preview .sp-title { font-size: 12.5px; font-weight: 700; color: #1a56db; margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .seo-preview .sp-desc { font-size: 10.5px; color: #526978; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .chip-btn {
+      border: 1px solid #cbd9e2; background: #f4f8fb; color: var(--teal); border-radius: 999px;
+      padding: 2px 8px; font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .chip-btn:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .cal-span-meta { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1; font-size: 10px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cal-span-meta .cs-time { font-size: 9px; font-weight: 600; opacity: 0.88; }
+    .cal-span-sales {
+      margin-left: auto; background: rgba(255,255,255,0.22);
+      padding: 1px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+    }
+
     .cal-graph-popover {
       position: absolute; z-index: 25; background: #ffffff; border: 1.5px solid #0ea5a4;
       border-radius: 14px; padding: 12px 14px; width: 376px; max-width: calc(100% - 12px);
@@ -700,6 +848,7 @@
     .cgp-pill .pv { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; color: var(--ink); margin-top: 2px; }
     .cgp-pill .pv.profit { color: #059669; }
     .cgp-pill .pv.loss { color: #dc2626; }
+    .cgp-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; padding-top: 6px; border-top: 1px solid #e6eff5; font-size: 10px; color: var(--muted); }
 
     /* Trip Financial Inspector Panel (Sales, Revenue, Profit, Loss) */
     .fin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
@@ -835,21 +984,21 @@
         </div>
 
         <nav class="nav-links">
-          <button class="nav-btn active" data-tab="overview" title="Dashboard"><span>📊</span><span class="nav-lbl">Dashboard</span></button>
-          <button class="nav-btn" data-tab="logins-wa" title="WhatsApp Hub"><span>💬</span><span class="nav-lbl">WhatsApp Hub</span></button>
-          <button class="nav-btn" data-tab="quotes" title="Quotations"><span>🧾</span><span class="nav-lbl">Quotations</span></button>
-          <button class="nav-btn" data-tab="trips" title="Trips & Dates"><span>🗺️</span><span class="nav-lbl">Trips &amp; Dates</span></button>
-          <button class="nav-btn" data-tab="analytics" title="Analytics"><span class="cal-ico">26</span><span class="nav-lbl">Analytics</span></button>
-          <button class="nav-btn" data-tab="bookings" title="Bookings"><span>🎟️</span><span class="nav-lbl">Bookings</span></button>
-          <button class="nav-btn" data-tab="blogs" title="Blogs"><span>✍️</span><span class="nav-lbl">Blogs</span></button>
-          <button class="nav-btn" data-tab="enquiries" title="Enquiries"><span>📩</span><span class="nav-lbl">Enquiries</span></button>
-          <button class="nav-btn" data-tab="settings" title="Website Settings"><span>⚙️</span><span class="nav-lbl">Website Settings</span></button>
-          <a class="nav-btn" href="/booking" title="Booking Page" style="text-decoration:none;"><span>🏍️</span><span class="nav-lbl">Booking Page</span></a>
+          <button class="nav-btn active" data-tab="overview" title="Dashboard"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="nav-lbl">Dashboard</span></button>
+          <button class="nav-btn" data-tab="logins-wa" title="WhatsApp Hub"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="nav-lbl">WhatsApp Hub</span></button>
+          <button class="nav-btn" data-tab="quotes" title="Quotations"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg><span class="nav-lbl">Quotations</span></button>
+          <button class="nav-btn" data-tab="trips" title="Trips & Dates"><svg class="nav-ico" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg><span class="nav-lbl">Trips &amp; Dates</span></button>
+          <button class="nav-btn" data-tab="analytics" title="Analytics"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nav-lbl">Analytics</span></button>
+          <button class="nav-btn" data-tab="bookings" title="Bookings"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg><span class="nav-lbl">Bookings</span></button>
+          <button class="nav-btn" data-tab="blogs" title="Blogs"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="nav-lbl">Blogs</span></button>
+          <button class="nav-btn" data-tab="enquiries" title="Enquiries"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="nav-lbl">Enquiries</span></button>
+          <button class="nav-btn" data-tab="settings" title="Website Settings"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-lbl">Website Settings</span></button>
+          <a class="nav-btn" href="/booking" title="Booking Page" style="text-decoration:none;"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span class="nav-lbl">Booking Page</span></a>
         </nav>
       </div>
 
       <div class="sb-bottom">
-        <button class="sb-logout" id="logoutBtn" title="Logout"><span>⏻</span><span class="nav-lbl">Logout</span></button>
+        <button class="sb-logout" id="logoutBtn" title="Logout"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="nav-lbl">Logout</span></button>
       </div>
     </aside>
     </div>
@@ -934,13 +1083,21 @@
       <!-- ==================== TAB 2: WHATSAPP AUTOMATION HUB & CUSTOMER LOGINS ==================== -->
       <section class="panel" id="tab-logins-wa">
         <div class="white-card" style="flex-shrink:0;padding:12px 16px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
               <span class="badge warn" id="waLiveBadge">● Checking WhatsApp...</span>
-              <input id="waSenderInput" style="width:140px;padding:5px 9px;border-radius:8px;border:1px solid #cbd9e2;font-size:11.5px;" placeholder="+919943200746" />
-              <input id="waBusinessInput" style="width:115px;padding:5px 9px;border-radius:8px;border:1px solid #cbd9e2;font-size:11.5px;" placeholder="Otwo World" />
+              <input id="waSenderInput" style="width:132px;padding:5px 9px;border-radius:8px;border:1px solid #cbd9e2;font-size:11.5px;" placeholder="+919943200746" />
+              <input id="waBusinessInput" style="width:104px;padding:5px 9px;border-radius:8px;border:1px solid #cbd9e2;font-size:11.5px;" placeholder="Otwo World" />
               <button type="button" class="btn-outline-pill" style="padding:5px 11px;font-size:11px;" id="saveWaBtn">Save Config</button>
             </div>
+
+            <!-- 3 Dedicated View Switcher Buttons (Properly Spaced!) -->
+            <div class="mini-tabs" id="waSubTabs" style="gap:6px;padding:4px;">
+              <button type="button" class="mini-tab active" data-wa-view="logins" onclick="setWaSubTab('logins')" style="padding:6px 14px;font-size:11.5px;">Customer Logins</button>
+              <button type="button" class="mini-tab" data-wa-view="history" onclick="setWaSubTab('history')" style="padding:6px 14px;font-size:11.5px;">Message &amp; OTP History</button>
+              <button type="button" class="mini-tab" data-wa-view="editor" onclick="setWaSubTab('editor')" style="padding:6px 14px;font-size:11.5px;">Message Editor</button>
+            </div>
+
             <div style="display:flex;align-items:center;gap:8px;">
               <button type="button" class="btn-dark-pill" style="padding:6px 13px;font-size:11.5px;" id="connectWaMainBtn" onclick="connectAndOpenQr()">Connect WhatsApp QR</button>
               <button type="button" class="btn-sm btn-red" id="disconnectWaMainBtn" style="padding:7px 13px;display:none;" onclick="disconnectWhatsApp()">Disconnect WhatsApp</button>
@@ -955,60 +1112,126 @@
           </div>
         </div>
 
-        <div class="two-col" style="grid-template-columns: 1.15fr 0.85fr;">
-          <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
-            <div class="white-card" style="flex:1;min-height:0;">
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-                <div><div class="eyebrow">VERIFIED CUSTOMER LOGINS</div><h2 class="sec-title" style="margin:0;">Customer Login Details (Date &amp; Time)</h2></div>
-                <button type="button" class="btn-sm btn-green" onclick="openReminderModal()">+ Send Reminder</button>
-              </div>
-              <div class="table-wrap">
-                <table id="tCustomers">
-                  <thead><tr><th>Customer</th><th>Email ID</th><th>WhatsApp</th><th>Login Date &amp; Time</th><th>Count</th></tr></thead>
-                  <tbody></tbody>
-                </table>
-              </div>
+        <!-- VIEW 1: CUSTOMER LOGIN DETAILS (FULL WIDTH) -->
+        <div class="white-card wa-sub-pane" id="waView-logins" style="flex:1;min-height:0;overflow:hidden;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-shrink:0;">
+            <div>
+              <div class="eyebrow" style="margin:0;">VERIFIED CUSTOMER LOGINS</div>
+              <h2 class="sec-title" style="margin:2px 0 0;">Customer Login Details (Date &amp; Time)</h2>
             </div>
-            <div class="white-card" style="flex:0.85;min-height:0;">
-              <div class="eyebrow">LIVE DISPATCH LOG</div>
-              <h2 class="sec-title" style="margin-bottom:4px;">WhatsApp Message &amp; OTP History</h2>
-              <div class="table-wrap">
-                <table id="tWaMessages">
-                  <thead><tr><th>Recipient</th><th>Type</th><th>Message / Code</th><th>Status</th></tr></thead>
-                  <tbody></tbody>
-                </table>
-              </div>
+            <button type="button" class="btn-sm btn-green" style="padding:7px 14px;font-size:11.5px;" onclick="openReminderModal()">+ Send Reminder</button>
+          </div>
+          <div class="table-wrap">
+            <table id="tCustomers">
+              <thead><tr><th>Customer</th><th>Email ID</th><th>WhatsApp</th><th>Login Date &amp; Time</th><th>Count</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- VIEW 2: WHATSAPP MESSAGE & OTP HISTORY (FULL WIDTH) -->
+        <div class="white-card wa-sub-pane" id="waView-history" style="display:none;flex:1;min-height:0;overflow:hidden;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-shrink:0;">
+            <div>
+              <div class="eyebrow" style="margin:0;">LIVE DISPATCH LOG</div>
+              <h2 class="sec-title" style="margin:2px 0 0;">WhatsApp Message &amp; OTP History</h2>
             </div>
+            <button type="button" class="btn-sm btn-green" style="padding:7px 14px;font-size:11.5px;" onclick="openReminderModal()">+ Send Reminder</button>
+          </div>
+          <div class="table-wrap">
+            <table id="tWaMessages">
+              <thead><tr><th>Recipient</th><th>Type</th><th>Message / Code</th><th>Status</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- VIEW 3: WHATSAPP MESSAGE TEMPLATES (4-CARD GRID — DROPDOWN ONLY ON REMINDER CARD!) -->
+        <div class="white-card wa-sub-pane" id="waView-editor" style="display:none;flex:1;min-height:0;overflow:hidden;gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;">
+            <div>
+              <div class="eyebrow" style="margin:0;">AUTOMATED WHATSAPP TEMPLATES</div>
+              <h2 class="sec-title" style="margin:2px 0 0;">Otwo World WhatsApp Messages</h2>
+            </div>
+            <button type="button" class="btn-sm btn-green" style="padding:6px 14px;font-size:11.5px;" onclick="openReminderModal()">+ Send Reminder</button>
           </div>
 
-          <div class="white-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:0;overflow:hidden;">
-            <div style="flex-shrink:0;">
-              <div class="eyebrow">CUSTOMIZE AUTOMATED MESSAGES</div>
-              <h2 class="sec-title" style="margin-bottom:4px;">Otwo World WhatsApp Templates</h2>
-              <div style="display:flex;flex-wrap:wrap;gap:5px;font-size:10.5px;color:var(--muted);">
-                <span>Placeholders:</span>
-                <span class="badge">{{name}}</span><span class="badge">{{otp}}</span><span class="badge">{{trip}}</span><span class="badge">{{ref}}</span><span class="badge">{{total}}</span><span class="badge">{{date}}</span>
+          <div class="wa-tpl-grid">
+            <!-- Card 1: Login OTP -->
+            <div class="wa-tpl-card">
+              <div class="wa-tpl-head">
+                <h3>1. Login OTP Message</h3>
+                <span class="wa-tpl-badge">WhatsApp OTP</span>
+              </div>
+              <textarea class="wa-tpl-ta" id="cardTpl_tpl_otp" readonly></textarea>
+              <div class="wa-tpl-vars">Variables: {{name}}, {{otp}}</div>
+              <div class="wa-tpl-foot">
+                <span class="wa-tpl-st" id="st_tpl_otp">Saved</span>
+                <div class="wa-tpl-btns">
+                  <button type="button" class="btn-sm btn-soft" onclick="editCardTpl('tpl_otp')">Edit</button>
+                  <button type="button" class="btn-sm btn-teal" onclick="saveCardTpl('tpl_otp')">Save</button>
+                  <button type="button" class="btn-sm btn-red" onclick="deleteCardTpl('tpl_otp')">Delete</button>
+                </div>
               </div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;">
-              <div class="field" style="flex:1;display:flex;flex-direction:column;min-height:0;">
-                <label>Login OTP Message</label>
-                <textarea id="tplOtp" style="flex:1;resize:none;line-height:1.45;padding:8px 10px;"></textarea>
+
+            <!-- Card 2: Instant Quotation -->
+            <div class="wa-tpl-card">
+              <div class="wa-tpl-head">
+                <h3>2. Instant Quotation</h3>
+                <span class="wa-tpl-badge">Auto Quote</span>
               </div>
-              <div class="field" style="flex:1.15;display:flex;flex-direction:column;min-height:0;">
-                <label>Instant Quotation Message</label>
-                <textarea id="tplQuote" style="flex:1;resize:none;line-height:1.45;padding:8px 10px;"></textarea>
-              </div>
-              <div class="field" style="flex:1.15;display:flex;flex-direction:column;min-height:0;">
-                <label>Booking Confirmation Message</label>
-                <textarea id="tplBooking" style="flex:1;resize:none;line-height:1.45;padding:8px 10px;"></textarea>
-              </div>
-              <div class="field" style="flex:1.15;display:flex;flex-direction:column;min-height:0;">
-                <label>Trip / Payment Reminder Message</label>
-                <textarea id="tplReminder" style="flex:1;resize:none;line-height:1.45;padding:8px 10px;"></textarea>
+              <textarea class="wa-tpl-ta" id="cardTpl_tpl_quote" readonly></textarea>
+              <div class="wa-tpl-vars">Variables: {{name}}, {{trip}}, {{ref}}, {{total}}, {{deposit}}</div>
+              <div class="wa-tpl-foot">
+                <span class="wa-tpl-st" id="st_tpl_quote">Saved</span>
+                <div class="wa-tpl-btns">
+                  <button type="button" class="btn-sm btn-soft" onclick="editCardTpl('tpl_quote')">Edit</button>
+                  <button type="button" class="btn-sm btn-teal" onclick="saveCardTpl('tpl_quote')">Save</button>
+                  <button type="button" class="btn-sm btn-red" onclick="deleteCardTpl('tpl_quote')">Delete</button>
+                </div>
               </div>
             </div>
-            <button type="button" class="btn-dark-pill" style="width:100%;justify-content:center;padding:10px;flex-shrink:0;" onclick="saveWaTemplates()">Save Custom Message Templates</button>
+
+            <!-- Card 3: Booking Confirmation -->
+            <div class="wa-tpl-card">
+              <div class="wa-tpl-head">
+                <h3>3. Booking Confirmation</h3>
+                <span class="wa-tpl-badge">Confirmed</span>
+              </div>
+              <textarea class="wa-tpl-ta" id="cardTpl_tpl_booking" readonly></textarea>
+              <div class="wa-tpl-vars">Variables: {{name}}, {{trip}}, {{date}}, {{riders}}, {{total}}</div>
+              <div class="wa-tpl-foot">
+                <span class="wa-tpl-st" id="st_tpl_booking">Saved</span>
+                <div class="wa-tpl-btns">
+                  <button type="button" class="btn-sm btn-soft" onclick="editCardTpl('tpl_booking')">Edit</button>
+                  <button type="button" class="btn-sm btn-teal" onclick="saveCardTpl('tpl_booking')">Save</button>
+                  <button type="button" class="btn-sm btn-red" onclick="deleteCardTpl('tpl_booking')">Delete</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Reminders (ONLY Reminder Card has Separate Trip / Payment Dropdown!) -->
+            <div class="wa-tpl-card">
+              <div class="wa-tpl-head">
+                <h3>4. Reminder Message</h3>
+                <span class="wa-tpl-badge" id="remCardBadge">Trip Reminder</span>
+              </div>
+              <select class="wa-rem-sel" id="waRemCardSelect" onchange="onRemCardSwitch()">
+                <option value="tpl_trip_reminder">Trip Departure Reminder</option>
+                <option value="tpl_payment_reminder">Payment Balance Reminder</option>
+              </select>
+              <textarea class="wa-tpl-ta" id="cardTpl_reminder" readonly></textarea>
+              <div class="wa-tpl-vars" id="remCardVars">Variables: {{name}}, {{trip}}, {{date}}</div>
+              <div class="wa-tpl-foot">
+                <span class="wa-tpl-st" id="st_reminder">Saved</span>
+                <div class="wa-tpl-btns">
+                  <button type="button" class="btn-sm btn-soft" onclick="editCardTpl('reminder')">Edit</button>
+                  <button type="button" class="btn-sm btn-teal" onclick="saveCardTpl('reminder')">Save</button>
+                  <button type="button" class="btn-sm btn-red" onclick="deleteCardTpl('reminder')">Delete</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1144,102 +1367,172 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 5: ANALYTICS & MULTI-DAY P&L EXPEDITION CALENDAR ==================== -->
+      <!-- ==================== TAB 5: ANALYTICS — EXPEDITION SCHEDULE & P&L PLANNER (DAYS 1–31) ==================== -->
       <section class="panel" id="tab-analytics">
-        <div class="two-col" style="grid-template-columns: 1.65fr 0.75fr;">
-          <div class="white-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
-              <div>
-                <div class="eyebrow">MULTI-DAY EXPEDITION SCHEDULE (CLICK ANY TRIP BAR FOR SALES GRAPH)</div>
-                <h2 class="sec-title" id="calMonthTitle" style="margin:0;">January 2027 Departures</h2>
-              </div>
-              <div style="display:flex;gap:6px;align-items:center;">
-                <button class="btn-sm btn-teal" onclick="openAllocateModal()">+ Allocate Dates</button>
-                <button class="btn-sm btn-soft" onclick="shiftCalMonth(-1)">‹ Prev</button>
-                <button class="btn-sm btn-soft" onclick="shiftCalMonth(1)">Next ›</button>
-              </div>
+        <div class="white-card" style="flex:1;min-height:0;padding:12px 14px;overflow:hidden;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px;flex-wrap:wrap;flex-shrink:0;">
+            <div>
+              <div class="eyebrow" style="margin:0;">EXPEDITION SCHEDULE &amp; P&amp;L PLANNER · DAYS 1–31</div>
+              <h2 class="sec-title" id="calMonthTitle" style="margin:1px 0 0;font-size:15px;">January 2027 Schedule</h2>
             </div>
-            <div class="cal-wrap" id="calWrap">
-              <div id="analyticsCalGrid" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:4px;"></div>
-              <div class="cal-graph-popover" id="calGraphPopover">
-                <div class="cgp-head">
-                  <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
-                    <img class="cgp-thumb" id="cgpImg" src="/assets/otwo-ladakh-group.jpg" alt="" />
-                    <div style="min-width:0;">
-                      <div class="cgp-dates" id="cgpDates">JAN 4 – JAN 7, 2027 · 06:00 AM</div>
-                      <h4 class="cgp-title" id="cgpTitle">Trip Sales Graph</h4>
-                      <div class="cgp-sub" id="cgpSub">Riders · Operating Cost</div>
-                    </div>
-                  </div>
-                  <button type="button" class="cgp-close" onclick="closeCalPopover()" aria-label="Close">&times;</button>
-                </div>
-                <div class="cgp-pills">
-                  <div class="cgp-pill"><div class="pl">Sales</div><div class="pv" id="cgpSales">₹0</div></div>
-                  <div class="cgp-pill"><div class="pl">Revenue</div><div class="pv" id="cgpRevenue">₹0</div></div>
-                  <div class="cgp-pill"><div class="pl">Profit</div><div class="pv profit" id="cgpProfit">₹0</div></div>
-                  <div class="cgp-pill"><div class="pl">Loss</div><div class="pv loss" id="cgpLoss">₹0</div></div>
-                </div>
-                <svg id="cgpSvg" viewBox="0 0 320 92" style="width:100%;height:92px;display:block;overflow:visible;"></svg>
-              </div>
+
+            <div class="xl-kpi-strip" id="xlKpiStrip" style="gap:5px;">
+              <span class="xl-kpi-pill" style="padding:3px 9px;font-size:10.5px;">Sales: <strong id="xlTotSales">₹0</strong></span>
+              <span class="xl-kpi-pill" style="padding:3px 9px;font-size:10.5px;">Cost: <strong id="xlTotCost">₹0</strong></span>
+              <span class="xl-kpi-pill ok" id="xlTotPlPill" style="padding:3px 9px;font-size:10.5px;">Benefit: <strong id="xlTotProfit">₹0</strong></span>
+              <span class="xl-kpi-pill" style="padding:3px 9px;font-size:10.5px;"><strong id="xlTotCount">0 Trips</strong></span>
+            </div>
+
+            <div style="display:flex;gap:5px;align-items:center;">
+              <button class="btn-sm btn-teal" onclick="openAllocateModal()">+ Allocate</button>
+              <button class="btn-sm btn-green" onclick="exportAnalyticsWorkbook()" title="Download Trip Benefit & 1–31 Schedule Report (.xls)">⬇ Export Report</button>
+              <button class="btn-sm btn-soft" onclick="$('calImportFile').click()" title="Import schedule CSV">⬆ Import</button>
+              <input type="file" id="calImportFile" accept=".csv,.txt" style="display:none;" onchange="importAnalyticsCsv(this)" />
+              <button class="btn-sm btn-soft" onclick="shiftCalMonth(-1)">‹</button>
+              <button class="btn-sm btn-soft" onclick="shiftCalMonth(1)">›</button>
             </div>
           </div>
 
-          <div class="white-card" style="min-height:0;padding:14px 16px;">
-            <div class="eyebrow">DESTINATION PERFORMANCE</div>
-            <h2 class="sec-title" style="margin-bottom:8px;font-size:14.5px;">Revenue by Package</h2>
-            <div class="table-wrap">
-              <table id="tAnalyticsPerf">
-                <thead><tr><th>Package</th><th>Bookings</th><th>Revenue</th></tr></thead>
-                <tbody></tbody>
-              </table>
+          <div class="cal-wrap" id="calWrap">
+            <div class="xl-sheet-scroll" id="xlSheetScroll">
+              <div class="xl-matrix" id="analyticsCalGrid"></div>
+            </div>
+
+            <div class="cal-graph-popover" id="calGraphPopover">
+              <div class="cgp-head">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+                  <img class="cgp-thumb" id="cgpImg" src="/assets/otwo-ladakh-group.jpg" alt="" />
+                  <div style="min-width:0;">
+                    <div class="cgp-dates" id="cgpDates">JAN 4 – JAN 7, 2027 · 06:00 AM</div>
+                    <h4 class="cgp-title" id="cgpTitle">Trip Sales Graph</h4>
+                    <div class="cgp-sub" id="cgpSub">Riders · Operating Cost</div>
+                  </div>
+                </div>
+                <button type="button" class="cgp-close" onclick="closeCalPopover()" aria-label="Close">&times;</button>
+              </div>
+              <div class="cgp-pills">
+                <div class="cgp-pill"><div class="pl">Sales</div><div class="pv" id="cgpSales">₹0</div></div>
+                <div class="cgp-pill"><div class="pl">Revenue</div><div class="pv" id="cgpRevenue">₹0</div></div>
+                <div class="cgp-pill"><div class="pl">Profit</div><div class="pv profit" id="cgpProfit">₹0</div></div>
+                <div class="cgp-pill"><div class="pl">Loss</div><div class="pv loss" id="cgpLoss">₹0</div></div>
+              </div>
+              <svg id="cgpSvg" viewBox="0 0 320 92" style="width:100%;height:92px;display:block;overflow:visible;"></svg>
+              <div class="cgp-foot">
+                <span>Click any empty day cell to allocate a trip</span>
+                <button type="button" class="btn-sm btn-red" id="cgpDelBtn" style="padding:3px 9px;font-size:10px;">Remove Allocation</button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 6: BLOGS PUBLISHER (PROPER COMPACT PROPORTIONS) ==================== -->
+      <!-- ==================== TAB 6: BLOGS CMS (CONTENT + SEO METADATA ARCHITECTURE) ==================== -->
       <section class="panel" id="tab-blogs">
-        <div class="two-col" style="grid-template-columns: 360px 1fr;">
-          <div class="white-card" style="display:flex;flex-direction:column;justify-content:space-between;min-height:0;overflow:hidden;padding:14px 16px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-shrink:0;">
-              <div><div class="eyebrow">PUBLISH TO WEBSITE</div><h2 class="sec-title" id="blogFormHeading" style="margin:0;font-size:15px;">Create Travel Blog</h2></div>
-              <button type="button" class="btn-outline-pill" id="cancelBlogEditBtn" style="display:none;padding:3px 10px;font-size:11px;" onclick="resetBlogForm()">Cancel</button>
+        <div class="two-col" style="grid-template-columns: 390px 1fr;">
+          <div class="white-card" style="display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:13px 15px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:6px;flex-shrink:0;">
+              <div>
+                <div class="eyebrow" style="margin:0;">BLOG CMS</div>
+                <h2 class="sec-title" id="blogFormHeading" style="margin:1px 0 0;font-size:15px;">New Post</h2>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div class="mini-tabs">
+                  <button type="button" class="mini-tab active" id="btContentBtn" onclick="setBlogEditorTab('content')">Content</button>
+                  <button type="button" class="mini-tab" id="btMetaBtn" onclick="setBlogEditorTab('meta')">SEO &amp; Meta</button>
+                </div>
+                <button type="button" class="btn-outline-pill" id="cancelBlogEditBtn" style="display:none;padding:3px 9px;font-size:10.5px;" onclick="resetBlogForm()">Cancel</button>
+              </div>
             </div>
-            <form id="blogForm" style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;justify-content:space-between;">
-              <div style="display:flex;flex-direction:column;gap:8px;">
-                <input type="hidden" id="editBlogId" value="" />
-                <input type="hidden" id="blogCoverUrl" value="/assets/otwo-ladakh-group.jpg" />
+
+            <form id="blogForm" style="display:flex;flex-direction:column;gap:7px;flex:1;min-height:0;justify-content:space-between;">
+              <input type="hidden" id="editBlogId" value="" />
+              <input type="hidden" id="blogCoverUrl" value="/assets/otwo-ladakh-group.jpg" />
+
+              <!-- SUB-TAB 1: CONTENT -->
+              <div id="blogTabContent" style="display:flex;flex-direction:column;gap:7px;flex:1;min-height:0;">
                 <div class="field">
-                  <label>Blog Title *</label>
-                  <input id="bTitle" required placeholder="Best Time to Ride Ladakh & Spiti" />
-                  <div class="field-hint">Ex: 5 Tips for Your First Himalayan Ride</div>
+                  <label>Post Title *</label>
+                  <input id="bTitle" required placeholder="Best Time to Ride Ladakh & Spiti" oninput="syncBlogAutoMeta()" />
                 </div>
                 <div class="q-grid-2" style="margin-bottom:0;">
-                  <div class="field"><label>Category</label><input id="bCategory" value="Riding Guide" /></div>
+                  <div class="field">
+                    <label>Category</label>
+                    <select id="bCategory">
+                      <option value="Riding Guide">Riding Guide</option>
+                      <option value="Destination Spotlight">Destination Spotlight</option>
+                      <option value="Gear & Safety">Gear &amp; Safety</option>
+                      <option value="Route Review">Route Review</option>
+                      <option value="Rider Stories">Rider Stories</option>
+                    </select>
+                  </div>
                   <div class="field"><label>Author</label><input id="bAuthor" value="Otwo World Team" /></div>
                 </div>
-                <div class="field"><label>Cover Image</label><input id="bCoverFile" type="file" accept="image/*" style="padding:4px 6px;" /></div>
-                <div class="field"><label>Short Excerpt</label><textarea id="bExcerpt" rows="2" style="resize:none;" placeholder="1-2 line preview shown on /blogs..."></textarea></div>
+                <div class="q-grid-2" style="margin-bottom:0;">
+                  <div class="field"><label>Tags (comma separated)</label><input id="bTags" placeholder="himalayas, ladakh, tips" /></div>
+                  <div class="field"><label>Cover Image</label><input id="bCoverFile" type="file" accept="image/*" style="padding:3px 5px;" /></div>
+                </div>
+                <div class="field"><label>Short Excerpt</label><input id="bExcerpt" placeholder="1-line summary for blog cards..." oninput="updateSeoPreview()" /></div>
+                <div class="field" style="flex:1;display:flex;flex-direction:column;min-height:60px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <label>Post Content *</label>
+                    <span id="bWordStat" style="font-size:10px;color:var(--muted);font-weight:600;">0 words · 1 min read</span>
+                  </div>
+                  <textarea id="bContent" required oninput="updateBlogReadTime()" style="flex:1;resize:none;line-height:1.45;" placeholder="Write your expedition guide or story..."></textarea>
+                </div>
               </div>
-              <div class="field" style="flex:1;display:flex;flex-direction:column;min-height:64px;">
-                <label>Full Blog Content *</label>
-                <textarea id="bContent" required style="flex:1;resize:none;line-height:1.45;" placeholder="Write your full travel guide or story..."></textarea>
+
+              <!-- SUB-TAB 2: SEO & METADATA -->
+              <div id="blogTabMeta" style="display:none;flex-direction:column;gap:8px;flex:1;min-height:0;overflow-y:auto;">
+                <div class="q-grid-2" style="margin-bottom:0;">
+                  <div class="field"><label>URL Slug</label><input id="bSlug" placeholder="auto-from-title" oninput="updateSeoPreview()" /></div>
+                  <div class="field"><label>Publish Date</label><input id="bPubDate" type="date" /></div>
+                </div>
+                <div class="field">
+                  <div style="display:flex;justify-content:space-between;"><label>Meta Title (SEO)</label><span id="bMetaTitleCnt" style="font-size:10px;color:var(--muted);">0/60</span></div>
+                  <input id="bMetaTitle" maxlength="100" placeholder="SEO title for Google Search..." oninput="updateSeoPreview()" />
+                </div>
+                <div class="field">
+                  <div style="display:flex;justify-content:space-between;"><label>Meta Description (SEO)</label><span id="bMetaDescCnt" style="font-size:10px;color:var(--muted);">0/160</span></div>
+                  <textarea id="bMetaDesc" rows="2" maxlength="200" style="resize:none;" placeholder="Concise summary for search engines..." oninput="updateSeoPreview()"></textarea>
+                </div>
+                <div class="q-grid-2" style="margin-bottom:0;">
+                  <div class="field"><label>Meta Keywords</label><input id="bMetaKeys" placeholder="motorbike tour, india" /></div>
+                  <div class="field"><label>Read Time</label><input id="bReadTime" placeholder="4 min read" /></div>
+                </div>
+                <div class="seo-preview">
+                  <div class="sp-url" id="spUrl">otwoworld.com/blogs/your-post-slug</div>
+                  <div class="sp-title" id="spTitle">Post SEO Title Preview</div>
+                  <div class="sp-desc" id="spDesc">Meta description preview appears here for Google Search results.</div>
+                </div>
               </div>
-              <div style="flex-shrink:0;">
-                <label style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;margin-bottom:8px;"><input type="checkbox" id="bPublished" checked /> Publish live on frontend</label>
-                <button type="submit" class="btn-dark-pill" id="blogSubmitBtn" style="width:100%;justify-content:center;padding:9px;">Publish Blog to Frontend →</button>
+
+              <div style="flex-shrink:0;display:flex;flex-direction:column;gap:6px;padding-top:4px;border-top:1px solid #e6eff5;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:600;">
+                  <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="bPublished" checked /> Publish Live</label>
+                  <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="bFeatured" /> ★ Featured</label>
+                </div>
+                <button type="submit" class="btn-dark-pill" id="blogSubmitBtn" style="width:100%;justify-content:center;padding:8px;">Publish Blog →</button>
               </div>
             </form>
           </div>
 
-          <div class="white-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-              <div><div class="eyebrow">LIVE ON /BLOGS</div><h2 class="sec-title" style="margin:0;">Published Travel Blogs</h2></div>
-              <a class="btn-outline-pill" href="/blogs" target="_blank">↗ View Live Blogs Page</a>
+          <div class="white-card" style="min-height:0;overflow:hidden;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px;flex-wrap:wrap;flex-shrink:0;">
+              <div><div class="eyebrow" style="margin:0;">LIVE ON /BLOGS</div><h2 class="sec-title" style="margin:1px 0 0;">All Blog Posts</h2></div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div class="mini-tabs" id="blogFilterTabs">
+                  <button type="button" class="mini-tab active" onclick="setBlogFilter('all', this)">All</button>
+                  <button type="button" class="mini-tab" onclick="setBlogFilter('live', this)">Live</button>
+                  <button type="button" class="mini-tab" onclick="setBlogFilter('draft', this)">Drafts</button>
+                  <button type="button" class="mini-tab" onclick="setBlogFilter('featured', this)">★ Featured</button>
+                </div>
+                <input id="blogSearchInput" oninput="renderBlogs(latestOverview?.blogs || [])" placeholder="Search..." style="width:120px;padding:4px 9px;border-radius:999px;border:1px solid #cbd9e2;font-size:11px;outline:none;" />
+                <a class="btn-outline-pill" href="/blogs" target="_blank" style="padding:4px 11px;font-size:11px;">↗ Live Page</a>
+              </div>
             </div>
             <div class="table-wrap">
               <table id="tBlogs">
-                <thead><tr><th>Blog Post</th><th>Category</th><th>Author</th><th>Status</th><th>Action</th></tr></thead>
+                <thead><tr><th>Post &amp; Tags</th><th>Category</th><th>SEO</th><th>Status</th><th>Action</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
@@ -1419,7 +1712,11 @@
       <div class="eyebrow">CALENDAR ALLOCATION</div>
       <h3 style="margin:0 0 12px;font-family:'Plus Jakarta Sans',sans-serif;">Allocate Multi-Day Trip</h3>
       <form id="allocateForm" style="display:flex;flex-direction:column;gap:9px;">
-        <div class="field"><label>Trip Name *</label><input id="alTrip" required placeholder="e.g. MUSTANG, NEPAL" /></div>
+        <div class="field">
+          <label>Select or Type Trip *</label>
+          <input id="alTrip" list="alTripList" required placeholder="e.g. MUSTANG, NEPAL" />
+          <datalist id="alTripList"></datalist>
+        </div>
         <div class="q-grid-3" style="margin-bottom:0;">
           <div class="field"><label>Start Day</label><input id="alStart" type="number" min="1" max="31" value="1" required /></div>
           <div class="field"><label>End Day</label><input id="alEnd" type="number" min="1" max="31" value="4" required /></div>
@@ -1469,10 +1766,10 @@
         <div class="field" style="margin-bottom:8px;"><label>WhatsApp Phone *</label><input id="remPhone" required placeholder="+91 98765 43210" /></div>
         <div class="field" style="margin-bottom:8px;">
           <label>Message Type</label>
-          <select id="remType">
-            <option value="trip_reminder">Trip Departure Reminder</option>
-            <option value="payment_reminder">Balance Payment Reminder</option>
-            <option value="booking_confirmation">Booking Confirmation</option>
+          <select id="remType" onchange="syncReminderTemplateText()">
+            <option value="trip_reminder">🏍️ Trip Departure Reminder</option>
+            <option value="payment_reminder">💳 Payment Balance Reminder</option>
+            <option value="booking_confirmation">✅ Booking Confirmation</option>
           </select>
         </div>
         <div class="field" style="margin-bottom:12px;"><label>Message *</label><textarea id="remMsg" rows="3" required>Hi! Reminder for your upcoming Otwo World expedition. Please keep your driving license & riding gear ready!</textarea></div>
@@ -1808,18 +2105,26 @@
       `).join('');
     }
 
-    // ================= MULTI-DAY EXPEDITION CALENDAR & P&L GRAPH INSPECTOR =================
+    // ================= EXCEL + CALENDAR 1–31 MATRIX (SQLITE PERSISTENT) =================
     let calYear = 2027, calMonth = 0; // Jan 2027 default
     let selectedCalTripId = null;
+    let calAllocations = [];
 
-    // 1 clean 4-day trip per month (each Mon–Thu so it spans as ONE continuous box!)
-    const defaultAllocations = [
-      { id: 'jan-1', year: 2027, month: 0, startDay: 4, endDay: 7, trip: 'SAKLESHPUR, KARNATAKA', time: '06:00 AM', riders: 9, sales: 118400, cost: 74200, daily: [24000, 32400, 38000, 24000], img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg' },
-      { id: 'feb-1', year: 2027, month: 1, startDay: 8, endDay: 11, trip: 'DARJEELING, WEST BENGAL', time: '06:30 AM', riders: 8, sales: 158000, cost: 102000, daily: [34000, 46000, 48000, 30000], img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-17-at-12.30.08-AM-1-qmt3x1zymaferf1eqfz8ze053o57j7metzv90sakks.jpeg' },
-      { id: 'mar-1', year: 2027, month: 2, startDay: 15, endDay: 18, trip: 'BHUBHU, NEPAL', time: '05:30 AM', riders: 10, sales: 192000, cost: 126000, daily: [42000, 54000, 58000, 38000], img: '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg' },
-      { id: 'apr-1', year: 2027, month: 3, startDay: 5, endDay: 8, trip: 'MUSTANG, NEPAL', time: '06:00 AM', riders: 10, sales: 196000, cost: 124000, daily: [44000, 56000, 58000, 38000], img: '/assets/2024_04_gs4skqpuhhk41-scaled.jpg' }
-    ];
-    let calAllocations = JSON.parse(localStorage.getItem('otwo_cal_allocs_v2') || 'null') || defaultAllocations;
+    function normalizeCalAlloc(raw) {
+      return {
+        id: String(raw.id),
+        year: Number(raw.year),
+        month: Number(raw.month),
+        startDay: Number(raw.start_day ?? raw.startDay ?? 1),
+        endDay: Number(raw.end_day ?? raw.endDay ?? 1),
+        trip: String(raw.trip || '').toUpperCase(),
+        time: raw.time || '06:00 AM',
+        riders: Number(raw.riders || 6),
+        sales: Number(raw.sales || 0),
+        cost: Number(raw.cost || 0),
+        img: raw.img || '/assets/otwo-ladakh-group.jpg'
+      };
+    }
 
     function buildDailyBreakdown(alloc) {
       const span = Math.max(1, Number(alloc.endDay) - Number(alloc.startDay) + 1);
@@ -1885,48 +2190,71 @@
 
       pts.forEach((p, idx) => {
         const valLbl = `₹${(p.v / 1000).toFixed(p.v % 1000 === 0 ? 0 : 1)}k`;
-        const barW = Math.min(26, (right - left) / Math.max(2, pts.length) * 0.42);
+        const barW = Math.min(24, (right - left) / Math.max(2, pts.length) * 0.42);
         const bh = Math.max(4, bottom - p.y);
         html += `<rect x="${p.x - barW / 2}" y="${p.y}" width="${barW}" height="${bh}" rx="4" fill="${strokeCol}" opacity="0.24"/>`;
-        html += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#ffffff" stroke="${darkCol}" stroke-width="2.2"/>`;
-        html += `<text x="${p.x}" y="${Math.max(10, p.y - 7)}" text-anchor="middle" fill="${darkCol}" font-size="9.5" font-weight="800">${valLbl}</text>`;
-        html += `<text x="${p.x}" y="${bottom + 14}" text-anchor="middle" fill="#6b8291" font-size="9.5" font-weight="700">Day ${idx + 1}</text>`;
+        html += `<circle cx="${p.x}" cy="${p.y}" r="3.8" fill="#ffffff" stroke="${darkCol}" stroke-width="2"/>`;
+        html += `<text x="${p.x}" y="${Math.max(10, p.y - 7)}" text-anchor="middle" fill="${darkCol}" font-size="9" font-weight="800">${valLbl}</text>`;
+        html += `<text x="${p.x}" y="${bottom + 14}" text-anchor="middle" fill="#6b8291" font-size="9" font-weight="700">D${idx + 1}</text>`;
       });
 
       svgEl.innerHTML = html;
     }
 
-    function openAllocateModal() {
+    function openAllocateModal(presetTrip = '', presetDay = 1) {
       $('allocateForm').reset();
-      $('alStart').value = 1; $('alEnd').value = 4; $('alTime').value = '06:00 AM';
+      const trips = (latestOverview && latestOverview.trips) || [];
+      $('alTripList').innerHTML = trips.map(t => `<option value="${esc(t.title)}"></option>`).join('');
+      const matched = trips.find(t => String(t.title).toUpperCase() === String(presetTrip).toUpperCase());
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const span = matched ? Math.min(8, Number(matched.default_days) || 4) : 4;
+      const startD = Math.max(1, Math.min(daysInMonth, Number(presetDay) || 1));
+      const endD = Math.min(daysInMonth, startD + span - 1);
+      $('alTrip').value = presetTrip || (trips[0] ? trips[0].title : '');
+      $('alStart').max = daysInMonth;
+      $('alEnd').max = daysInMonth;
+      $('alStart').value = startD;
+      $('alEnd').value = endD;
+      $('alTime').value = '06:00 AM';
+      $('alRiders').value = 8;
+      const estSales = matched ? (Number(matched.base_price_per_day) * span * 8) : 145000;
+      $('alSales').value = estSales;
+      $('alCost').value = Math.round(estSales * 0.62);
       $('allocateModal').classList.add('open');
     }
 
-    $('allocateForm').onsubmit = (e) => {
+    $('allocateForm').onsubmit = async (e) => {
       e.preventDefault();
       const s = Math.min(Number($('alStart').value), Number($('alEnd').value));
       const en = Math.max(Number($('alStart').value), Number($('alEnd').value));
-      const salesVal = Number($('alSales').value) || 0;
-      const newAlloc = {
-        id: 'al-' + Date.now(),
+      const body = {
         year: calYear,
         month: calMonth,
-        startDay: s,
-        endDay: en,
+        start_day: s,
+        end_day: en,
         trip: $('alTrip').value.trim().toUpperCase(),
-        time: $('alTime').value.trim(),
+        time: $('alTime').value.trim() || '06:00 AM',
         riders: Number($('alRiders').value) || 6,
-        sales: salesVal,
-        cost: Number($('alCost').value) || 0,
-        img: '/assets/otwo-ladakh-group.jpg'
+        sales: Number($('alSales').value) || 0,
+        cost: Number($('alCost').value) || 0
       };
-      newAlloc.daily = buildDailyBreakdown(newAlloc);
-      calAllocations.push(newAlloc);
-      localStorage.setItem('otwo_cal_allocs_v2', JSON.stringify(calAllocations));
+      const r = await fetch('/api/admin/calendar', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+      });
+      const j = await r.json();
+      if (!j.ok) return alert(j.error || 'Could not allocate dates');
       $('allocateModal').classList.remove('open');
-      selectedCalTripId = newAlloc.id;
+      await loadAll();
       renderAnalytics();
     };
+
+    async function deleteCalAllocation(id) {
+      if (!confirm('Remove this trip allocation from the schedule?')) return;
+      await fetch(`/api/admin/calendar/${id}`, { method: 'DELETE' });
+      closeCalPopover();
+      await loadAll();
+      renderAnalytics();
+    }
 
     function closeCalPopover() {
       const pop = $('calGraphPopover');
@@ -1943,7 +2271,7 @@
       renderAnalytics();
     }
 
-    function openCalPopover(alloc, barEl, weekRowIdx, startCol, spanCols, totalWeeks) {
+    function openCalPopover(alloc, barEl) {
       const pop = $('calGraphPopover');
       const wrap = $('calWrap');
       if (!pop || !wrap || !alloc) return;
@@ -1960,57 +2288,48 @@
       $('cgpRevenue').textContent = inr(alloc.sales);
       $('cgpProfit').textContent = profit > 0 ? `+${inr(profit)}` : '₹0';
       $('cgpLoss').textContent = loss > 0 ? `-${inr(loss)}` : '₹0';
+      $('cgpDelBtn').onclick = () => deleteCalAllocation(alloc.id);
       drawMiniSalesGraph($('cgpSvg'), alloc, true);
 
-      // Show briefly off-screen or compute exact height, always opening directly BELOW the clicked trip bar
       pop.classList.add('open');
       const wrapRect = wrap.getBoundingClientRect();
-      const wrapW = wrap.clientWidth || 700;
-      const wrapH = wrap.clientHeight || 420;
+      const wrapW = wrap.clientWidth || 980;
+      const wrapH = wrap.clientHeight || 480;
       const popW = Math.min(376, wrapW - 12);
       pop.style.width = `${popW}px`;
-      const popH = pop.offsetHeight || 228;
+      const popH = pop.offsetHeight || 250;
 
-      let leftPx, topPx;
+      let leftPx = 200, topPx = 60;
       if (barEl && barEl.getBoundingClientRect) {
         const barRect = barEl.getBoundingClientRect();
         const barCenterX = (barRect.left - wrapRect.left) + (barRect.width / 2);
-        leftPx = Math.max(6, Math.min(wrapW - popW - 6, barCenterX - popW / 2));
+        leftPx = Math.max(8, Math.min(wrapW - popW - 8, barCenterX - popW / 2));
         const belowY = (barRect.bottom - wrapRect.top) + 8;
         const aboveY = (barRect.top - wrapRect.top) - popH - 8;
-        topPx = (belowY + popH <= wrapH - 4) ? belowY : Math.max(6, aboveY);
-      } else {
-        const barCenterX = ((startCol + spanCols / 2) / 7) * wrapW;
-        leftPx = Math.max(6, Math.min(wrapW - popW - 6, barCenterX - popW / 2));
-        const hdrH = 24;
-        const rowH = (wrapH - hdrH) / Math.max(1, totalWeeks);
-        const belowY = hdrH + (weekRowIdx + 1) * rowH + 4;
-        const aboveY = hdrH + (weekRowIdx + 1) * rowH - 38 - popH - 8;
-        topPx = (belowY + popH <= wrapH - 4) ? belowY : Math.max(6, aboveY);
+        topPx = (belowY + popH <= wrapH - 6) ? belowY : Math.max(6, aboveY);
       }
 
       pop.style.left = `${Math.round(leftPx)}px`;
-      pop.style.top = `${Math.round(Math.max(4, topPx))}px`;
+      pop.style.top = `${Math.round(Math.max(6, topPx))}px`;
     }
 
-    function selectCalTrip(id, weekRowIdx = 0, startCol = 0, spanCols = 4, totalWeeks = 5, ev = null) {
+    function selectCalTrip(id, ev = null) {
       if (ev && ev.stopPropagation) ev.stopPropagation();
       const pop = $('calGraphPopover');
-      if (selectedCalTripId === id && pop && pop.classList.contains('open')) {
+      if (selectedCalTripId === String(id) && pop && pop.classList.contains('open')) {
         closeCalPopover();
         return;
       }
-      const found = calAllocations.find(a => a.id === id);
+      const found = calAllocations.find(a => String(a.id) === String(id));
       if (!found) return;
-      selectedCalTripId = found.id;
+      selectedCalTripId = String(found.id);
       document.querySelectorAll('.cal-span-bar').forEach(el => {
-        el.classList.toggle('selected', el.dataset.tripId === id);
+        el.classList.toggle('selected', el.dataset.tripId === String(id));
       });
       const clickedEl = (ev && ev.currentTarget) ? ev.currentTarget : document.querySelector(`.cal-span-bar[data-trip-id="${id}"]`);
-      openCalPopover(found, clickedEl, weekRowIdx, startCol, spanCols, totalWeeks);
+      openCalPopover(found, clickedEl);
     }
 
-    // Close calendar popover when clicking anywhere outside the popover or a trip bar
     document.addEventListener('click', (e) => {
       const pop = $('calGraphPopover');
       if (!pop || !pop.classList.contains('open')) return;
@@ -2018,123 +2337,358 @@
       closeCalPopover();
     });
 
+    // Smart non-overlapping lane packer (e.g., Days 4-7 + Days 6-9 stack cleanly one below the other!)
+    function packLanes(allocs) {
+      const sorted = [...allocs].sort((a, b) => (a.startDay - b.startDay) || (a.endDay - b.endDay));
+      const laneEnds = [];
+      return sorted.map(a => {
+        let lane = laneEnds.findIndex(endDay => endDay < a.startDay);
+        if (lane === -1) {
+          lane = laneEnds.length;
+          laneEnds.push(a.endDay);
+        } else {
+          laneEnds[lane] = a.endDay;
+        }
+        return { ...a, lane };
+      });
+    }
+
+    // Export REAL 2-Sheet Microsoft Excel Workbook (.xls SpreadsheetML): Sheet 1 = Trip Benefit & P&L, Sheet 2 = 1-31 Schedule
+    function exportAnalyticsWorkbook() {
+      const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const monthAllocs = calAllocations.filter(a => a.year === calYear && a.month === calMonth);
+      const rows = buildAnalyticsRows(monthAllocs);
+      const xmlEsc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const cell = (v, type = 'String', style = '') => `<Cell${style ? ` ss:StyleID="${style}"` : ''}><Data ss:Type="${type}">${xmlEsc(v)}</Data></Cell>`;
+
+      let s1Rows = `<Row>${['Trip Package','Dates','Duration (Days)','Riders','Total Sales (INR)','Operating Cost (INR)','Net Benefit / Profit (INR)','Benefit Margin (%)','Benefit per Rider (INR)','Status'].map(h => cell(h, 'String', 'hdr')).join('')}</Row>`;
+      let sumSales = 0, sumCost = 0, sumRiders = 0;
+      monthAllocs.forEach(a => {
+        const dur = Math.max(1, a.endDay - a.startDay + 1);
+        const benefit = a.sales - a.cost;
+        const margin = a.sales > 0 ? ((benefit / a.sales) * 100).toFixed(1) : '0.0';
+        const perRider = a.riders > 0 ? Math.round(benefit / a.riders) : 0;
+        sumSales += a.sales; sumCost += a.cost; sumRiders += a.riders;
+        s1Rows += `<Row>${cell(a.trip)}${cell(`${monthNames[calMonth].slice(0,3)} ${a.startDay} - ${a.endDay}, ${calYear}`)}${cell(dur, 'Number')}${cell(a.riders, 'Number')}${cell(a.sales, 'Number')}${cell(a.cost, 'Number')}${cell(benefit, 'Number', benefit >= 0 ? 'ok' : 'loss')}${cell(margin + '%')}${cell(perRider, 'Number')}${cell(benefit >= 0 ? 'Profitable' : 'Loss')}</Row>`;
+      });
+      const totBen = sumSales - sumCost;
+      const totMargin = sumSales > 0 ? ((totBen / sumSales) * 100).toFixed(1) : '0.0';
+      s1Rows += `<Row>${cell('MONTHLY TOTAL', 'String', 'tot')}${cell(`${monthAllocs.length} Trips`, 'String', 'tot')}${cell('', 'String', 'tot')}${cell(sumRiders, 'Number', 'tot')}${cell(sumSales, 'Number', 'tot')}${cell(sumCost, 'Number', 'tot')}${cell(totBen, 'Number', 'tot')}${cell(totMargin + '%', 'String', 'tot')}${cell(sumRiders > 0 ? Math.round(totBen / sumRiders) : 0, 'Number', 'tot')}${cell(totBen >= 0 ? 'NET PROFIT' : 'NET LOSS', 'String', 'tot')}</Row>`;
+
+      let s2Rows = `<Row>${['Trip Package','Region',...Array.from({length:daysInMonth},(_,i)=>`Day ${i+1}`),'Total Sales','Net Benefit'].map(h => cell(h, 'String', 'hdr')).join('')}</Row>`;
+      rows.forEach(r => {
+        const dayCells = Array.from({ length: daysInMonth }, (_, i) => {
+          const d = i + 1;
+          const hits = r.allocs.filter(a => d >= a.startDay && d <= a.endDay);
+          return cell(hits.map(h => `${h.riders}r`).join(' + '));
+        }).join('');
+        const rs = r.allocs.reduce((s, a) => s + a.sales, 0);
+        const rc = r.allocs.reduce((s, a) => s + a.cost, 0);
+        s2Rows += `<Row>${cell(r.title)}${cell(r.region)}${dayCells}${cell(rs, 'Number')}${cell(rs - rc, 'Number')}</Row>`;
+      });
+
+      const xml = `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <Styles>
+    <Style ss:ID="hdr"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0C3B4D" ss:Pattern="Solid"/></Style>
+    <Style ss:ID="tot"><Font ss:Bold="1"/><Interior ss:Color="#E6F4F8" ss:Pattern="Solid"/></Style>
+    <Style ss:ID="ok"><Font ss:Bold="1" ss:Color="#059669"/></Style>
+    <Style ss:ID="loss"><Font ss:Bold="1" ss:Color="#DC2626"/></Style>
+  </Styles>
+  <Worksheet ss:Name="Trip Benefit &amp; P&amp;L"><Table>${s1Rows}</Table></Worksheet>
+  <Worksheet ss:Name="1-31 Daily Schedule"><Table>${s2Rows}</Table></Worksheet>
+</Workbook>`;
+      const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Otwo-World-Trip-Benefits-${monthNames[calMonth]}-${calYear}.xls`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function importAnalyticsCsv(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const text = await file.text();
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const items = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(',').map(c => c.replace(/^"|"$/g, '').trim());
+        if (!cols[0]) continue;
+        items.push({
+          trip: cols[0],
+          year: calYear,
+          month: calMonth,
+          start_day: Number(cols[1]) || 1,
+          end_day: Number(cols[2]) || Number(cols[1]) || 4,
+          riders: Number(cols[3]) || 6,
+          sales: Number(cols[4]) || 100000,
+          cost: Number(cols[5]) || 65000,
+          time: cols[6] || '06:00 AM'
+        });
+      }
+      input.value = '';
+      if (!items.length) return alert('CSV format: Trip,StartDay,EndDay,Riders,Sales,Cost,Time');
+      const r = await fetch('/api/admin/calendar/import', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items })
+      });
+      const j = await r.json();
+      if (!j.ok) return alert(j.error || 'Import failed');
+      await loadAll();
+      renderAnalytics();
+      alert(`✅ Imported ${j.imported} trip schedule(s) into database!`);
+    }
+
+    function buildAnalyticsRows(monthAllocs) {
+      const dbTrips = (latestOverview && latestOverview.trips) || [];
+      const rowMap = new Map();
+      dbTrips.forEach(t => {
+        const key = String(t.title || '').toUpperCase();
+        rowMap.set(key, {
+          title: key,
+          shortName: key.split(',')[0],
+          region: t.region || 'Expedition',
+          img: t.image_url || '/assets/otwo-ladakh-group.jpg',
+          allocs: []
+        });
+      });
+      monthAllocs.forEach(a => {
+        const key = String(a.trip || '').toUpperCase();
+        if (!rowMap.has(key)) {
+          rowMap.set(key, {
+            title: key,
+            shortName: key.split(',')[0],
+            region: 'Custom Schedule',
+            img: a.img || '/assets/otwo-ladakh-group.jpg',
+            allocs: []
+          });
+        }
+        rowMap.get(key).allocs.push(a);
+      });
+      return Array.from(rowMap.values());
+    }
+
     function renderAnalytics() {
       if (!latestOverview) return;
       const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-      $('calMonthTitle').textContent = `${monthNames[calMonth]} ${calYear} Departures`;
+      const dayLetters = ['S','M','T','W','T','F','S'];
+      $('calMonthTitle').textContent = `${monthNames[calMonth]} ${calYear} Schedule`;
 
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
       const monthAllocs = calAllocations.filter(a => a.year === calYear && a.month === calMonth);
       if (!monthAllocs.length) closeCalPopover();
 
-      const firstDay = new Date(calYear, calMonth, 1).getDay();
-      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-      const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
-      const totalWeeks = totalCells / 7;
+      const mSales = monthAllocs.reduce((s, a) => s + a.sales, 0);
+      const mCost = monthAllocs.reduce((s, a) => s + a.cost, 0);
+      const mNet = mSales - mCost;
+      $('xlTotSales').textContent = inr(mSales);
+      $('xlTotCost').textContent = inr(mCost);
+      $('xlTotProfit').textContent = `${mNet >= 0 ? '+' : '-'}${inr(Math.abs(mNet))}`;
+      $('xlTotPlPill').className = `xl-kpi-pill ${mNet >= 0 ? 'ok' : 'loss'}`;
+      $('xlTotCount').textContent = `${monthAllocs.length} Trip${monthAllocs.length === 1 ? '' : 's'}`;
 
-      let html = `<div class="cal-hdr-row">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="cal-hdr">${d}</div>`).join('')}</div>`;
-      html += `<div class="cal-weeks">`;
+      const rows = buildAnalyticsRows(monthAllocs);
+      const dailyActiveCounts = new Array(daysInMonth + 1).fill(0);
+      monthAllocs.forEach(a => {
+        for (let d = Math.max(1, a.startDay); d <= Math.min(daysInMonth, a.endDay); d++) {
+          dailyActiveCounts[d]++;
+        }
+      });
 
-      for (let w = 0; w < totalWeeks; w++) {
-        html += `<div class="cal-week-row">`;
-        const rowDays = [];
-        for (let c = 0; c < 7; c++) {
-          const dayNum = w * 7 + c - firstDay + 1;
-          if (dayNum < 1 || dayNum > daysInMonth) {
-            rowDays.push(null);
-            html += `<div class="cal-cell" style="opacity:0.28;"></div>`;
-          } else {
-            rowDays.push(dayNum);
-            const hit = monthAllocs.find(a => dayNum >= a.startDay && dayNum <= a.endDay);
-            const isLoss = hit && Number(hit.sales) < Number(hit.cost);
-            html += `<div class="cal-cell ${hit ? 'has-trip' : ''} ${isLoss ? 'is-loss' : ''}">
-              <div class="cal-day-top"><span class="cal-day-num">${dayNum}</span></div>
-            </div>`;
-          }
+      const grid = $('analyticsCalGrid');
+      grid.style.setProperty('--xl-days', String(daysInMonth));
+
+      let html = `<div class="xl-row xl-head">`;
+      html += `<div class="xl-trip-col">Trip / Package</div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dow = new Date(calYear, calMonth, d).getDay();
+        const isWknd = dow === 0 || dow === 6;
+        html += `<div class="xl-day-hdr ${isWknd ? 'wknd' : ''}"><span class="dn">${d}</span><span class="dw">${dayLetters[dow]}</span></div>`;
+      }
+      html += `<div class="xl-sum-col">Sales / P&amp;L</div></div>`;
+
+      rows.forEach(row => {
+        const packed = packLanes(row.allocs);
+        const laneCount = packed.reduce((m, a) => Math.max(m, a.lane + 1), 1);
+        const rowMinH = Math.max(44, laneCount * 32 + 12);
+        const rowSales = row.allocs.reduce((s, a) => s + a.sales, 0);
+        const rowCost = row.allocs.reduce((s, a) => s + a.cost, 0);
+        const rowNet = rowSales - rowCost;
+
+        html += `<div class="xl-row xl-body-row" style="min-height:${rowMinH}px;">`;
+        html += `<div class="xl-trip-col" title="${esc(row.title)}">
+          <img class="xl-trip-thumb" src="${esc(row.img)}" alt="" />
+          <div class="xl-trip-meta">
+            <div class="xl-trip-name">${esc(row.shortName)}</div>
+            <div class="xl-trip-reg">${esc(row.region)}${row.allocs.length > 1 ? ` · ${row.allocs.length} batches` : ''}</div>
+          </div>
+        </div>`;
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dow = new Date(calYear, calMonth, d).getDay();
+          const isWknd = dow === 0 || dow === 6;
+          html += `<div class="xl-cell ${isWknd ? 'wknd' : ''}" onclick="openAllocateModal('${esc(row.title)}', ${d})" title="Assign ${esc(row.shortName)} starting Day ${d}"></div>`;
         }
 
-        // Render ONE continuous spanning bar per trip segment in this week row!
-        monthAllocs.forEach(a => {
-          let startCol = -1, endCol = -1;
-          for (let c = 0; c < 7; c++) {
-            const dn = rowDays[c];
-            if (dn !== null && dn >= a.startDay && dn <= a.endDay) {
-              if (startCol === -1) startCol = c;
-              endCol = c;
-            }
-          }
-          if (startCol !== -1) {
-            const spanCols = endCol - startCol + 1;
-            const isLoss = Number(a.sales) < Number(a.cost);
-            const isSel = selectedCalTripId === a.id;
-            const shortTrip = String(a.trip).split(',')[0];
-            html += `<div class="cal-span-bar ${isLoss ? 'loss' : ''} ${isSel ? 'selected' : ''}"
-              data-trip-id="${esc(a.id)}"
-              style="left:calc(${startCol} * (100% / 7) + 4px);width:calc(${spanCols} * (100% / 7) - 8px);"
-              onclick="selectCalTrip('${a.id}', ${w}, ${startCol}, ${spanCols}, ${totalWeeks}, event)"
-              title="${esc(a.trip)} (${a.startDay}–${a.endDay}) · Click to view Sales & Graph below">
-              <img src="${esc(a.img)}" alt="" />
-              <div class="cal-span-meta">
-                <span>${esc(shortTrip)}</span>
-                <span class="cs-time">· ${esc(a.time)}</span>
-              </div>
-              <span class="cal-span-sales">${inr(a.sales)}</span>
-            </div>`;
-          }
+        // Render non-overlapping stacked bars (Lane 0, Lane 1, Lane 2... cleanly below each other!)
+        html += `<div class="xl-bars-layer">`;
+        packed.forEach(a => {
+          const s = Math.max(1, Math.min(daysInMonth, a.startDay));
+          const e = Math.max(s, Math.min(daysInMonth, a.endDay));
+          const leftPct = ((s - 1) / daysInMonth) * 100;
+          const widthPct = ((e - s + 1) / daysInMonth) * 100;
+          const topPx = 6 + a.lane * 32;
+          const isLoss = a.sales < a.cost;
+          const isSel = selectedCalTripId === String(a.id);
+          const laneCls = isLoss ? 'loss' : (a.lane === 1 ? 'lane-1' : (a.lane >= 2 ? 'lane-2' : ''));
+          const compactAmt = a.sales >= 100000 ? `₹${(a.sales / 100000).toFixed(2)}L` : `₹${Math.round(a.sales / 1000)}k`;
+          html += `<div class="cal-span-bar ${laneCls} ${isSel ? 'selected' : ''}"
+            data-trip-id="${esc(a.id)}"
+            style="top:${topPx}px;left:calc(${leftPct}% + 2px);width:calc(${widthPct}% - 4px);"
+            onclick="selectCalTrip('${esc(a.id)}', event)"
+            title="${esc(a.trip)} (Days ${s}–${e}) · ${a.riders} Riders · ${inr(a.sales)} — Click for P&L Graph">
+            <div class="cal-span-meta">
+              <span>D${s}–${e}</span>
+              <span class="cs-time">· ${a.riders}r</span>
+            </div>
+            <span class="cal-span-sales">${compactAmt}</span>
+          </div>`;
         });
-
         html += `</div>`;
-      }
-      html += `</div>`;
-      $('analyticsCalGrid').innerHTML = html;
 
-      // Destination performance table
-      const bookings = latestOverview.bookings || [];
-      const perf = {};
-      bookings.forEach(b => {
-        const k = b.trip_title || 'Custom';
-        perf[k] = perf[k] || { count: 0, rev: 0 };
-        perf[k].count += 1;
-        perf[k].rev += Number(b.amount_inr || 0);
+        html += `<div class="xl-sum-col">
+          ${rowSales > 0
+            ? `<span class="xl-sum-sales">${inr(rowSales)}</span><span class="xl-sum-pl ${rowNet < 0 ? 'loss' : ''}">${rowNet >= 0 ? '+' : '-'}${inr(Math.abs(rowNet))}</span>`
+            : `<span style="font-size:11px;color:#94a3b8;">—</span>`}
+        </div>`;
+        html += `</div>`;
       });
-      const sorted = Object.entries(perf).sort((a, b) => b[1].rev - a[1].rev);
-      $('tAnalyticsPerf').querySelector('tbody').innerHTML = sorted.map(([k, v]) => `
-        <tr><td><strong>${esc(k)}</strong></td><td>${v.count}</td><td><strong>${inr(v.rev)}</strong></td></tr>
-      `).join('') || '<tr><td colspan="3" style="text-align:center;color:var(--muted);">No booking revenue yet.</td></tr>';
+
+      html += `<div class="xl-row xl-foot">`;
+      html += `<div class="xl-trip-col">Daily Active Trips</div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cnt = dailyActiveCounts[d];
+        html += `<div class="xl-foot-cell ${cnt > 0 ? 'busy' : ''}">${cnt > 0 ? cnt : '·'}</div>`;
+      }
+      html += `<div class="xl-sum-col">
+        <span class="xl-sum-sales">${inr(mSales)}</span>
+        <span class="xl-sum-pl ${mNet < 0 ? 'loss' : ''}">${mNet >= 0 ? '+' : '-'}${inr(Math.abs(mNet))}</span>
+      </div></div>`;
+
+      grid.innerHTML = html;
     }
 
-    // ================= BLOGS PUBLISHER (SUPER ADMIN -> LIVE FRONTEND) =================
+    // ================= BLOGS CMS (CONTENT + SEO METADATA ARCHITECTURE) =================
+    let blogFilterMode = 'all';
+
+    function setBlogEditorTab(mode) {
+      $('blogTabContent').style.display = mode === 'content' ? 'flex' : 'none';
+      $('blogTabMeta').style.display = mode === 'meta' ? 'flex' : 'none';
+      $('btContentBtn').classList.toggle('active', mode === 'content');
+      $('btMetaBtn').classList.toggle('active', mode === 'meta');
+      if (mode === 'meta') updateSeoPreview();
+    }
+
+    function setBlogFilter(mode, btn) {
+      blogFilterMode = mode;
+      document.querySelectorAll('#blogFilterTabs .mini-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderBlogs(latestOverview?.blogs || []);
+    }
+
+    function slugify(str) {
+      return String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
+    function syncBlogAutoMeta() {
+      const t = $('bTitle').value.trim();
+      if (!$('editBlogId').value) {
+        if (!$('bSlug').dataset.manual) $('bSlug').value = slugify(t);
+        if (!$('bMetaTitle').dataset.manual) $('bMetaTitle').value = t ? `${t} | Otwo World`.slice(0, 60) : '';
+      }
+      updateSeoPreview();
+    }
+
+    function updateBlogReadTime() {
+      const words = ($('bContent').value || '').trim().split(/\s+/).filter(Boolean).length;
+      const mins = Math.max(1, Math.ceil(words / 180));
+      $('bWordStat').textContent = `${words} words · ${mins} min read`;
+      if (!$('bReadTime').dataset.manual) $('bReadTime').value = `${mins} min read`;
+    }
+
+    function updateSeoPreview() {
+      const slug = $('bSlug').value.trim() || slugify($('bTitle').value.trim()) || 'your-post-slug';
+      const mt = $('bMetaTitle').value.trim() || $('bTitle').value.trim() || 'Post SEO Title Preview';
+      const md = $('bMetaDesc').value.trim() || $('bExcerpt').value.trim() || ($('bContent').value || '').slice(0, 155) || 'Meta description preview appears here for Google Search results.';
+      $('spUrl').textContent = `otwoworld.com/blogs/${slug}`;
+      $('spTitle').textContent = mt;
+      $('spDesc').textContent = md;
+      $('bMetaTitleCnt').textContent = `${($('bMetaTitle').value || '').length}/60`;
+      $('bMetaDescCnt').textContent = `${($('bMetaDesc').value || '').length}/160`;
+    }
+
     function renderBlogs(blogs) {
-      $('tBlogs').querySelector('tbody').innerHTML = (blogs || []).map(b => `
+      const q = ($('blogSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = (blogs || []).filter(b => {
+        if (blogFilterMode === 'live' && !b.published) return false;
+        if (blogFilterMode === 'draft' && b.published) return false;
+        if (blogFilterMode === 'featured' && !b.featured) return false;
+        if (q && !(String(b.title).toLowerCase().includes(q) || String(b.tags || '').toLowerCase().includes(q) || String(b.category || '').toLowerCase().includes(q))) return false;
+        return true;
+      });
+      $('tBlogs').querySelector('tbody').innerHTML = filtered.map(b => {
+        const hasSeo = Boolean(b.meta_title && b.meta_description);
+        const tagPills = String(b.tags || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 2)
+          .map(x => `<span style="background:#eef6fb;color:#0c3b4d;font-size:9px;font-weight:700;padding:1px 6px;border-radius:999px;">#${esc(x)}</span>`).join(' ');
+        return `
         <tr>
           <td>
             <div style="display:flex;align-items:center;gap:8px;">
               <img src="${esc(b.cover_image || '/assets/otwo-ladakh-group.jpg')}" alt="" style="width:42px;height:30px;border-radius:6px;object-fit:cover;flex-shrink:0;" />
-              <div><strong>${esc(b.title)}</strong><div style="font-size:10px;color:#6b8291;">${esc(b.created_at || '')}</div></div>
+              <div style="min-width:0;">
+                <div style="font-weight:700;color:var(--ink);">${b.featured ? '★ ' : ''}${esc(b.title)}</div>
+                <div style="font-size:10px;color:#6b8291;display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:2px;">
+                  <span>${esc(b.read_time || '4 min read')} · ${esc(b.publish_date || (b.created_at || '').slice(0, 10))}</span> ${tagPills}
+                </div>
+              </div>
             </div>
           </td>
           <td><span class="badge">${esc(b.category)}</span></td>
-          <td>${esc(b.author)}</td>
+          <td><span class="badge ${hasSeo ? 'ok' : 'warn'}">${hasSeo ? 'SEO ✓' : 'Add SEO'}</span></td>
           <td><span class="badge ${b.published ? 'ok' : 'warn'}">${b.published ? 'Live' : 'Draft'}</span></td>
           <td>
             <button class="btn-sm btn-teal" onclick='editBlog(${JSON.stringify(b)})'>Edit</button>
             <button class="btn-sm btn-red" onclick="delRec('/api/admin/blogs/${b.id}')">Del</button>
           </td>
-        </tr>
-      `).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted);">No blogs published yet.</td></tr>';
+        </tr>`;
+      }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted);">No matching blog posts.</td></tr>';
     }
 
     function editBlog(b) {
       $('editBlogId').value = b.id;
       $('bTitle').value = b.title || '';
+      $('bSlug').value = b.slug || '';
       $('bCategory').value = b.category || 'Riding Guide';
       $('bAuthor').value = b.author || 'Otwo World Team';
+      $('bTags').value = b.tags || '';
+      $('bReadTime').value = b.read_time || '4 min read';
+      $('bPubDate').value = b.publish_date || todayIso;
+      $('bMetaTitle').value = b.meta_title || '';
+      $('bMetaDesc').value = b.meta_description || '';
+      $('bMetaKeys').value = b.meta_keywords || '';
       $('blogCoverUrl').value = b.cover_image || '/assets/otwo-ladakh-group.jpg';
       $('bExcerpt').value = b.excerpt || '';
       $('bContent').value = b.content || '';
       $('bPublished').checked = Boolean(b.published);
-      $('blogFormHeading').textContent = 'Edit Travel Blog';
-      $('blogSubmitBtn').textContent = 'Update Published Blog';
+      $('bFeatured').checked = Boolean(b.featured);
+      $('blogFormHeading').textContent = 'Edit Post';
+      $('blogSubmitBtn').textContent = 'Update Post →';
       $('cancelBlogEditBtn').style.display = 'inline-flex';
+      updateBlogReadTime();
+      updateSeoPreview();
     }
 
     function resetBlogForm() {
@@ -2143,10 +2697,15 @@
       $('blogCoverUrl').value = '/assets/otwo-ladakh-group.jpg';
       $('bCategory').value = 'Riding Guide';
       $('bAuthor').value = 'Otwo World Team';
+      $('bPubDate').value = todayIso;
       $('bPublished').checked = true;
-      $('blogFormHeading').textContent = 'Create New Travel Blog';
-      $('blogSubmitBtn').textContent = 'Publish Blog to Frontend →';
+      $('bFeatured').checked = false;
+      $('blogFormHeading').textContent = 'New Post';
+      $('blogSubmitBtn').textContent = 'Publish Blog →';
       $('cancelBlogEditBtn').style.display = 'none';
+      setBlogEditorTab('content');
+      updateBlogReadTime();
+      updateSeoPreview();
     }
 
     $('blogForm').onsubmit = async (e) => {
@@ -2161,11 +2720,19 @@
       }
       const body = {
         title: $('bTitle').value.trim(),
+        slug: $('bSlug').value.trim(),
         category: $('bCategory').value.trim(),
         author: $('bAuthor').value.trim(),
+        tags: $('bTags').value.trim(),
+        read_time: $('bReadTime').value.trim(),
+        publish_date: $('bPubDate').value || todayIso,
+        meta_title: $('bMetaTitle').value.trim(),
+        meta_description: $('bMetaDesc').value.trim(),
+        meta_keywords: $('bMetaKeys').value.trim(),
         cover_image: coverUrl,
         excerpt: $('bExcerpt').value.trim(),
         content: $('bContent').value.trim(),
+        featured: $('bFeatured').checked,
         published: $('bPublished').checked
       };
       const editId = $('editBlogId').value;
@@ -2178,7 +2745,7 @@
       if (!j.ok) return alert(j.error || 'Could not save blog');
       resetBlogForm();
       loadAll();
-      alert(editId ? '✅ Blog updated on frontend!' : '✅ Blog published live on /blogs!');
+      alert(editId ? '✅ Blog post & SEO metadata updated!' : '✅ Blog post published live on /blogs!');
     };
 
     // ================= WEBSITE SETTINGS (FULL BRAND IDENTITY + HERO + VISIBILITY) =================
@@ -2272,19 +2839,120 @@
       alert('✅ Website Settings saved & published live to frontend!');
     };
 
-    async function saveWaTemplates() {
-      await saveWa(Boolean(latestOverview?.whatsapp?.linked), $('waSenderInput').value.trim());
-      alert('✅ Custom WhatsApp message templates saved!');
+    // ================= WHATSAPP SUB-TAB SWITCHER (LOGINS | HISTORY | EDITOR) =================
+    function setWaSubTab(view) {
+      document.querySelectorAll('#waSubTabs .mini-tab').forEach(b => b.classList.toggle('active', b.dataset.waView === view));
+      const vLogins = $('waView-logins');
+      const vHistory = $('waView-history');
+      const vEditor = $('waView-editor');
+      if (vLogins) vLogins.style.display = view === 'logins' ? 'flex' : 'none';
+      if (vHistory) vHistory.style.display = view === 'history' ? 'flex' : 'none';
+      if (vEditor) vEditor.style.display = view === 'editor' ? 'flex' : 'none';
     }
 
-    // ================= WHATSAPP REMINDER SENDER =================
+    // ================= 4-CARD WHATSAPP TEMPLATE MANAGER (REMINDER-ONLY DROPDOWN + EDIT/SAVE/DELETE) =================
+    let waTplStore = {
+      tpl_otp: '',
+      tpl_quote: '',
+      tpl_booking: '',
+      tpl_trip_reminder: '',
+      tpl_payment_reminder: ''
+    };
+
+    function syncWaTemplateState(wa) {
+      waTplStore = {
+        tpl_otp: wa.tpl_otp || '',
+        tpl_quote: wa.tpl_quote || '',
+        tpl_booking: wa.tpl_booking || '',
+        tpl_trip_reminder: wa.tpl_trip_reminder || wa.tpl_reminder || '',
+        tpl_payment_reminder: wa.tpl_payment_reminder || ''
+      };
+      if ($('cardTpl_tpl_otp')) { $('cardTpl_tpl_otp').value = waTplStore.tpl_otp; $('cardTpl_tpl_otp').readOnly = true; }
+      if ($('cardTpl_tpl_quote')) { $('cardTpl_tpl_quote').value = waTplStore.tpl_quote; $('cardTpl_tpl_quote').readOnly = true; }
+      if ($('cardTpl_tpl_booking')) { $('cardTpl_tpl_booking').value = waTplStore.tpl_booking; $('cardTpl_tpl_booking').readOnly = true; }
+      onRemCardSwitch();
+    }
+
+    function onRemCardSwitch() {
+      const sel = $('waRemCardSelect');
+      if (!sel) return;
+      const key = sel.value;
+      const isPay = key === 'tpl_payment_reminder';
+      const ta = $('cardTpl_reminder');
+      if (ta) { ta.value = waTplStore[key] || ''; ta.readOnly = true; }
+      if ($('remCardBadge')) $('remCardBadge').textContent = isPay ? 'Payment Reminder' : 'Trip Reminder';
+      if ($('remCardVars')) $('remCardVars').textContent = isPay
+        ? 'Variables: {{name}}, {{trip}}, {{ref}}, {{balance}}, {{date}}'
+        : 'Variables: {{name}}, {{trip}}, {{date}}';
+      if ($('st_reminder')) { $('st_reminder').textContent = 'Saved'; $('st_reminder').style.color = '#059669'; }
+    }
+
+    function editCardTpl(slot) {
+      const ta = $('cardTpl_' + slot);
+      const st = $('st_' + slot);
+      if (!ta) return;
+      ta.readOnly = false;
+      ta.focus();
+      if (st) { st.textContent = 'Editing...'; st.style.color = '#d97706'; }
+    }
+
+    async function saveCardTpl(slot) {
+      const ta = $('cardTpl_' + slot);
+      const st = $('st_' + slot);
+      if (!ta) return;
+      const key = slot === 'reminder' ? $('waRemCardSelect').value : slot;
+      waTplStore[key] = ta.value.trim();
+      await saveWa(Boolean(latestOverview?.whatsapp?.linked), $('waSenderInput').value.trim());
+      ta.readOnly = true;
+      if (st) { st.textContent = '✓ Saved'; st.style.color = '#059669'; }
+    }
+
+    async function deleteCardTpl(slot) {
+      const ta = $('cardTpl_' + slot);
+      const st = $('st_' + slot);
+      if (!ta) return;
+      const key = slot === 'reminder' ? $('waRemCardSelect').value : slot;
+      if (!confirm('Clear this saved WhatsApp message template?')) return;
+      waTplStore[key] = '';
+      ta.value = '';
+      ta.readOnly = true;
+      await saveWa(Boolean(latestOverview?.whatsapp?.linked), $('waSenderInput').value.trim());
+      if (st) { st.textContent = 'Deleted'; st.style.color = '#dc2626'; }
+    }
+
+    // ================= WHATSAPP REMINDER SENDER (SEPARATE TRIP vs PAYMENT TEMPLATES) =================
+    let activeReminderBooking = null;
+
+    function syncReminderTemplateText() {
+      const type = $('remType').value;
+      const b = activeReminderBooking || {};
+      const name = $('remName').value.trim() || b.full_name || 'Rider';
+      const trip = b.trip_title || 'Otwo World Expedition';
+      const date = b.travel_date || 'your upcoming date';
+      const bal = b.amount_inr ? inr(b.amount_inr) : '₹15,000';
+      let tpl = waTplStore.tpl_trip_reminder || 'Hi {{name}}! 🏍️ Trip Reminder: Your *{{trip}}* expedition departs on {{date}}. Keep your license & riding gear ready!';
+      if (type === 'payment_reminder') {
+        tpl = waTplStore.tpl_payment_reminder || 'Hi {{name}}! 💳 Payment Reminder for *{{trip}}*: Pending balance *{{balance}}* is due before {{date}}. Reply PAID once transferred!';
+      } else if (type === 'booking_confirmation') {
+        tpl = waTplStore.tpl_booking || '*Otwo World — Booking Confirmed!* 🏍️\nHi {{name}}, your slot for *{{trip}}* on {{date}} is confirmed.';
+      }
+      $('remMsg').value = tpl
+        .replace(/\{\{name\}\}/g, name)
+        .replace(/\{\{trip\}\}/g, trip)
+        .replace(/\{\{date\}\}/g, date)
+        .replace(/\{\{balance\}\}/g, bal)
+        .replace(/\{\{total\}\}/g, bal)
+        .replace(/\{\{ref\}\}/g, b.id ? `OTWO-B-${b.id}` : 'OTWO-EXP');
+    }
+
     function openReminderModal(booking) {
       $('reminderForm').reset();
+      activeReminderBooking = booking || null;
       if (booking) {
         $('remName').value = booking.full_name || '';
         $('remPhone').value = booking.phone || '';
-        $('remMsg').value = `Hi ${booking.full_name}! 🏍️ Reminder for your Otwo World expedition: *${booking.trip_title}*${booking.travel_date ? ' departing on ' + booking.travel_date : ''}. Please keep your driving license & riding gear ready!`;
       }
+      syncReminderTemplateText();
       $('reminderModal').classList.add('open');
     }
 
@@ -2419,12 +3087,12 @@
       if ($('chkAutoQuote')) $('chkAutoQuote').checked = wa.auto_quote !== false;
       if ($('chkAutoBooking')) $('chkAutoBooking').checked = wa.auto_booking !== false;
       if ($('chkAutoReminder')) $('chkAutoReminder').checked = wa.auto_reminder !== false;
-      if ($('tplOtp')) $('tplOtp').value = wa.tpl_otp || '';
-      if ($('tplQuote')) $('tplQuote').value = wa.tpl_quote || '';
-      if ($('tplBooking')) $('tplBooking').value = wa.tpl_booking || '';
-      if ($('tplReminder')) $('tplReminder').value = wa.tpl_reminder || '';
+      syncWaTemplateState(wa);
       loadSiteSettingsUI(d.site_settings);
+      if ($('bPubDate') && !$('bPubDate').value) $('bPubDate').value = todayIso;
       renderBlogs(d.blogs || []);
+      calAllocations = (d.calendar_allocations || []).map(normalizeCalAlloc);
+      if ($('tab-analytics') && $('tab-analytics').classList.contains('active')) renderAnalytics();
 
       const prevSel = $('qTripSelect').value;
       $('qTripSelect').innerHTML = (d.trips || []).map(t => `<option value="${esc(t.slug)}">${esc(t.title)} (${t.default_days}d · ${inr(t.base_price_per_day)}/d)</option>`).join('');
@@ -2877,10 +3545,12 @@
           auto_quote: $('chkAutoQuote') ? $('chkAutoQuote').checked : true,
           auto_booking: $('chkAutoBooking') ? $('chkAutoBooking').checked : true,
           auto_reminder: $('chkAutoReminder') ? $('chkAutoReminder').checked : true,
-          tpl_otp: $('tplOtp') ? $('tplOtp').value.trim() : undefined,
-          tpl_quote: $('tplQuote') ? $('tplQuote').value.trim() : undefined,
-          tpl_booking: $('tplBooking') ? $('tplBooking').value.trim() : undefined,
-          tpl_reminder: $('tplReminder') ? $('tplReminder').value.trim() : undefined
+          tpl_otp: waTplStore.tpl_otp,
+          tpl_quote: waTplStore.tpl_quote,
+          tpl_booking: waTplStore.tpl_booking,
+          tpl_reminder: waTplStore.tpl_trip_reminder,
+          tpl_trip_reminder: waTplStore.tpl_trip_reminder,
+          tpl_payment_reminder: waTplStore.tpl_payment_reminder
         })
       });
     }

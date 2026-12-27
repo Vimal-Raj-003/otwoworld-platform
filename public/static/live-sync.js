@@ -49,12 +49,13 @@
               <article style="background:#fff;border:1px solid #e1ecf2;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(12,59,77,0.07);display:flex;flex-direction:column;">
                 <img src="${esc(b.cover_image || '/assets/otwo-ladakh-group.jpg')}" alt="${esc(b.title)}" style="width:100%;height:190px;object-fit:cover;display:block;" />
                 <div style="padding:16px 18px;display:flex;flex-direction:column;gap:8px;flex:1;">
-                  <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#0ea5a4;">
-                    <span>${esc(b.category)}</span>
-                    <span style="color:#6b8291;">${esc(b.author)}</span>
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#0ea5a4;gap:6px;flex-wrap:wrap;">
+                    <span>${esc(b.category)}${b.featured ? ' · ★ Featured' : ''}</span>
+                    <span style="color:#6b8291;">${esc(b.read_time || '4 min read')} · ${esc(b.author)}</span>
                   </div>
                   <h3 style="margin:0;font-size:17px;font-weight:800;color:#0d2b38;line-height:1.3;">${esc(b.title)}</h3>
                   <p style="margin:0;font-size:13px;color:#526978;line-height:1.5;">${esc(b.excerpt || String(b.content || '').slice(0, 140) + '...')}</p>
+                  ${b.tags ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px;">${String(b.tags).split(',').map(t => t.trim()).filter(Boolean).slice(0, 4).map(t => `<span style="background:#edf6fa;color:#0c3b4d;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;">#${esc(t)}</span>`).join('')}</div>` : ''}
                 </div>
               </article>
             `).join('')}

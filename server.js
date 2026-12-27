@@ -205,7 +205,40 @@ db.exec(`
     published INTEGER DEFAULT 1,
     created_at TEXT DEFAULT (datetime('now', 'localtime'))
   );
+
+  CREATE TABLE IF NOT EXISTS calendar_allocations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    year INTEGER NOT NULL,
+    month INTEGER NOT NULL,
+    start_day INTEGER NOT NULL,
+    end_day INTEGER NOT NULL,
+    trip TEXT NOT NULL,
+    time TEXT DEFAULT '06:00 AM',
+    riders INTEGER DEFAULT 6,
+    sales INTEGER DEFAULT 0,
+    cost INTEGER DEFAULT 0,
+    img TEXT DEFAULT '/assets/otwo-ladakh-group.jpg',
+    created_at TEXT DEFAULT (datetime('now', 'localtime'))
+  );
 `);
+
+// Seed realistic multi-day trip allocations for the Analytics Excel Calendar Matrix
+const calCnt = db.prepare(`SELECT COUNT(*) AS cnt FROM calendar_allocations`).get();
+if (!calCnt || Number(calCnt.cnt) === 0) {
+  const insCal = db.prepare(`INSERT INTO calendar_allocations (year, month, start_day, end_day, trip, time, riders, sales, cost, img) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+  const calSeeds = [
+    [2027, 0, 4, 7, 'SAKLESHPUR, KARNATAKA', '06:00 AM', 9, 118400, 74200, '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.36.51-AM-qmhl14f1k09flabc3ayxtf3tndgfhj05zzqh6hy7cc.jpeg'],
+    [2027, 0, 11, 15, 'DARJEELING, WEST BENGAL', '06:30 AM', 8, 164000, 102000, '/assets/elementor_thumbs_WhatsApp-Image-2024-04-17-at-12.30.08-AM-1-qmt3x1zymaferf1eqfz8ze053o57j7metzv90sakks.jpeg'],
+    [2027, 0, 20, 27, 'MUSTANG, NEPAL', '05:30 AM', 10, 248000, 156000, '/assets/2024_04_gs4skqpuhhk41-scaled.jpg'],
+    [2027, 1, 6, 11, 'BHUBHU, NEPAL', '05:30 AM', 10, 192000, 124000, '/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg'],
+    [2027, 1, 17, 21, 'CHERRAPUNJI, MEGHALAYA', '06:00 AM', 7, 142000, 88000, '/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg'],
+    [2027, 2, 5, 11, 'KAHO, ARUNACHAL PRADESH', '05:30 AM', 8, 218000, 142000, '/assets/2024_04_1636477717_evjc847vgaelyp2.jpg'],
+    [2027, 2, 18, 20, 'MASINAGUDI, TAMIL NADU', '06:30 AM', 6, 92000, 58000, '/assets/elementor_thumbs_R-7-qmw005q3a3xhm05ua5ecttjcgv5chjd3cfpxmwfc18.jpeg'],
+    [2027, 3, 4, 11, 'MUSTANG, NEPAL', '06:00 AM', 10, 264000, 162000, '/assets/2024_04_gs4skqpuhhk41-scaled.jpg'],
+    [2027, 3, 16, 20, 'MAJULI, ASSAM', '06:00 AM', 6, 134000, 96000, '/assets/elementor_thumbs_1567509923_illlll-qmvkmc7ej7sj12m779ao82p8cyuu9lqiva5varkw4s.jpg']
+  ];
+  for (const row of calSeeds) insCal.run(...row);
+}
 
 // Safely add automation toggles & customizable message templates to whatsapp_config
 try { db.exec(`ALTER TABLE whatsapp_config ADD COLUMN auto_otp INTEGER DEFAULT 1`); } catch (_) {}
@@ -216,6 +249,25 @@ try { db.exec(`ALTER TABLE whatsapp_config ADD COLUMN tpl_otp TEXT DEFAULT 'Otwo
 try { db.exec(`ALTER TABLE whatsapp_config ADD COLUMN tpl_quote TEXT DEFAULT '*Otwo World — Official Quotation ({{ref}})*\nHi {{name}}, your quote for *{{trip}}* ({{days}} Days, {{riders}} Riders) is *{{total}}* (20% Advance: {{deposit}}). Reply YES to confirm!'`); } catch (_) {}
 try { db.exec(`ALTER TABLE whatsapp_config ADD COLUMN tpl_booking TEXT DEFAULT '*Otwo World — Booking Confirmed!* 🏍️\nHi {{name}}, your slot for *{{trip}}* on {{date}} ({{riders}} Riders) is confirmed. Amount: *{{total}}*.'`); } catch (_) {}
 try { db.exec(`ALTER TABLE whatsapp_config ADD COLUMN tpl_reminder TEXT DEFAULT 'Hi {{name}}! 🏍️ Friendly reminder for your upcoming *{{trip}}* expedition on {{date}}. Keep your driving license & riding gear ready!'`); } catch (_) {}
+try { db.exec(`ALTER TABLE whatsapp_config ADD COLUMN tpl_trip_reminder TEXT DEFAULT 'Hi {{name}}! 🏍️ Trip Reminder: Your *{{trip}}* expedition departs on {{date}}. Please carry your driving license, helmet & riding gear. Road Captain will connect 24h prior!'`); } catch (_) {}
+try { db.exec(`ALTER TABLE whatsapp_config ADD COLUMN tpl_payment_reminder TEXT DEFAULT 'Hi {{name}}! 💳 Payment Reminder for *{{trip}}* ({{ref}}): Pending balance *{{balance}}* is due before {{date}}. Reply PAID once transferred to confirm your seat!'`); } catch (_) {}
+
+// Expand blogs with full modern CMS & SEO metadata columns
+[
+  `ALTER TABLE blogs ADD COLUMN tags TEXT DEFAULT ''`,
+  `ALTER TABLE blogs ADD COLUMN read_time TEXT DEFAULT '4 min read'`,
+  `ALTER TABLE blogs ADD COLUMN meta_title TEXT DEFAULT ''`,
+  `ALTER TABLE blogs ADD COLUMN meta_description TEXT DEFAULT ''`,
+  `ALTER TABLE blogs ADD COLUMN meta_keywords TEXT DEFAULT ''`,
+  `ALTER TABLE blogs ADD COLUMN featured INTEGER DEFAULT 0`,
+  `ALTER TABLE blogs ADD COLUMN publish_date TEXT DEFAULT ''`
+].forEach(sql => { try { db.exec(sql); } catch (_) {} });
+
+// Backfill starter blogs with clean SEO metadata if empty
+try {
+  db.prepare(`UPDATE blogs SET tags = 'himalayas, riding-tips, safety', read_time = '4 min read', meta_title = '5 Must-Know Tips Before Your First Himalayan Motorbike Expedition | Otwo World', meta_description = 'Essential high-altitude acclimatization, bike choice, and gear tips before riding Ladakh, Spiti, or Mustang with Otwo World.', meta_keywords = 'himalayan bike trip, motorbike expedition india, ladakh riding tips', featured = 1, publish_date = '2026-12-20' WHERE slug = '5-must-know-tips-himalayan-motorbike-expedition' AND (meta_title IS NULL OR meta_title = '')`).run();
+  db.prepare(`UPDATE blogs SET tags = 'mustang, nepal, bucket-list', read_time = '5 min read', meta_title = 'Why Mustang, Nepal Belongs on Every Rider''s Bucket List | Otwo World', meta_description = 'Explore ancient monasteries, Kali Gandaki gorges, and Himalayan trails on our guided 8-day Mustang Nepal motorbike tour.', meta_keywords = 'mustang nepal bike tour, nepal motorbike expedition, upper mustang ride', featured = 0, publish_date = '2026-12-22' WHERE slug = 'why-mustang-nepal-is-a-bucket-list-ride' AND (meta_title IS NULL OR meta_title = '')`).run();
+} catch (_) {}
 
 // Safely expand site_settings with full Brand Identity, Hero Banner, Footer & Visibility Toggles
 [
@@ -819,28 +871,31 @@ app.post('/api/admin/whatsapp', (req, res) => {
   const autoQuote = req.body.auto_quote !== undefined ? (req.body.auto_quote ? 1 : 0) : 1;
   const autoBooking = req.body.auto_booking !== undefined ? (req.body.auto_booking ? 1 : 0) : 1;
   const autoReminder = req.body.auto_reminder !== undefined ? (req.body.auto_reminder ? 1 : 0) : 1;
-  const cur = db.prepare(`SELECT tpl_otp, tpl_quote, tpl_booking, tpl_reminder FROM whatsapp_config WHERE id = 1`).get() || {};
+  const cur = db.prepare(`SELECT tpl_otp, tpl_quote, tpl_booking, tpl_reminder, tpl_trip_reminder, tpl_payment_reminder FROM whatsapp_config WHERE id = 1`).get() || {};
   const tplOtp = req.body.tpl_otp !== undefined ? sanitize(req.body.tpl_otp, 1000) : (cur.tpl_otp || '');
   const tplQuote = req.body.tpl_quote !== undefined ? sanitize(req.body.tpl_quote, 1200) : (cur.tpl_quote || '');
   const tplBooking = req.body.tpl_booking !== undefined ? sanitize(req.body.tpl_booking, 1200) : (cur.tpl_booking || '');
-  const tplReminder = req.body.tpl_reminder !== undefined ? sanitize(req.body.tpl_reminder, 1200) : (cur.tpl_reminder || '');
+  const tplTripReminder = req.body.tpl_trip_reminder !== undefined ? sanitize(req.body.tpl_trip_reminder, 1200) : (cur.tpl_trip_reminder || cur.tpl_reminder || '');
+  const tplPaymentReminder = req.body.tpl_payment_reminder !== undefined ? sanitize(req.body.tpl_payment_reminder, 1200) : (cur.tpl_payment_reminder || '');
+  const tplReminder = req.body.tpl_reminder !== undefined ? sanitize(req.body.tpl_reminder, 1200) : tplTripReminder;
   db.prepare(`
     UPDATE whatsapp_config SET
       sender_number = ?, linked = ?, business_name = ?,
       auto_otp = ?, auto_quote = ?, auto_booking = ?, auto_reminder = ?,
       tpl_otp = ?, tpl_quote = ?, tpl_booking = ?, tpl_reminder = ?,
+      tpl_trip_reminder = ?, tpl_payment_reminder = ?,
       updated_at = datetime('now','localtime')
     WHERE id = 1
-  `).run(sender, linked, business, autoOtp, autoQuote, autoBooking, autoReminder, tplOtp, tplQuote, tplBooking, tplReminder);
+  `).run(sender, linked, business, autoOtp, autoQuote, autoBooking, autoReminder, tplOtp, tplQuote, tplBooking, tplReminder, tplTripReminder, tplPaymentReminder);
   res.json({ ok: true });
 });
 
-// ---------- BLOGS CRUD (SUPER ADMIN -> LIVE FRONTEND) ----------
+// ---------- BLOGS CRUD (SUPER ADMIN -> LIVE FRONTEND WITH FULL SEO METADATA) ----------
 app.get('/api/blogs', (req, res) => {
   const onlyPublished = req.query.all !== '1';
   const sql = onlyPublished
-    ? `SELECT * FROM blogs WHERE published = 1 ORDER BY id DESC`
-    : `SELECT * FROM blogs ORDER BY id DESC`;
+    ? `SELECT * FROM blogs WHERE published = 1 ORDER BY featured DESC, id DESC`
+    : `SELECT * FROM blogs ORDER BY featured DESC, id DESC`;
   res.json({ ok: true, blogs: db.prepare(sql).all() });
 });
 
@@ -848,16 +903,27 @@ app.post('/api/admin/blogs', (req, res) => {
   try {
     const title = sanitize(req.body.title, 180);
     if (!title) return res.status(400).json({ ok: false, error: 'Blog title is required.' });
-    const slug = (sanitize(req.body.slug, 140) || title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + String(Date.now()).slice(-4);
-    const category = sanitize(req.body.category, 60) || 'Expedition Guide';
+    const rawSlug = (sanitize(req.body.slug, 140) || title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const existsSlug = db.prepare(`SELECT id FROM blogs WHERE slug = ?`).get(rawSlug);
+    const slug = existsSlug ? `${rawSlug}-${String(Date.now()).slice(-4)}` : rawSlug;
+    const category = sanitize(req.body.category, 60) || 'Riding Guide';
     const author = sanitize(req.body.author, 80) || 'Otwo World Team';
     const coverImage = sanitize(req.body.cover_image, 400) || '/assets/otwo-ladakh-group.jpg';
     const excerpt = sanitize(req.body.excerpt, 400);
-    const content = sanitize(req.body.content, 8000);
+    const content = sanitize(req.body.content, 12000);
+    const words = content.trim() ? content.trim().split(/\s+/).length : 0;
+    const readTime = sanitize(req.body.read_time, 30) || `${Math.max(1, Math.ceil(words / 180))} min read`;
+    const tags = sanitize(req.body.tags, 240);
+    const metaTitle = sanitize(req.body.meta_title, 120) || `${title} | Otwo World`;
+    const metaDesc = sanitize(req.body.meta_description, 240) || excerpt || content.slice(0, 155);
+    const metaKeywords = sanitize(req.body.meta_keywords, 240) || tags;
+    const featured = req.body.featured ? 1 : 0;
+    const publishDate = sanitize(req.body.publish_date, 30) || new Date().toISOString().slice(0, 10);
     const published = req.body.published === false ? 0 : 1;
+
     const info = db.prepare(
-      `INSERT INTO blogs (slug, title, category, author, cover_image, excerpt, content, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-    ).run(slug, title, category, author, coverImage, excerpt, content, published);
+      `INSERT INTO blogs (slug, title, category, author, cover_image, excerpt, content, tags, read_time, meta_title, meta_description, meta_keywords, featured, publish_date, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).run(slug, title, category, author, coverImage, excerpt, content, tags, readTime, metaTitle, metaDesc, metaKeywords, featured, publishDate, published);
     res.json({ ok: true, id: Number(info.lastInsertRowid) });
   } catch (err) {
     res.status(400).json({ ok: false, error: err.message || 'Could not publish blog.' });
@@ -867,20 +933,33 @@ app.post('/api/admin/blogs', (req, res) => {
 app.put('/api/admin/blogs/:id', (req, res) => {
   const id = Number(req.params.id);
   const title = sanitize(req.body.title, 180);
-  const category = sanitize(req.body.category, 60) || 'Expedition Guide';
+  const slug = sanitize(req.body.slug, 140).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '');
+  const category = sanitize(req.body.category, 60) || 'Riding Guide';
   const author = sanitize(req.body.author, 80) || 'Otwo World Team';
   const coverImage = sanitize(req.body.cover_image, 400);
   const excerpt = sanitize(req.body.excerpt, 400);
-  const content = sanitize(req.body.content, 8000);
+  const content = sanitize(req.body.content, 12000);
+  const words = content.trim() ? content.trim().split(/\s+/).length : 0;
+  const readTime = sanitize(req.body.read_time, 30) || `${Math.max(1, Math.ceil(words / 180))} min read`;
+  const tags = sanitize(req.body.tags, 240);
+  const metaTitle = sanitize(req.body.meta_title, 120);
+  const metaDesc = sanitize(req.body.meta_description, 240);
+  const metaKeywords = sanitize(req.body.meta_keywords, 240);
+  const featured = req.body.featured ? 1 : 0;
+  const publishDate = sanitize(req.body.publish_date, 30) || new Date().toISOString().slice(0, 10);
   const published = req.body.published === false ? 0 : 1;
-  if (coverImage) {
-    db.prepare(`UPDATE blogs SET title=?, category=?, author=?, cover_image=?, excerpt=?, content=?, published=? WHERE id=?`)
-      .run(title, category, author, coverImage, excerpt, content, published, id);
-  } else {
-    db.prepare(`UPDATE blogs SET title=?, category=?, author=?, excerpt=?, content=?, published=? WHERE id=?`)
-      .run(title, category, author, excerpt, content, published, id);
+  try {
+    db.prepare(`
+      UPDATE blogs SET
+        title=?, slug=CASE WHEN ?!='' THEN ? ELSE slug END, category=?, author=?,
+        cover_image=CASE WHEN ?!='' THEN ? ELSE cover_image END,
+        excerpt=?, content=?, tags=?, read_time=?, meta_title=?, meta_description=?, meta_keywords=?, featured=?, publish_date=?, published=?
+      WHERE id=?
+    `).run(title, slug, slug, category, author, coverImage, coverImage, excerpt, content, tags, readTime, metaTitle, metaDesc, metaKeywords, featured, publishDate, published, id);
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(400).json({ ok: false, error: err.message || 'Could not update blog.' });
   }
-  res.json({ ok: true });
 });
 
 app.delete('/api/admin/blogs/:id', (req, res) => {
@@ -1119,8 +1198,9 @@ app.get('/api/admin/overview', (req, res) => {
   const customQuotations = db.prepare(`SELECT * FROM custom_quotations ORDER BY id DESC LIMIT 200`).all();
   const whatsappMessages = db.prepare(`SELECT * FROM whatsapp_messages ORDER BY id DESC LIMIT 100`).all();
   const blogs = db.prepare(`SELECT * FROM blogs ORDER BY id DESC`).all();
+  const calendarAllocations = db.prepare(`SELECT * FROM calendar_allocations ORDER BY year ASC, month ASC, start_day ASC`).all();
   const siteSettings = db.prepare(`SELECT * FROM site_settings WHERE id = 1`).get() || {};
-  const wa = db.prepare(`SELECT sender_number, linked, business_name, COALESCE(auto_otp,1) AS auto_otp, COALESCE(auto_quote,1) AS auto_quote, COALESCE(auto_booking,1) AS auto_booking, COALESCE(auto_reminder,1) AS auto_reminder, COALESCE(tpl_otp,'') AS tpl_otp, COALESCE(tpl_quote,'') AS tpl_quote, COALESCE(tpl_booking,'') AS tpl_booking, COALESCE(tpl_reminder,'') AS tpl_reminder FROM whatsapp_config WHERE id = 1`).get() || {
+  const wa = db.prepare(`SELECT sender_number, linked, business_name, COALESCE(auto_otp,1) AS auto_otp, COALESCE(auto_quote,1) AS auto_quote, COALESCE(auto_booking,1) AS auto_booking, COALESCE(auto_reminder,1) AS auto_reminder, COALESCE(tpl_otp,'') AS tpl_otp, COALESCE(tpl_quote,'') AS tpl_quote, COALESCE(tpl_booking,'') AS tpl_booking, COALESCE(tpl_reminder,'') AS tpl_reminder, COALESCE(tpl_trip_reminder,'') AS tpl_trip_reminder, COALESCE(tpl_payment_reminder,'') AS tpl_payment_reminder FROM whatsapp_config WHERE id = 1`).get() || {
     sender_number: '+917598130099',
     linked: 0,
     business_name: 'Otwo World',
@@ -1131,7 +1211,9 @@ app.get('/api/admin/overview', (req, res) => {
     tpl_otp: '',
     tpl_quote: '',
     tpl_booking: '',
-    tpl_reminder: ''
+    tpl_reminder: '',
+    tpl_trip_reminder: '',
+    tpl_payment_reminder: ''
   };
 
   res.json({
@@ -1148,7 +1230,9 @@ app.get('/api/admin/overview', (req, res) => {
       tpl_otp: wa.tpl_otp,
       tpl_quote: wa.tpl_quote,
       tpl_booking: wa.tpl_booking,
-      tpl_reminder: wa.tpl_reminder
+      tpl_reminder: wa.tpl_reminder,
+      tpl_trip_reminder: wa.tpl_trip_reminder || wa.tpl_reminder,
+      tpl_payment_reminder: wa.tpl_payment_reminder
     },
     site_settings: siteSettings,
     counts: {
@@ -1171,9 +1255,66 @@ app.get('/api/admin/overview', (req, res) => {
     otp_logs: otpLogs,
     whatsapp_messages: whatsappMessages,
     blogs,
+    calendar_allocations: calendarAllocations,
     contacts,
     subscribers
   });
+});
+
+// ---------- ANALYTICS EXCEL CALENDAR ALLOCATIONS (SQLITE PERSISTENT) ----------
+app.post('/api/admin/calendar', (req, res) => {
+  try {
+    const year = clamp(parseInt(req.body.year, 10) || 2027, 2024, 2035);
+    const month = clamp(parseInt(req.body.month, 10) || 0, 0, 11);
+    const s = clamp(parseInt(req.body.start_day, 10) || 1, 1, 31);
+    const e = clamp(parseInt(req.body.end_day, 10) || s, 1, 31);
+    const startDay = Math.min(s, e);
+    const endDay = Math.max(s, e);
+    const trip = sanitize(req.body.trip, 140).toUpperCase();
+    if (!trip) return res.status(400).json({ ok: false, error: 'Trip name is required.' });
+    const time = sanitize(req.body.time, 40) || '06:00 AM';
+    const riders = clamp(parseInt(req.body.riders, 10) || 6, 1, 100);
+    const sales = Math.max(0, parseInt(req.body.sales, 10) || 0);
+    const cost = Math.max(0, parseInt(req.body.cost, 10) || 0);
+    const matchedTrip = db.prepare(`SELECT image_url FROM trips WHERE UPPER(title) = ? LIMIT 1`).get(trip);
+    const img = sanitize(req.body.img, 400) || (matchedTrip && matchedTrip.image_url) || '/assets/otwo-ladakh-group.jpg';
+
+    const info = db.prepare(
+      `INSERT INTO calendar_allocations (year, month, start_day, end_day, trip, time, riders, sales, cost, img) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).run(year, month, startDay, endDay, trip, time, riders, sales, cost, img);
+    const created = db.prepare(`SELECT * FROM calendar_allocations WHERE id = ?`).get(Number(info.lastInsertRowid));
+    res.json({ ok: true, allocation: created });
+  } catch (err) {
+    res.status(400).json({ ok: false, error: err.message || 'Could not save calendar allocation.' });
+  }
+});
+
+app.delete('/api/admin/calendar/:id', (req, res) => {
+  db.prepare(`DELETE FROM calendar_allocations WHERE id = ?`).run(Number(req.params.id));
+  res.json({ ok: true });
+});
+
+app.post('/api/admin/calendar/import', (req, res) => {
+  try {
+    const items = Array.isArray(req.body.items) ? req.body.items : [];
+    if (!items.length) return res.status(400).json({ ok: false, error: 'No rows found to import.' });
+    const ins = db.prepare(`INSERT INTO calendar_allocations (year, month, start_day, end_day, trip, time, riders, sales, cost, img) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    let imported = 0;
+    for (const raw of items) {
+      const trip = sanitize(raw.trip, 140).toUpperCase();
+      if (!trip) continue;
+      const year = clamp(parseInt(raw.year, 10) || 2027, 2024, 2035);
+      const month = clamp(parseInt(raw.month, 10) || 0, 0, 11);
+      const s = clamp(parseInt(raw.start_day, 10) || 1, 1, 31);
+      const e = clamp(parseInt(raw.end_day, 10) || s, 1, 31);
+      const matched = db.prepare(`SELECT image_url FROM trips WHERE UPPER(title) = ? LIMIT 1`).get(trip);
+      ins.run(year, month, Math.min(s, e), Math.max(s, e), trip, sanitize(raw.time, 40) || '06:00 AM', clamp(parseInt(raw.riders, 10) || 6, 1, 100), Math.max(0, parseInt(raw.sales, 10) || 0), Math.max(0, parseInt(raw.cost, 10) || 0), (matched && matched.image_url) || '/assets/otwo-ladakh-group.jpg');
+      imported++;
+    }
+    res.json({ ok: true, imported });
+  } catch (err) {
+    res.status(400).json({ ok: false, error: err.message || 'Import failed.' });
+  }
 });
 
 // ---------- CUSTOM QUOTATIONS (SUPER ADMIN) ----------
