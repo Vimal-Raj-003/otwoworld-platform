@@ -871,14 +871,79 @@ body.om-immersive-bg .om-footer { position: relative; z-index: 2; }
 .om-dest-body h3 { margin: 0 0 8px; font-family: var(--font-head); font-size: 19px; font-weight: 800; }
 .om-dest-body p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
 
-/* ---------- 3-Step Strip ---------- */
-.om-steps-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.om-step-card {
-  background: #141414; color: #fff; border-radius: 16px; padding: 26px 22px;
-  border: 1px solid rgba(200,75,23,0.3); text-align: center;
+/* ---------- 3-Step Expedition Planner Strip ---------- */
+.om-steps-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap; margin-bottom: 26px;
 }
-.om-step-num { font-family: var(--font-head); font-size: 28px; font-weight: 800; color: var(--yellow); margin-bottom: 6px; }
-.om-step-card h3 { margin: 0 0 12px; font-family: var(--font-head); font-size: 16px; font-weight: 700; }
+.om-steps-sub {
+  margin: 6px 0 0; font-size: 14.5px; color: #526270; max-width: 540px; line-height: 1.55;
+}
+.om-steps-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-head); font-size: 13px; font-weight: 800;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: #0F2A38; text-decoration: none;
+  border-bottom: 1.5px solid rgba(15, 118, 110, 0.45);
+  padding-bottom: 3px; transition: color 0.2s, border-color 0.2s, gap 0.2s;
+}
+.om-steps-cta:hover { color: #0F766E; border-color: #0F766E; gap: 10px; }
+.om-steps-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.om-step-card {
+  position: relative; overflow: hidden;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(8px);
+  color: #0F1C28;
+  border-radius: 26px 8px 26px 8px;
+  padding: 26px 24px 22px;
+  border: 1px solid rgba(15, 28, 40, 0.09);
+  box-shadow: 0 12px 30px rgba(15, 28, 40, 0.06);
+  text-align: left;
+  display: flex; flex-direction: column;
+  text-decoration: none;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.om-step-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, #0F766E 0%, #2DD4BF 100%);
+  opacity: 0.85;
+}
+.om-step-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 42px rgba(15, 28, 40, 0.12);
+  border-color: rgba(15, 118, 110, 0.35);
+}
+.om-step-top {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.om-step-ico {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+  color: #FFFFFF;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 14px rgba(15, 118, 110, 0.25);
+}
+.om-step-num {
+  font-family: var(--font-head); font-size: 11px; font-weight: 800;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: #0F766E; background: rgba(15, 118, 110, 0.1);
+  padding: 5px 11px; border-radius: 999px;
+}
+.om-step-card h3 {
+  margin: 0 0 8px; font-family: var(--font-head);
+  font-size: 18px; font-weight: 800; color: #0F1C28; letter-spacing: -0.01em;
+}
+.om-step-card p {
+  margin: 0 0 18px; font-size: 13.5px; line-height: 1.6; color: #526270; flex: 1;
+}
+.om-step-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-head); font-size: 12.5px; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; color: #0F766E;
+  transition: gap 0.2s ease;
+}
+.om-step-card:hover .om-step-link { gap: 10px; }
 
 /* ---------- Testimonials ---------- */
 .om-testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
