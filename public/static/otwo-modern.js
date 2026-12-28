@@ -148,11 +148,55 @@
         gal.innerHTML = unique.slice(0, 4).map(src => `<img src="${src}" alt="Expedition View" loading="lazy" />`).join('');
       }
 
-      // Place ONE single crisp Get Quote button inside the right content card
-      const card = document.querySelector('.om-content-card');
-      const slug = path.replace(/^\//, '');
-      if (card && !card.querySelector('.om-itin-cta-row')) {
-        card.insertAdjacentHTML('beforeend', `<div class="om-itin-cta-row"><span class="om-itin-cta-note">Road Captain Led &middot; Backup Support Included</span><a href="/booking?trip=${encodeURIComponent(slug)}" class="om-btn om-btn-yellow">Get Quote</a></div>`);
+      // Upgrade all destination / itinerary pages with Hero Quick Facts + Hero CTA + Sticky Right Quote Card
+    }
+
+    if (document.body.classList.contains('om-immersive-bg')) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const slug = urlParams.get('place') || path.replace(/^\//, '') || 'customised';
+      const quoteHref = '/booking?trip=' + encodeURIComponent(slug);
+
+      // 1. Add At-a-Glance Quick Facts + Instant Hero Quote Button inside the Hero Banner
+      const heroInner = document.querySelector('.om-page-hero-inner');
+      if (heroInner && !heroInner.querySelector('.om-hero-quote-btn')) {
+        const leftWrap = document.createElement('div');
+        while (heroInner.firstChild) leftWrap.appendChild(heroInner.firstChild);
+        leftWrap.insertAdjacentHTML('beforeend',
+          '<div class="om-hero-pills">' +
+            '<span class="om-hero-pill">Road Captain Led</span>' +
+            '<span class="om-hero-pill">Backup Van &amp; Mechanic</span>' +
+            '<span class="om-hero-pill">Fleet or Own Bike</span>' +
+            '<span class="om-hero-pill">Customisable Dates</span>' +
+          '</div>'
+        );
+        heroInner.appendChild(leftWrap);
+        heroInner.insertAdjacentHTML('beforeend',
+          `<a href="${quoteHref}" class="om-hero-quote-btn">Get Instant Quote &rarr;</a>`
+        );
+      }
+
+      // 2. Ensure a clean, polished Sticky Right-Rail Booking Card exists on ALL destination pages (including expedition.html)
+      const layout = document.querySelector('.om-itin-layout');
+      if (layout) {
+        let sticky = layout.querySelector('.om-sticky-card');
+        if (!sticky) {
+          sticky = document.createElement('aside');
+          sticky.className = 'om-sticky-card';
+          layout.appendChild(sticky);
+        }
+        sticky.innerHTML =
+          '<span class="om-sticky-badge">Customisable Expedition</span>' +
+          '<h3>Plan This Expedition</h3>' +
+          '<p class="sub">Pick your travel dates, group size, motorcycle &amp; stay tier — receive your official itemized quote directly on email.</p>' +
+          '<ul class="om-facts">' +
+            '<li>Experienced Road Captain Led</li>' +
+            '<li>Backup Vehicle &amp; Trained Mechanic</li>' +
+            '<li>Own Bike or Fleet Rental Available</li>' +
+            '<li>All Permits &amp; First-Aid Kit Included</li>' +
+          '</ul>' +
+          `<a href="${quoteHref}" class="om-btn om-btn-yellow">Get Instant Quote &rarr;</a>` +
+          '<p class="om-sticky-trust">Official quote emailed instantly &middot; Zero hidden fees</p>' +
+          '<a href="/contact-us" class="om-sticky-help">Have a question? Talk to our Road Captains &rarr;</a>';
       }
     }
 
