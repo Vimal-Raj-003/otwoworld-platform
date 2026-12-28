@@ -620,12 +620,12 @@
     </div>
   </div>
 
-  <!-- WhatsApp OTP Verification Modal -->
+  <!-- WhatsApp OTP Login Modal (Required Before Emailing Quotation if Not Logged In) -->
   <div class="modal-bg" id="otpModal">
     <div class="modal" style="max-width:410px;">
       <button class="close" id="otpClose">&times;</button>
-      <h2 style="margin:0 0 6px;font-family:var(--font-serif);font-size:24px;color:var(--ink);">Verify WhatsApp</h2>
-      <p style="margin:0 0 16px;font-size:13px;color:var(--muted);">Enter your WhatsApp number to receive a one-time password (OTP).</p>
+      <h2 style="margin:0 0 6px;font-family:var(--font-serif);font-size:22px;font-weight:800;color:var(--ink);">Login to Continue</h2>
+      <p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:var(--muted);">Verify your WhatsApp number with a quick OTP to receive your official Otwo World quotation on email.</p>
       <div style="margin-bottom:12px;">
         <input id="otpPhone" type="tel" placeholder="+91 9876543210" />
       </div>
@@ -634,7 +634,7 @@
       </div>
       <div id="otpStep2" style="display:none;margin-top:12px;">
         <input id="otpCodeInput" type="text" maxlength="6" placeholder="Enter 6-digit OTP" />
-        <button type="button" class="btn btn-primary" style="width:100%;margin-top:10px;" id="verifyOtpBtn">Verify &amp; Confirm</button>
+        <button type="button" class="btn btn-primary" style="width:100%;margin-top:10px;" id="verifyOtpBtn">Verify &amp; Send Quote to Email &rarr;</button>
       </div>
     </div>
   </div>
@@ -976,18 +976,15 @@
       w.document.close();
     }
 
-    $('quoteBtn').onclick = async () => {
+    let pendingQuoteAfterLogin = false;
+
+    async function dispatchQuoteToEmail() {
       const t = getSelectedTrip();
       if (!t) return;
       const days = Number($('daysRange').value);
       const custName = $('nameInput').value.trim() || (currentSession?.name || '');
       const custPhone = $('phoneInput').value.trim() || (currentSession?.phone || '');
       const custEmail = $('emailInput').value.trim() || (currentSession?.email || '');
-      if (!custName) { $('nameInput').focus(); return toast('Please enter your Full Name.', true); }
-      if (!custEmail || !custEmail.includes('@') || !custEmail.includes('.')) {
-        $('emailInput').focus();
-        return toast('Please enter a valid Email Address to receive your quotation!', true);
-      }
       const travelDate = ($('dateInput') && $('dateInput').value) ? $('dateInput').value : '';
       const btn = $('quoteBtn');
       const prevTxt = btn.innerHTML;
@@ -1039,6 +1036,37 @@
         btn.disabled = false;
         btn.innerHTML = prevTxt;
       }
+    }
+
+    $('quoteBtn').onclick = async () => {
+      const t = getSelectedTrip();
+      if (!t) return;
+      const custName = $('nameInput').value.trim() || (currentSession?.name || '');
+      const custPhone = $('phoneInput').value.trim() || (currentSession?.phone || '');
+      const custEmail = $('emailInput').value.trim() || (currentSession?.email || '');
+      if (!custName) { $('nameInput').focus(); return toast('Please enter your Full Name.', true); }
+      if (!custPhone || custPhone.replace(/\D/g, '').length < 10) {
+        $('phoneInput').focus();
+        return toast('Please enter a valid WhatsApp Number.', true);
+      }
+      if (!custEmail || !custEmail.includes('@') || !custEmail.includes('.')) {
+        $('emailInput').focus();
+        return toast('Please enter a valid Email Address to receive your quotation!', true);
+      }
+
+      // Refresh session from localStorage (shared with header Login modal)
+      currentSession = JSON.parse(localStorage.getItem('otwo_customer') || 'null');
+      if (!currentSession || !currentSession.token) {
+        pendingQuoteAfterLogin = true;
+        $('otpPhone').value = custPhone;
+        $('otpStep2').style.display = 'none';
+        $('otpCodeInput').value = '';
+        $('otpModal').classList.add('open');
+        toast('Please login with WhatsApp OTP to receive your quotation on email.');
+        return;
+      }
+
+      await dispatchQuoteToEmail();
     };
 
     $('quoteClose').onclick = () => $('quoteModal').classList.remove('open');
@@ -1124,8 +1152,14 @@
       $('otpModal').classList.remove('open');
       $('phoneInput').value = phone;
       updateUserBadge();
-      toast('Verified! Confirming your trip...');
-      finalizeBooking();
+      if (pendingQuoteAfterLogin) {
+        pendingQuoteAfterLogin = false;
+        toast('Login verified! Sending official quotation to your email...');
+        await dispatchQuoteToEmail();
+      } else {
+        toast('Verified! Confirming your trip...');
+        finalizeBooking();
+      }
     };
 
     // Live Frontend Sync with Super Admin -> Website Settings
