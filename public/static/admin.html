@@ -1636,23 +1636,48 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 6: ENQUIRIES ==================== -->
+      <!-- ==================== TAB 6: ENQUIRIES (ALL CUSTOMER TEXTS) ==================== -->
       <section class="panel" id="tab-enquiries">
-        <div class="two-col">
-          <div class="white-card">
-            <h2 class="sec-title">Contact Enquiries</h2>
+        <div class="white-card" style="margin-bottom:18px;padding:16px 20px;">
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button type="button" class="btn-sm enq-filter-btn active" data-enq-filter="all" onclick="setEnqFilter('all')" style="background:#0f2a38;color:#fff;padding:7px 14px;border-radius:999px;font-weight:700;">All Messages <span id="enqCntAll" style="opacity:.85;">(0)</span></button>
+              <button type="button" class="btn-sm enq-filter-btn" data-enq-filter="chat" onclick="setEnqFilter('chat')" style="background:#eef4f7;color:#0f2a38;padding:7px 14px;border-radius:999px;font-weight:700;">Chatbot Chats <span id="enqCntChat">(0)</span></button>
+              <button type="button" class="btn-sm enq-filter-btn" data-enq-filter="contact" onclick="setEnqFilter('contact')" style="background:#eef4f7;color:#0f2a38;padding:7px 14px;border-radius:999px;font-weight:700;">Contact &amp; Quote Notes <span id="enqCntContact">(0)</span></button>
+              <button type="button" class="btn-sm enq-filter-btn" data-enq-filter="news" onclick="setEnqFilter('news')" style="background:#eef4f7;color:#0f2a38;padding:7px 14px;border-radius:999px;font-weight:700;">Newsletter <span id="enqCntNews">(0)</span></button>
+            </div>
+            <input type="text" id="enqSearch" placeholder="Search customer name, phone, email, or message..." oninput="renderEnquiriesTab()" style="min-width:260px;max-width:340px;flex:1;padding:8px 14px;border:1px solid #d5e1e8;border-radius:999px;font-size:13px;outline:none;" />
+          </div>
+        </div>
+
+        <div class="white-card" id="enqCardChat" style="margin-bottom:18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+            <h2 class="sec-title" style="margin:0;">Chatbot Conversations (Live Website Chat)</h2>
+            <span style="font-size:12px;color:#5a7180;">Every message customers type or click in the Otwo Chatbot</span>
+          </div>
+          <div class="table-wrap">
+            <table id="tChatLogs">
+              <thead><tr><th>Customer</th><th>Customer Message</th><th>Bot Reply</th><th>Page</th><th>Time</th><th>Action</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="two-col" id="enqGridBottom">
+          <div class="white-card" id="enqCardContact">
+            <h2 class="sec-title">Contact Enquiries &amp; Quote Notes</h2>
             <div class="table-wrap">
               <table id="tContacts">
-                <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Message</th><th>Action</th></tr></thead>
+                <thead><tr><th>Name</th><th>Contact</th><th>Source</th><th>Message</th><th>Time</th><th>Action</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
           </div>
-          <div class="white-card">
+          <div class="white-card" id="enqCardNews">
             <h2 class="sec-title">Newsletter Subscribers</h2>
             <div class="table-wrap">
               <table id="tSubs">
-                <thead><tr><th>Email</th><th>Source</th><th>Date</th></tr></thead>
+                <thead><tr><th>Email</th><th>Source</th><th>Date</th><th>Action</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
@@ -3133,13 +3158,84 @@
         <tr><td>${b.id}</td><td>${esc(b.trip_title)}</td><td>${esc(b.full_name)}</td><td>${esc(b.phone)}</td><td>${esc(b.travel_date || '—')}</td><td>${b.group_size}</td><td><strong>${inr(b.amount_inr)}</strong></td><td><span class="badge ok">${esc(b.payment_status)}</span></td><td><button class="btn-sm btn-green" onclick='openReminderModal(${JSON.stringify(b)})'>Remind</button><button class="btn-sm btn-red" onclick="delRec('/api/admin/bookings/${b.id}')">Del</button></td></tr>
       `).join('') || '<tr><td colspan="9" style="color:#6b8291;text-align:center;">No bookings yet.</td></tr>';
 
-      $('tContacts').querySelector('tbody').innerHTML = (d.contacts || []).map(c => `
-        <tr><td>${esc(c.name)}</td><td>${esc(c.email)}</td><td>${esc(c.phone)}</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;">${esc(c.message)}</td><td><button class="btn-sm btn-red" onclick="delRec('/api/admin/contacts/${c.id}')">Del</button></td></tr>
-      `).join('') || '<tr><td colspan="5" style="color:#6b8291;text-align:center;">No enquiries yet.</td></tr>';
+      window._enqCache = {
+        chats: d.chat_logs || [],
+        contacts: d.contacts || [],
+        subs: d.subscribers || []
+      };
+      renderEnquiriesTab();
+    }
 
-      $('tSubs').querySelector('tbody').innerHTML = (d.subscribers || []).map(s => `
-        <tr><td>${esc(s.email)}</td><td>${esc(s.source_page)}</td><td>${esc(s.created_at)}</td></tr>
-      `).join('') || '<tr><td colspan="3" style="color:#6b8291;text-align:center;">No subscribers yet.</td></tr>';
+    let _enqFilter = 'all';
+    function setEnqFilter(f) {
+      _enqFilter = f;
+      document.querySelectorAll('.enq-filter-btn').forEach(b => {
+        const active = b.dataset.enqFilter === f;
+        b.style.background = active ? '#0f2a38' : '#eef4f7';
+        b.style.color = active ? '#fff' : '#0f2a38';
+      });
+      renderEnquiriesTab();
+    }
+
+    function renderEnquiriesTab() {
+      const cache = window._enqCache || { chats: [], contacts: [], subs: [] };
+      const q = (($('enqSearch') && $('enqSearch').value) || '').trim().toLowerCase();
+      const match = (...vals) => !q || vals.some(v => String(v || '').toLowerCase().includes(q));
+
+      const chats = cache.chats.filter(m => match(m.user_name, m.user_phone, m.user_email, m.session_id, m.user_message, m.bot_reply, m.source_page));
+      const contacts = cache.contacts.filter(c => match(c.name, c.email, c.phone, c.message, c.source_page));
+      const subs = cache.subs.filter(s => match(s.email, s.source_page, s.created_at));
+
+      if ($('enqCntAll')) $('enqCntAll').textContent = `(${chats.length + contacts.length + subs.length})`;
+      if ($('enqCntChat')) $('enqCntChat').textContent = `(${chats.length})`;
+      if ($('enqCntContact')) $('enqCntContact').textContent = `(${contacts.length})`;
+      if ($('enqCntNews')) $('enqCntNews').textContent = `(${subs.length})`;
+
+      if ($('enqCardChat')) $('enqCardChat').style.display = (_enqFilter === 'all' || _enqFilter === 'chat') ? '' : 'none';
+      if ($('enqCardContact')) $('enqCardContact').style.display = (_enqFilter === 'all' || _enqFilter === 'contact') ? '' : 'none';
+      if ($('enqCardNews')) $('enqCardNews').style.display = (_enqFilter === 'all' || _enqFilter === 'news') ? '' : 'none';
+      if ($('enqGridBottom')) {
+        $('enqGridBottom').style.display = (_enqFilter === 'chat') ? 'none' : '';
+        $('enqGridBottom').style.gridTemplateColumns = (_enqFilter === 'contact' || _enqFilter === 'news') ? '1fr' : '';
+      }
+
+      if ($('tChatLogs')) {
+        $('tChatLogs').querySelector('tbody').innerHTML = chats.map(m => {
+          const isGuest = !m.user_name || m.user_name === 'Guest Visitor';
+          const whoMeta = [m.user_phone, m.user_email, isGuest && m.session_id ? m.session_id : ''].filter(Boolean).join(' · ');
+          return `<tr>
+            <td style="white-space:nowrap;"><strong>${esc(m.user_name || 'Guest Visitor')}</strong>${whoMeta ? `<div style="font-size:11.5px;color:#5a7180;">${esc(whoMeta)}</div>` : ''}</td>
+            <td style="max-width:280px;white-space:normal;line-height:1.45;font-weight:600;color:#0f2a38;">${esc(m.user_message)}</td>
+            <td style="max-width:300px;white-space:normal;line-height:1.4;font-size:12.5px;color:#4a6070;">${esc(m.bot_reply)}</td>
+            <td><span class="badge">${esc(m.source_page || '/')}</span></td>
+            <td style="white-space:nowrap;font-size:12px;color:#5a7180;">${esc(m.created_at)}</td>
+            <td><button class="btn-sm btn-red" onclick="delRec('/api/admin/chat/${m.id}')">Del</button></td>
+          </tr>`;
+        }).join('') || '<tr><td colspan="6" style="color:#6b8291;text-align:center;">No chatbot conversations yet.</td></tr>';
+      }
+
+      $('tContacts').querySelector('tbody').innerHTML = contacts.map(c => {
+        const srcLabel = (c.source_page || '/contact-us').includes('Quote') ? 'Quote Note'
+          : (c.source_page || '').includes('Booking') ? 'Booking Note' : 'Contact Form';
+        const srcClass = srcLabel === 'Contact Form' ? 'ok' : 'warn';
+        return `<tr>
+          <td><strong>${esc(c.name)}</strong></td>
+          <td style="font-size:12.5px;">${esc(c.email)}${c.phone ? `<div style="color:#5a7180;">${esc(c.phone)}</div>` : ''}</td>
+          <td><span class="badge ${srcClass}">${esc(srcLabel)}</span></td>
+          <td style="max-width:260px;white-space:normal;line-height:1.45;">${esc(c.message)}</td>
+          <td style="white-space:nowrap;font-size:12px;color:#5a7180;">${esc(c.created_at || '')}</td>
+          <td><button class="btn-sm btn-red" onclick="delRec('/api/admin/contacts/${c.id}')">Del</button></td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="6" style="color:#6b8291;text-align:center;">No enquiries yet.</td></tr>';
+
+      $('tSubs').querySelector('tbody').innerHTML = subs.map(s => `
+        <tr>
+          <td><strong>${esc(s.email)}</strong></td>
+          <td><span class="badge">${esc(s.source_page || '/')}</span></td>
+          <td style="white-space:nowrap;font-size:12px;color:#5a7180;">${esc(s.created_at)}</td>
+          <td><button class="btn-sm btn-red" onclick="delRec('/api/admin/subscribers/${s.id}')">Del</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" style="color:#6b8291;text-align:center;">No subscribers yet.</td></tr>';
     }
 
     // Clean Auto-Calculating Quotation Builder (Rate/Day × Days × Riders + Bike + Stay + GST)

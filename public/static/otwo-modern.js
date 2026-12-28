@@ -439,12 +439,61 @@
       if (peekBubble) peekBubble.textContent = "Click to chat with Otwo!";
     });
 
+    var chatSid = '';
+    try {
+      chatSid = sessionStorage.getItem('otwo_chat_sid') || ('CHAT-' + Math.random().toString(36).slice(2, 7).toUpperCase());
+      sessionStorage.setItem('otwo_chat_sid', chatSid);
+    } catch (_) {
+      chatSid = 'CHAT-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+    }
+
+    function getChatUserInfo(msgText) {
+      var name = 'Guest Visitor', phone = '', email = '';
+      try {
+        var c = JSON.parse(localStorage.getItem('otwo_customer') || 'null');
+        if (c) {
+          if (c.name) name = c.name;
+          if (c.phone) phone = c.phone;
+          if (c.email) email = c.email;
+        }
+        var savedPhone = sessionStorage.getItem('otwo_chat_phone') || '';
+        var savedEmail = sessionStorage.getItem('otwo_chat_email') || '';
+        if (!phone && savedPhone) phone = savedPhone;
+        if (!email && savedEmail) email = savedEmail;
+      } catch (_) {}
+      var emMatch = (msgText || '').match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+      if (emMatch) {
+        email = emMatch[0];
+        try { sessionStorage.setItem('otwo_chat_email', email); } catch (_) {}
+      }
+      var phMatch = (msgText || '').match(/(?:\+?91[\s-]?)?[6-9]\d{9}/);
+      if (phMatch) {
+        phone = phMatch[0].replace(/\s+/g, '');
+        try { sessionStorage.setItem('otwo_chat_phone', phone); } catch (_) {}
+      }
+      return { name: name, phone: phone, email: email };
+    }
+
     function handleUserQuery(text) {
       var clean = (text || "").trim();
       if (!clean) return;
       addMsg("user", clean);
+      var r = getReply(clean);
+      var who = getChatUserInfo(clean);
+      fetch('/api/chat/log', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          session_id: chatSid,
+          user_name: who.name,
+          user_phone: who.phone,
+          user_email: who.email,
+          user_message: clean,
+          bot_reply: r.text,
+          source_page: window.location.pathname || '/'
+        })
+      }).catch(function () {});
       setTimeout(function () {
-        var r = getReply(clean);
         addMsg("bot", r.text, r.links);
       }, 240);
     }

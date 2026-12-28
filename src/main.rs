@@ -71,6 +71,19 @@ struct SubscriberRow {
 }
 
 #[derive(Serialize)]
+struct ChatLogRow {
+    id: i64,
+    session_id: String,
+    user_name: String,
+    user_phone: String,
+    user_email: String,
+    user_message: String,
+    bot_reply: String,
+    source_page: String,
+    created_at: String,
+}
+
+#[derive(Serialize)]
 struct BookingRow {
     id: i64,
     trip_slug: String,
@@ -204,6 +217,18 @@ fn init_db(db_path: &PathBuf) -> Connection {
         CREATE TABLE IF NOT EXISTS newsletter_subscribers (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             email TEXT UNIQUE NOT NULL,
+            source_page TEXT,
+            created_at TEXT DEFAULT (datetime('now', 'localtime'))
+        );
+
+        CREATE TABLE IF NOT EXISTS chatbot_messages (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            session_id TEXT,
+            user_name TEXT,
+            user_phone TEXT,
+            user_email TEXT,
+            user_message TEXT NOT NULL,
+            bot_reply TEXT,
             source_page TEXT,
             created_at TEXT DEFAULT (datetime('now', 'localtime'))
         );
@@ -581,6 +606,22 @@ async fn create_quote(State(state): State<AppState>, Json(body): Json<Value>) ->
             params![trip_slug, title, customer_name, phone, days, riders, bike_option, stay_option, tot_c, dep_c],
         );
         let qid = conn.last_insert_rowid();
+        if !notes.is_empty() {
+            let note_msg = format!("[Quote: {}] {}", title, notes);
+            let _ = conn.execute(
+                "INSERT INTO contacts (name, email, phone, country, group_size, message, source_page, ip) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)",
+                params![
+                    if customer_name.is_empty() { "Quote Visitor" } else { &customer_name },
+                    email,
+                    phone,
+                    departure_city,
+                    riders.to_string(),
+                    note_msg,
+                    "Quote Note",
+                    "local"
+                ],
+            );
+        }
         (title, base_day, bike_day, qid)
     };
 
@@ -995,6 +1036,32 @@ async fn post_newsletter(State(state): State<AppState>, Json(body): Json<Value>)
     with_security_headers(Json(json!({ "ok": true, "message": "Subscribed successfully!" })).into_response())
 }
 
+async fn post_chat_log(State(state): State<AppState>, Json(body): Json<Value>) -> impl IntoResponse {
+    let session_id = pick_str(&body, &["session_id"], 80);
+    let user_name = {
+        let s = pick_str(&body, &["user_name", "name"], 120);
+        if s.is_empty() { "Guest Visitor".to_string() } else { s }
+    };
+    let user_phone = pick_str(&body, &["user_phone", "phone"], 40);
+    let user_email = pick_str(&body, &["user_email", "email"], 160);
+    let user_message = pick_str(&body, &["user_message", "message"], 2000);
+    let bot_reply = pick_str(&body, &["bot_reply", "reply"], 2000);
+    let source_page = {
+        let s = pick_str(&body, &["source_page"], 200);
+        if s.is_empty() { "/".to_string() } else { s }
+    };
+    if user_message.is_empty() {
+        return with_security_headers((StatusCode::BAD_REQUEST, Json(json!({ "ok": false, "error": "Message is empty." }))).into_response());
+    }
+    let conn = state.db.lock().unwrap();
+    let _ = conn.execute(
+        "INSERT INTO chatbot_messages (session_id, user_name, user_phone, user_email, user_message, bot_reply, source_page)
+         VALUES (?1,?2,?3,?4,?5,?6,?7)",
+        params![session_id, user_name, user_phone, user_email, user_message, bot_reply, source_page],
+    );
+    with_security_headers(Json(json!({ "ok": true, "id": conn.last_insert_rowid() })).into_response())
+}
+
 // ---------- BOOKINGS & RAZORPAY ----------
 async fn create_booking(State(state): State<AppState>, Json(body): Json<Value>) -> impl IntoResponse {
     let trip_slug = { let s = pick_str(&body, &["trip_slug"], 100); if s.is_empty() { "custom-itinerary".to_string() } else { s } };
@@ -1038,6 +1105,13 @@ async fn create_booking(State(state): State<AppState>, Json(body): Json<Value>) 
         params![trip_slug, trip_title, full_name, email, phone, group_size, travel_date, notes, amount_inr, rzp_order_id, payment_status],
     );
     let booking_id = conn.last_insert_rowid();
+    if !notes.is_empty() {
+        let note_msg = format!("[Booking: {}] {}", trip_title, notes);
+        let _ = conn.execute(
+            "INSERT INTO contacts (name, email, phone, country, group_size, message, source_page, ip) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)",
+            params![full_name, email, phone, "", group_size.to_string(), note_msg, "Booking Note", "local"],
+        );
+    }
     with_security_headers(Json(json!({
         "ok": true,
         "bookingId": booking_id,
@@ -1092,6 +1166,13 @@ async fn admin_overview(State(state): State<AppState>) -> impl IntoResponse {
         }
     }
 
+    let mut chat_logs = Vec::new();
+    if let Ok(mut stmt) = conn.prepare("SELECT id, COALESCE(session_id,''), COALESCE(user_name,'Guest Visitor'), COALESCE(user_phone,''), COALESCE(user_email,''), user_message, COALESCE(bot_reply,''), COALESCE(source_page,'/'), COALESCE(created_at,'') FROM chatbot_messages ORDER BY id DESC LIMIT 300") {
+        if let Ok(rows) = stmt.query_map([], |r| Ok(ChatLogRow { id: r.get(0)?, session_id: r.get(1)?, user_name: r.get(2)?, user_phone: r.get(3)?, user_email: r.get(4)?, user_message: r.get(5)?, bot_reply: r.get(6)?, source_page: r.get(7)?, created_at: r.get(8)? })) {
+            for row in rows.flatten() { chat_logs.push(row); }
+        }
+    }
+
     let mut bookings = Vec::new();
     if let Ok(mut stmt) = conn.prepare("SELECT id, trip_slug, trip_title, full_name, email, phone, group_size, COALESCE(travel_date,''), COALESCE(notes,''), amount_inr, razorpay_order_id, razorpay_payment_id, payment_status, COALESCE(created_at,'') FROM bookings ORDER BY id DESC LIMIT 200") {
         if let Ok(rows) = stmt.query_map([], |r| Ok(BookingRow { id: r.get(0)?, trip_slug: r.get(1)?, trip_title: r.get(2)?, full_name: r.get(3)?, email: r.get(4)?, phone: r.get(5)?, group_size: r.get(6)?, travel_date: r.get(7)?, notes: r.get(8)?, amount_inr: r.get(9)?, razorpay_order_id: r.get(10)?, razorpay_payment_id: r.get(11)?, payment_status: r.get(12)?, created_at: r.get(13)? })) {
@@ -1135,6 +1216,7 @@ async fn admin_overview(State(state): State<AppState>) -> impl IntoResponse {
             "customers": customers.len(),
             "contacts": contacts.len(),
             "subscribers": subscribers.len(),
+            "chat_logs": chat_logs.len(),
             "otp_logs": otp_logs.len()
         },
         "trips": trips,
@@ -1143,13 +1225,26 @@ async fn admin_overview(State(state): State<AppState>) -> impl IntoResponse {
         "customers": customers,
         "otp_logs": otp_logs,
         "contacts": contacts,
-        "subscribers": subscribers
+        "subscribers": subscribers,
+        "chat_logs": chat_logs
     })).into_response())
 }
 
 async fn delete_contact(State(state): State<AppState>, Path(id): Path<i64>) -> impl IntoResponse {
     let conn = state.db.lock().unwrap();
     let _ = conn.execute("DELETE FROM contacts WHERE id = ?1", params![id]);
+    with_security_headers(Json(json!({ "ok": true })).into_response())
+}
+
+async fn delete_chat_log(State(state): State<AppState>, Path(id): Path<i64>) -> impl IntoResponse {
+    let conn = state.db.lock().unwrap();
+    let _ = conn.execute("DELETE FROM chatbot_messages WHERE id = ?1", params![id]);
+    with_security_headers(Json(json!({ "ok": true })).into_response())
+}
+
+async fn delete_subscriber(State(state): State<AppState>, Path(id): Path<i64>) -> impl IntoResponse {
+    let conn = state.db.lock().unwrap();
+    let _ = conn.execute("DELETE FROM newsletter_subscribers WHERE id = ?1", params![id]);
     with_security_headers(Json(json!({ "ok": true })).into_response())
 }
 
@@ -1275,12 +1370,15 @@ async fn main() {
         .route("/api/auth/verify-otp", post(verify_otp))
         .route("/api/contact", post(post_contact))
         .route("/api/newsletter", post(post_newsletter))
+        .route("/api/chat/log", post(post_chat_log))
         .route("/api/bookings/create", post(create_booking))
         .route("/api/bookings/verify-payment", post(verify_payment))
         .route("/api/admin/login", post(admin_login))
         .route("/api/admin/whatsapp", post(save_whatsapp))
         .route("/api/admin/overview", get(admin_overview))
         .route("/api/admin/contacts/:id", delete(delete_contact))
+        .route("/api/admin/chat/:id", delete(delete_chat_log))
+        .route("/api/admin/subscribers/:id", delete(delete_subscriber))
         .route("/api/admin/bookings/:id", delete(delete_booking))
         .route("/api/admin/quotes/:id", delete(delete_quote))
         .route("/admin", get(admin_page))
