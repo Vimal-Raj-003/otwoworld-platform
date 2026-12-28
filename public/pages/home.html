@@ -156,7 +156,7 @@
     html, body { overflow-x: clip !important; }
     .om-co-runway {
       position: relative;
-      height: 340vh;
+      height: 260vh;
       background: #0C1A29;
     }
     #internationalChapter .om-co-hero {
@@ -167,6 +167,17 @@
       height: calc(100dvh - 48px);
       min-height: 540px;
       max-height: none;
+    }
+    #internationalChapter .om-co-bg-img {
+      filter: none !important;
+      transform: translate3d(0, 0, 0) scale(1) !important;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      will-change: opacity;
+      backface-visibility: hidden;
+    }
+    #internationalChapter .om-co-bg-img.active {
+      opacity: 1 !important;
+      transform: translate3d(0, 0, 0) scale(1) !important;
     }
 
     /* INTERNATIONAL CHAPTER: DEEP TWILIGHT-OCEAN ANIMATED FLIGHT-MAP CANVAS (NO PLAIN WHITE) */
@@ -742,6 +753,8 @@
       const coImgs = INTL_SLIDES.map((s, i) => {
         const im = document.createElement('img');
         im.src = s.img; im.alt = s.loc;
+        im.loading = 'eager';
+        im.decoding = 'async';
         im.style.objectPosition = s.pos || 'center 20%';
         im.className = 'om-co-bg-img' + (i === 0 ? ' active' : '');
         coBg.appendChild(im);
@@ -764,44 +777,27 @@
           const card = document.createElement('div');
           card.className = 'om-co-card';
           card.innerHTML = `<img src="${s.img}" alt="${s.loc}" /><div class="om-co-card-scrim"></div><div class="om-co-card-body"><div class="om-co-card-dash"></div><span class="om-co-card-sub">${s.loc}</span><h3 class="om-co-card-title">${s.title.replace('\n', '<br>')}</h3></div>`;
-          card.onclick = () => coGo(idx, card);
+          card.onclick = () => coGo(idx);
           coQueue.appendChild(card);
         }
       }
 
-      function coGo(nextIdx, cardEl) {
+      let coTextTimer = null;
+      function coGo(nextIdx) {
         nextIdx = (nextIdx + INTL_SLIDES.length) % INTL_SLIDES.length;
         if (nextIdx === coCur) return;
-        if (cardEl && coHero) {
-          const hR = coHero.getBoundingClientRect();
-          const cR = cardEl.getBoundingClientRect();
-          if (cR.width > 0 && hR.top < window.innerHeight && hR.bottom > 0) {
-            const exp = document.createElement('img');
-            exp.src = INTL_SLIDES[nextIdx].img;
-            exp.className = 'om-co-expander';
-            exp.style.left = (cR.left - hR.left) + 'px';
-            exp.style.top = (cR.top - hR.top) + 'px';
-            exp.style.width = cR.width + 'px';
-            exp.style.height = cR.height + 'px';
-            exp.style.borderRadius = '12px';
-            coHero.appendChild(exp);
-            requestAnimationFrame(() => {
-              exp.style.left = '0px'; exp.style.top = '0px';
-              exp.style.width = hR.width + 'px'; exp.style.height = hR.height + 'px';
-              exp.style.borderRadius = '0px';
-            });
-            setTimeout(() => { exp.style.opacity = '0'; }, 540);
-            setTimeout(() => exp.remove(), 900);
-          }
-        }
         coCur = nextIdx;
-        coLeft.classList.add('switching');
-        setTimeout(() => { coSetText(coCur); coLeft.classList.remove('switching'); }, 180);
         coImgs.forEach((im, i) => im.classList.toggle('active', i === coCur));
+        clearTimeout(coTextTimer);
+        coLeft.classList.add('switching');
+        coTextTimer = setTimeout(() => {
+          coSetText(coCur);
+          coLeft.classList.remove('switching');
+        }, 140);
         coRenderQueue();
       }
 
-      // Scroll-Driven International Hero (NO auto-change — changes ONLY when user scrolls or clicks a card!)
+      // Silky 60fps Scroll-Driven International Hero (Zero Blur, Zero Flicker, Pure GPU Crossfade)
       let coScrollRaf = false;
       function onCoScroll() {
         coScrollRaf = false;
@@ -811,10 +807,7 @@
         if (rect.top > 48 || rect.bottom < 0) return;
         const progress = Math.max(0, Math.min(0.9999, (48 - rect.top) / scrollable));
         const targetIdx = Math.min(SCROLL_STOP_COUNT - 1, Math.floor(progress * SCROLL_STOP_COUNT));
-        if (targetIdx !== coCur) {
-          const matchingCard = targetIdx > coCur ? coQueue.querySelector('.om-co-card') : null;
-          coGo(targetIdx, matchingCard);
-        }
+        if (targetIdx !== coCur) coGo(targetIdx);
       }
       window.addEventListener('scroll', () => {
         if (!coScrollRaf) { coScrollRaf = true; requestAnimationFrame(onCoScroll); }
