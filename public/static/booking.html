@@ -626,6 +626,9 @@
       <button class="close" id="otpClose">&times;</button>
       <h2 style="margin:0 0 6px;font-family:var(--font-serif);font-size:22px;font-weight:800;color:var(--ink);">Login to Continue</h2>
       <p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:var(--muted);">Verify your WhatsApp number with a quick OTP to receive your official Otwo World quotation on email.</p>
+      <div style="margin-bottom:10px;">
+        <input id="otpName" type="text" placeholder="Your full name" />
+      </div>
       <div style="margin-bottom:12px;">
         <input id="otpPhone" type="tel" placeholder="+91 9876543210" />
       </div>
@@ -633,7 +636,7 @@
         <button type="button" class="btn btn-dark" style="width:100%;" id="sendOtpBtn">Send OTP</button>
       </div>
       <div id="otpStep2" style="display:none;margin-top:12px;">
-        <input id="otpCodeInput" type="text" maxlength="6" placeholder="Enter 6-digit OTP" />
+        <input id="otpCodeInput" type="text" maxlength="6" autocomplete="one-time-code" placeholder="Enter 6-digit OTP sent to your WhatsApp" />
         <button type="button" class="btn btn-primary" style="width:100%;margin-top:10px;" id="verifyOtpBtn">Verify &amp; Send Quote to Email &rarr;</button>
       </div>
     </div>
@@ -1058,6 +1061,7 @@
       currentSession = JSON.parse(localStorage.getItem('otwo_customer') || 'null');
       if (!currentSession || !currentSession.token) {
         pendingQuoteAfterLogin = true;
+        if ($('otpName')) $('otpName').value = custName;
         $('otpPhone').value = custPhone;
         $('otpStep2').style.display = 'none';
         $('otpCodeInput').value = '';
@@ -1122,34 +1126,41 @@
     $('sendOtpBtn').onclick = async () => {
       const phone = $('otpPhone').value.trim();
       if (phone.length < 10) return toast('Enter a valid WhatsApp number.', true);
-      const r = await fetch('/api/auth/send-otp', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone })
-      });
-      const j = await r.json();
-      if (!j.ok) return toast(j.error || 'OTP failed', true);
-      $('otpStep2').style.display = 'block';
-      if (j.whatsappSent) {
-        toast(`OTP sent to WhatsApp ${phone}!`);
-      } else if (j.demoOtp) {
-        $('otpCodeInput').value = j.demoOtp;
-        toast(`WhatsApp QR not linked yet — Demo OTP: ${j.demoOtp} (auto-filled)`);
-      } else {
-        toast(j.message);
+      $('sendOtpBtn').disabled = true;
+      $('sendOtpBtn').textContent = 'Sending OTP...';
+      try {
+        const r = await fetch('/api/auth/send-otp', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone })
+        });
+        const j = await r.json();
+        if (!j.ok) return toast(j.error || 'Could not send WhatsApp OTP.', true);
+        $('otpCodeInput').value = '';
+        $('otpStep2').style.display = 'block';
+        $('otpCodeInput').focus();
+        toast(j.message || `OTP sent to WhatsApp ${phone}!`);
+      } catch (_) {
+        toast('Network error while sending OTP.', true);
+      } finally {
+        $('sendOtpBtn').disabled = false;
+        $('sendOtpBtn').textContent = 'Resend OTP';
       }
     };
 
     $('verifyOtpBtn').onclick = async () => {
       const phone = $('otpPhone').value.trim();
       const otp = $('otpCodeInput').value.trim();
+      const nameVal = ($('otpName') && $('otpName').value.trim()) || $('nameInput').value.trim();
+      if (otp.length < 4) return toast('Please enter the 6-digit OTP received on WhatsApp.', true);
       const r = await fetch('/api/auth/verify-otp', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone, otp, name: $('nameInput').value.trim(), email: $('emailInput').value.trim() })
+        body: JSON.stringify({ phone, otp, name: nameVal, email: $('emailInput').value.trim() })
       });
       const j = await r.json();
       if (!j.ok) return toast(j.error || 'Invalid OTP', true);
       currentSession = { token: j.token, ...j.customer };
       localStorage.setItem('otwo_customer', JSON.stringify(currentSession));
       $('otpModal').classList.remove('open');
+      if (nameVal && !$('nameInput').value.trim()) $('nameInput').value = nameVal;
       $('phoneInput').value = phone;
       updateUserBadge();
       if (pendingQuoteAfterLogin) {

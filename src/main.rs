@@ -907,19 +907,57 @@ async fn send_otp(State(state): State<AppState>, Json(body): Json<Value>) -> imp
         }
     }
 
+    if !bridge_sent {
+        return with_security_headers((
+            StatusCode::SERVICE_UNAVAILABLE,
+            Json(json!({
+                "ok": false,
+                "whatsappSent": false,
+                "error": "WhatsApp OTP sender is not connected. Please link your WhatsApp number via QR in Super Admin → WhatsApp Hub."
+            }))
+        ).into_response());
+    }
+
     with_security_headers(Json(json!({
         "ok": true,
         "phone": phone,
         "senderNumber": sender,
-        "whatsappLinked": linked == 1 || bridge_sent,
-        "whatsappSent": bridge_sent,
-        "demoOtp": if bridge_sent { Value::Null } else { Value::String(otp) },
-        "message": if bridge_sent {
-            format!("OTP sent to WhatsApp {phone} from {sender}!")
-        } else {
-            format!("OTP generated (check WhatsApp bridge / Admin OTP log). Sender: {sender}")
-        }
+        "whatsappLinked": true,
+        "whatsappSent": true,
+        "message": format!("OTP sent to WhatsApp {phone} from {sender}!")
     })).into_response())
+}
+
+// ---------- WHATSAPP BRIDGE REVERSE PROXY (127.0.0.1:3457) ----------
+async fn wa_proxy_get(State(state): State<AppState>, Path(ep): Path<String>) -> impl IntoResponse {
+    if !matches!(ep.as_str(), "status" | "qr") {
+        return with_security_headers((StatusCode::NOT_FOUND, Json(json!({ "ok": false, "error": "Unknown endpoint" }))).into_response());
+    }
+    let url = format!("http://127.0.0.1:3457/{ep}");
+    match state.http.get(&url).send().await {
+        Ok(r) => {
+            let status = StatusCode::from_u16(r.status().as_u16()).unwrap_or(StatusCode::OK);
+            let val: Value = r.json().await.unwrap_or_else(|_| json!({ "ok": false }));
+            with_security_headers((status, Json(val)).into_response())
+        }
+        Err(_) => with_security_headers((StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "ok": false, "connected": false, "state": "offline" }))).into_response()),
+    }
+}
+
+async fn wa_proxy_post(State(state): State<AppState>, Path(ep): Path<String>, body: Option<Json<Value>>) -> impl IntoResponse {
+    if !matches!(ep.as_str(), "connect" | "logout" | "send") {
+        return with_security_headers((StatusCode::NOT_FOUND, Json(json!({ "ok": false, "error": "Unknown endpoint" }))).into_response());
+    }
+    let url = format!("http://127.0.0.1:3457/{ep}");
+    let payload = body.map(|b| b.0).unwrap_or_else(|| json!({}));
+    match state.http.post(&url).json(&payload).send().await {
+        Ok(r) => {
+            let status = StatusCode::from_u16(r.status().as_u16()).unwrap_or(StatusCode::OK);
+            let val: Value = r.json().await.unwrap_or_else(|_| json!({ "ok": true }));
+            with_security_headers((status, Json(val)).into_response())
+        }
+        Err(_) => with_security_headers((StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "ok": false, "error": "WhatsApp bridge offline" }))).into_response()),
+    }
 }
 
 async fn verify_otp(State(state): State<AppState>, Json(body): Json<Value>) -> impl IntoResponse {
@@ -1368,6 +1406,7 @@ async fn main() {
         .route("/api/quotes", post(create_quote))
         .route("/api/auth/send-otp", post(send_otp))
         .route("/api/auth/verify-otp", post(verify_otp))
+        .route("/api/wa/:ep", get(wa_proxy_get).post(wa_proxy_post))
         .route("/api/contact", post(post_contact))
         .route("/api/newsletter", post(post_newsletter))
         .route("/api/chat/log", post(post_chat_log))

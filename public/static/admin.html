@@ -3584,8 +3584,8 @@
       alert(editId ? '✅ Package updated! Changes are live on the frontend.' : '✅ New package added & live on the frontend!');
     };
 
-    // Persistent WhatsApp Connect / Disconnect Lifecycle
-    const WA_BRIDGE = 'http://127.0.0.1:3457';
+    // Persistent WhatsApp Connect / Disconnect Lifecycle (proxied via /api/wa -> 127.0.0.1:3457)
+    const WA_BRIDGE = '/api/wa';
     let qrPollTimer = null;
 
     async function checkLiveWaStatus() {
