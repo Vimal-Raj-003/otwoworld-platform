@@ -365,14 +365,69 @@
       font-size: clamp(22px, 3vw, 30px);
       font-weight: 800;
       color: #14171A;
-      margin: 8px 0 16px;
+      margin: 8px 0 12px;
       line-height: 1.22;
     }
-    .om-reader-content p {
-      font-size: 15px;
-      line-height: 1.75;
+    .om-reader-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 22px;
+      padding: 12px 16px;
+      background: #F8F6F2;
+      border: 1px solid rgba(15, 28, 40, 0.08);
+      border-radius: 12px;
+    }
+    .om-reader-stat {
+      font-size: 12.5px;
       color: #374151;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-right: 12px;
+      border-right: 1px solid rgba(15, 28, 40, 0.1);
+    }
+    .om-reader-stat:last-child { border-right: none; padding-right: 0; }
+    .om-reader-stat strong { color: #0F766E; font-weight: 800; }
+    .om-reader-content h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0F1C28;
+      margin: 24px 0 10px;
+      letter-spacing: -0.015em;
+    }
+    .om-reader-content p {
+      font-size: 15.2px;
+      line-height: 1.82;
+      color: #334155;
       margin: 0 0 14px;
+    }
+    .om-blog-more-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+    .om-blog-more-btn {
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #0F1C28;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1.5px solid rgba(15, 118, 110, 0.45);
+      transition: color 0.2s, border-color 0.2s, gap 0.2s;
+    }
+    .om-blog-more-btn:hover {
+      color: #0F766E;
+      border-color: #0F766E;
+      gap: 12px;
     }
     .om-reader-tips {
       background: #F5F1EA;
@@ -559,12 +614,94 @@
             <span class="om-blog-cat">International</span>
           </div>
           <div class="om-blog-card-body">
-            <div class="om-blog-card-meta"><span>Europe &amp; Asia</span> &middot; <span>6 min read</span></div>
+            <div class="om-blog-card-meta"><span>Europe &amp; Asia</span> &middot; <span>7 min read</span></div>
             <h3>Crossing Borders on Two Wheels: Swiss Alps, Paris &amp; Malaysia Loops</h3>
             <p>Everything Indian riders need for international touring — IDP rules, Alpine pass seasons, helmet comms, and curated group logistics.</p>
             <span class="om-blog-readmore">Read Story &rarr;</span>
           </div>
         </article>
+
+        <article class="om-blog-card" data-cat="Route Guides" data-id="rajasthan-desert">
+          <div class="om-blog-thumb">
+            <img src="/assets/bike-rajasthan.jpg" alt="Royal Rajasthan Desert Motorcycle Expedition" />
+            <span class="om-blog-cat">Route Guides</span>
+          </div>
+          <div class="om-blog-card-body">
+            <div class="om-blog-card-meta"><span>Rajasthan, India</span> &middot; <span>6 min read</span></div>
+            <h3>Royal Rajasthan by Motorcycle: Desert Highways, Forts &amp; Golden Dunes</h3>
+            <p>From Jaipur's pink sandstone boulevards to Jaisalmer's Sam Sand Dunes — how to plan fuel halts, heritage havelis, and crosswind riding across the Thar.</p>
+            <span class="om-blog-readmore">Read Story &rarr;</span>
+          </div>
+        </article>
+
+        <article class="om-blog-card" data-cat="International" data-id="bhutan-himalayas">
+          <div class="om-blog-thumb">
+            <img src="/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg" alt="Bhutan Himalayan Motorcycle Tour" />
+            <span class="om-blog-cat">International</span>
+          </div>
+          <div class="om-blog-card-body">
+            <div class="om-blog-card-meta"><span>Bhutan</span> &middot; <span>6 min read</span></div>
+            <h3>Bhutan on Two Wheels: Dochula Pass, Dzongs &amp; Border Permits Explained</h3>
+            <p>A complete rider's dossier on entering the Land of the Thunder Dragon via Phuentsholing, SDF fees, mountain hairpin etiquette, and pine-scented valleys.</p>
+            <span class="om-blog-readmore">Read Story &rarr;</span>
+          </div>
+        </article>
+
+        <article class="om-blog-card" data-cat="Route Guides" data-id="western-ghats-monsoon">
+          <div class="om-blog-thumb">
+            <img src="/assets/bike-westernghats.jpg" alt="Western Ghats Sakleshpur and Valparai Motorcycle Ride" />
+            <span class="om-blog-cat">Route Guides</span>
+          </div>
+          <div class="om-blog-card-body">
+            <div class="om-blog-card-meta"><span>Western Ghats</span> &middot; <span>5 min read</span></div>
+            <h3>Western Ghats &amp; Sakleshpur: Mastering Hairpin Bends &amp; Coffee Estate Trails</h3>
+            <p>Why South India's misty Sahyadri range is the ultimate training ground for cornering lines, wet-grip braking, and plantation homestay touring.</p>
+            <span class="om-blog-readmore">Read Story &rarr;</span>
+          </div>
+        </article>
+
+        <article class="om-blog-card" data-cat="Gear & Prep" data-id="women-riders-guide">
+          <div class="om-blog-thumb">
+            <img src="/assets/hero-customised-lady-rider.jpg" alt="Women Adventure Motorcyclists Expedition Guide" />
+            <span class="om-blog-cat">Gear &amp; Prep</span>
+          </div>
+          <div class="om-blog-card-body">
+            <div class="om-blog-card-meta"><span>Women Riders</span> &middot; <span>6 min read</span></div>
+            <h3>Women on Adventure Motorcycles: Ergonomics, Confidence &amp; Guided Expeditions</h3>
+            <p>Seat-height geometry, low-speed balance drills, armoured gear that actually fits, and how Otwo's Road Captains build fearless women-only squads.</p>
+            <span class="om-blog-readmore">Read Story &rarr;</span>
+          </div>
+        </article>
+
+        <article class="om-blog-card" data-cat="Route Guides" data-id="kaho-arunachal">
+          <div class="om-blog-thumb">
+            <img src="/assets/bike-kaho-forest-road.jpg" alt="Kaho Arunachal Pradesh Motorcycle Route" />
+            <span class="om-blog-cat">Route Guides</span>
+          </div>
+          <div class="om-blog-card-body">
+            <div class="om-blog-card-meta"><span>Arunachal Pradesh</span> &middot; <span>6 min read</span></div>
+            <h3>Riding to Kaho, India's First Sunrise Village: The Easternmost Highway Guide</h3>
+            <p>Trace the Lohit River past hanging bridges, pine cliffs, and Walong memorials to reach the quiet Himalayan hamlet where dawn touches India first.</p>
+            <span class="om-blog-readmore">Read Story &rarr;</span>
+          </div>
+        </article>
+
+        <article class="om-blog-card" data-cat="International" data-id="thailand-mae-hong-son">
+          <div class="om-blog-thumb">
+            <img src="/assets/intl-thailand.jpg" alt="Thailand Mae Hong Son and Coastal Motorcycle Loops" />
+            <span class="om-blog-cat">International</span>
+          </div>
+          <div class="om-blog-card-body">
+            <div class="om-blog-card-meta"><span>South East Asia</span> &middot; <span>7 min read</span></div>
+            <h3>Thailand's 1,864 Curves &amp; Island Coasts: Why Riders Love South East Asia</h3>
+            <p>From the legendary Mae Hong Son mountain loop in Northern Thailand to turquoise Andaman coastal stretches — bike rentals, food stops, and ideal months.</p>
+            <span class="om-blog-readmore">Read Story &rarr;</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="om-blog-more-wrap" id="blogMoreWrap">
+        <button type="button" class="om-blog-more-btn" id="blogMoreBtn">See More Blogs &rarr;</button>
       </div>
     </div>
   </section>
@@ -577,9 +714,10 @@
       <div class="om-reader-content">
         <span class="om-blog-meta" id="readerMeta"></span>
         <h2 id="readerTitle"></h2>
+        <div class="om-reader-stats" id="readerStats"></div>
         <div id="readerBody"></div>
         <div class="om-reader-tips">
-          <h4>Otwo Road Captain Tips</h4>
+          <h4>Otwo Road Captain Field Checklist</h4>
           <ul id="readerTips"></ul>
         </div>
         <div class="om-reader-footer">
@@ -684,116 +822,476 @@
     (function () {
       var ARTICLES = {
         "ladakh-altitude": {
-          meta: "Route Guides · Himalayas · 5 Min Read",
+          meta: "Route Guides · Himalayas · 6 Min Read · By Otwo Lead Road Captain",
           title: "Conquering High Passes: Ladakh & Shinko La Acclimatisation Guide",
           img: "/assets/hero-ride-snow.jpg",
           trip: "himalayas",
-          body: [
-            "Crossing passes above 16,500 feet is one of the most unforgettable milestones in motorcycling, but altitude respects preparation above horsepower. On every Otwo Himalayan expedition, we structure the first 48 hours around gradual elevation gain rather than rushing straight to the highest summit.",
-            "Hydration, light meals, and steady throttle discipline make all the difference when oxygen levels drop. Our backup support vehicle carries supplemental oxygen cylinders, pulse oximeters, and a full mechanical toolkit so riders can focus purely on the switchbacks ahead."
+          stats: [["Best Season", "June – September"], ["Max Elevation", "17,582 ft (Khardung La)"], ["Ideal Bike", "Himalayan 450"]],
+          sections: [
+            {
+              h: "Why Altitude Pacing Matters More Than Horsepower",
+              p: [
+                "Crossing Himalayan passes above 16,500 feet is one of the most rewarding milestones in adventure motorcycling, yet thin mountain air is the great equaliser. At 15,000 feet, effective oxygen drops to nearly half of sea-level availability — affecting both human reaction time and motorcycle combustion.",
+                "On every Otwo Himalayan expedition, we engineer the first 48 hours around gradual elevation gain rather than sprinting straight toward high passes. Sleeping lower than your daytime high point lets red blood cells adapt naturally so you enjoy Pangong Lake, Nubra Valley, and Zanskar with a clear head."
+              ]
+            },
+            {
+              h: "Reading Black Ice, Water Crossings & Loose Switchbacks",
+              p: [
+                "Mountain roads change personality every two hours. Before 10:00 AM, glacial melt streams across Shinko La and Baralacha La stay shallow and predictable; by afternoon, snowmelt turns gentle trickles into fast knee-deep crossings. Shaded hairpins often hold invisible morning black ice long after the valley warms up.",
+                "Stand lightly on the footpegs over rocky patches, keep your elbows loose, and look two turns ahead rather than staring at the front tyre. Let engine braking control steep descents so your brake fluid never overheats."
+              ]
+            },
+            {
+              h: "How Otwo's Backup Support Protects Every Rider",
+              p: [
+                "Every high-altitude convoy travels with a dedicated sweep backup vehicle stocked with medical-grade oxygen cylinders, pulse oximeters, spare clutch/throttle cables, tubes, and a veteran touring mechanic. Because your heavy duffel bags ride in the van, your motorcycle stays light, agile, and effortless to pick up if you ever lose footing in loose scree."
+              ]
+            }
           ],
           tips: [
-            "Drink 3–4 litres of water daily and avoid heavy exertion on your first afternoon above 11,000 ft.",
-            "Keep your visor slightly cracked in sub-zero mornings to stop fogging on steep climbs.",
-            "Ride in a lower gear on loose gravel descents — let engine braking do the work."
+            "Drink 3.5 to 4 litres of water daily and skip alcohol completely during the first 72 hours above 11,000 ft.",
+            "Keep your helmet visor cracked 2mm in freezing mornings or use a Pinlock anti-fog insert.",
+            "Cross glacial nullahs in 1st gear with steady throttle — never pull the clutch halfway through moving water.",
+            "Pack warm thermal liners and waterproof gloves in your tank bag; pass weather can drop 15°C in 20 minutes."
           ]
         },
         "mustang-nepal": {
-          meta: "International · Mustang, Nepal · 6 Min Read",
+          meta: "International · Mustang, Nepal · 7 Min Read · By Otwo Expedition Desk",
           title: "Mustang, Nepal on Two Wheels: Permits, River Crossings & Trails",
           img: "/assets/2024_04_Things-to-do-in-Mustang-Nepal-1.jpg",
           trip: "mustang-nepal",
-          body: [
-            "Tucked behind the Annapurna and Dhaulagiri massifs, Upper Mustang feels like riding onto another planet. Red sandstone cliffs, centuries-old sky caves, and Tibetan-Buddhist monasteries line the high-altitude desert track from Pokhara through Jomsom to Lo Manthang.",
-            "Afternoon winds roar up the Kali Gandaki valley like clockwork, which is why our Road Captains schedule crisp morning departures so you conquer technical gravel sections in calm, crystal-clear light."
+          stats: [["Best Season", "April – June & Sept – Nov"], ["Terrain", "Gravel, Riverbeds & Canyons"], ["Ideal Bike", "Himalayan 450"]],
+          sections: [
+            {
+              h: "Inside the Forbidden Kingdom Behind Annapurna",
+              p: [
+                "Tucked in the rain shadow behind the towering Annapurna and Dhaulagiri massifs, Upper Mustang feels like riding onto another planet. Ochre sandstone cliffs, 2,000-year-old cliffside sky caves, and whitewashed Tibetan-Buddhist gompas line the high-altitude desert track from Pokhara through Jomsom all the way to the walled capital of Lo Manthang.",
+                "Because the Himalayan wall blocks the Indian monsoon, Mustang remains rideable even when lower Nepal receives heavy rain — offering crisp blue skies and raw, wind-sculpted canyons that rival Utah and Ladakh combined."
+              ]
+            },
+            {
+              h: "Timing the Famous Kali Gandaki Afternoon Winds",
+              p: [
+                "The Kali Gandaki Gorge is the deepest gorge on Earth, and it acts like a natural wind tunnel. Every day around 11:30 AM, fierce valley winds roar northward at 40–50 km/h, whipping fine river silt across the track. Experienced expedition leaders never fight that wind unnecessarily.",
+                "Our Road Captains schedule early morning roll-outs right after breakfast so riders cover exposed riverbed stretches in glassy, calm morning light — reaching cosy mountain teahouses before the afternoon gale peaks."
+              ]
+            },
+            {
+              h: "Permits, Paperwork & Seamless Border Logistics",
+              p: [
+                "Upper Mustang is a restricted heritage zone requiring an ACAP conservation permit and a Restricted Area Permit (RAP) issued through a registered Nepali expedition partner. Riding with Otwo means every permit, customs clearance, local guide, and mechanical backup vehicle is arranged weeks before you land in Pokhara."
+              ]
+            }
           ],
           tips: [
-            "All restricted-area permits and border clearances are handled in advance by Otwo's Nepal ground team.",
-            "Stand on the footpegs over rocky riverbeds and keep steady momentum rather than grabbing the front brake.",
-            "Pack a windproof neck gaiter — Mustang dust and mountain wind arrive fast after midday."
+            "Carry a windproof balaclava or neck gaiter — Mustang dust is ultra-fine and finds every gap.",
+            "Drop tyre pressures by 3–4 PSI on loose Kali Gandaki gravel for noticeably better front-end traction.",
+            "Stand on the pegs through dry riverbeds and grip the tank firmly with your knees to keep the bars light.",
+            "Keep a spare pair of clear glasses for dusk riding if you use a tinted visor during bright noon glare."
           ]
         },
         "expedition-fleet": {
-          meta: "Gear & Prep · Fleet & Tech · 4 Min Read",
+          meta: "Gear & Prep · Fleet & Tech · 5 Min Read · By Otwo Chief Mechanic",
           title: "Himalayan 450 vs BMW G 310 GS: Picking Your Expedition Machine",
           img: "/assets/fleet-lineup.jpg",
           trip: "himalayas",
-          body: [
-            "Your motorcycle is your closest partner across 1,500+ kilometres of mixed terrain. The Royal Enfield Himalayan 450 brings effortless low-end torque, long-travel suspension, and confidence-inspiring stability on broken mountain tracks.",
-            "Meanwhile, the BMW G 310 GS rewards riders who love nimble cornering on paved Western Ghats hairpins and rapid highway transitions. Every machine in the Otwo fleet undergoes a 42-point mechanical inspection before day one."
+          stats: [["Fleet Options", "RE 450 · Classic 350 · BMW 310 GS"], ["Inspection", "42-Point Pre-Ride Check"], ["Support", "Dedicated Touring Mechanic"]],
+          sections: [
+            {
+              h: "Royal Enfield Himalayan 450: The High-Altitude Workhorse",
+              p: [
+                "Built specifically for Indian mountain reality, the liquid-cooled Himalayan 450 combines 40 PS of tractable power with plush 200mm long-travel Showa suspension and a commanding 21-inch front wheel. When tarmac disappears into broken shale, slush, or river cobbles, the 450 tracks straight and absorbs harsh hits without unsettling the rider.",
+                "Its upright standing triangle makes 8-hour saddle days genuinely comfortable, and its high-mounted intake handles Himalayan water crossings with confidence."
+              ]
+            },
+            {
+              h: "BMW G 310 GS: Precision & Agility on Twisty Tarmac",
+              p: [
+                "If your dream tour centres on flowing tarmac switchbacks — think Sakleshpur coffee estates, Valparai's 40 hairpins, or coastal highway loops — the BMW G 310 GS feels razor-sharp and remarkably light on its feet. Weighing noticeably less than larger adventure bikes, it flicks effortlessly from left to right and builds immediate confidence for shorter or newer touring riders.",
+                "Its refined engine cruises smoothly at triple-digit highway speeds while remaining nimble in tight hill-town traffic."
+              ]
+            },
+            {
+              h: "Our 42-Point Pre-Expedition Workshop Standard",
+              p: [
+                "Whether you bring your own motorcycle or rent from our fleet, reliability starts in the workshop. Every Otwo motorcycle receives fresh synthetic oil, inspected brake pads, calibrated chain slack, greased steering bearings, and verified tyre tread before Day 1 flag-off — plus a spare bike available on major group departures."
+              ]
+            }
           ],
           tips: [
-            "Choose the Himalayan 450 if your route includes high-altitude gravel, water crossings, and snow passes.",
-            "Pick the BMW G 310 GS for twisty tarmac circuits like Sakleshpur, Valparai, or coastal loops.",
-            "Always spend 15 minutes adjusting lever reach and mirror angles before the Day 1 flag-off."
+            "Pick the Himalayan 450 for Ladakh, Spiti, Zanskar, Mustang, or any route with heavy gravel and snow passes.",
+            "Choose the BMW G 310 GS for twisty tarmac tours, Western Ghats circuits, or lighter handling.",
+            "Spend 10 minutes on Day 0 adjusting clutch/brake lever angles and mirrors to match your standing posture.",
+            "Never ride a brand-new, untested seat cushion for the first time on a 10-day tour — test your setup locally first."
           ]
         },
         "cherrapunji-northeast": {
-          meta: "Route Guides · North East India · 5 Min Read",
+          meta: "Route Guides · North East India · 6 Min Read · By Otwo Road Captains",
           title: "Cherrapunji & Meghalaya: Riding Through Living Root Bridges & Mist",
           img: "/assets/2024_04_WhatsApp-Image-2024-04-17-at-12.44.27-AM-1.jpeg",
           trip: "cherrapunji-india",
-          body: [
-            "Few regions in Asia reward motorcyclists like Meghalaya and the Seven Sisters. Ribbon-smooth blacktop winds across rolling emerald hills, plunging waterfalls, and mist-wrapped canyons that turn every sunrise ride into cinema.",
-            "Riding in the wettest place on earth isn't about avoiding rain — it's about embracing it with the right waterproof shell, smooth throttle inputs, and warm local tea stops along the Shillong–Cherrapunji ridge."
+          stats: [["Best Season", "Oct – April"], ["Highlights", "Sohra · Dawki · Mawlynnong"], ["Road Quality", "Smooth Winding Tarmac"]],
+          sections: [
+            {
+              h: "Why India's Seven Sisters Are a Motorcyclist's Secret Paradise",
+              p: [
+                "While Ladakh grabs headlines, seasoned Indian tourers know that Meghalaya and the North East deliver some of the finest ribbon-smooth mountain blacktop in all of Asia. Sweeping emerald plateaus drop abruptly into cloud-filled canyons where Nohkalikai and Seven Sisters waterfalls plunge over sheer limestone cliffs.",
+                "Traffic is polite and disciplined — drivers in Shillong and Sohra famously respect lane discipline — letting you settle into a rhythmic, meditative cornering flow rarely found elsewhere."
+              ]
+            },
+            {
+              h: "Mastering Wet-Weather & Mist Riding with Confidence",
+              p: [
+                "Riding near the wettest plateau on Earth doesn't mean getting soaked — it means riding smart. Sudden valley mist can reduce visibility to 30 metres within minutes. Smooth throttle inputs, gentle progressive braking, and high-visibility rain shells keep the convoy safe and relaxed.",
+                "Our itineraries pair brisk morning rides with unhurried afternoon walks down to centuries-old Khasi Living Root Bridges in Nongriat and crystal-clear boat rides on the Umngot River in Dawki."
+              ]
+            },
+            {
+              h: "Warm Khasi Hospitality & Boutique Hill Stays",
+              p: [
+                "After a crisp day in the clouds, nothing beats local Jadoh rice, smoked bamboo-shoot delicacies, and a crackling bonfire overlooking the Bangladesh plains. Every stay on our North East circuit is handpicked for warm hospitality, secure bike parking, and drying rooms for riding gear."
+              ]
+            }
           ],
           tips: [
-            "Pack a two-piece rain liner that slips easily over your armoured riding jacket.",
-            "Use gentle, progressive braking on mossy shaded corners and watch for sudden mountain fog.",
-            "Store electronics in dry bags inside your tank bag, while main luggage stays dry in our backup van."
+            "Pack a bright two-piece waterproof rain suit that fits cleanly over your armoured riding jacket.",
+            "Carry waterproof boot covers or Gore-Tex touring boots — dry feet transform your comfort in misty hills.",
+            "Watch for damp mossy patches along shaded rock walls and avoid abrupt front-brake grabs mid-corner.",
+            "Keep electronics inside zip-lock dry pouches in your tank bag; main bags stay bone-dry in our support van."
           ]
         },
         "packing-checklist": {
-          meta: "Gear & Prep · Expedition Prep · 4 Min Read",
+          meta: "Gear & Prep · Expedition Prep · 5 Min Read · By Otwo Gear Desk",
           title: "The 10-Day Moto Packing Checklist: What Seasoned Riders Never Skip",
           img: "/assets/2024_12_IMG_5107-1536x1024.jpg",
           trip: "western-ghats",
-          body: [
-            "Overpacking is the single most common mistake on a rider's first multi-day expedition. Because Otwo runs a dedicated backup luggage vehicle on every guided tour, you never have to wrestle heavy panniers through tight mountain switchbacks.",
-            "Focus on modular three-layer riding apparel — a breathable moisture-wicking base, an insulating fleece mid-layer, and a CE-armoured outer jacket — so you can adapt from warm valleys to chilly mountain passes in two minutes flat."
+          stats: [["Luggage Rule", "1 Soft Duffel (15 kg)"], ["Layering", "3-Layer Modular System"], ["Support", "Backup Van Carries Main Bags"]],
+          sections: [
+            {
+              h: "The Golden Rule: Ride Light, Let the Backup Van Carry the Weight",
+              p: [
+                "Overpacking is the single most common mistake on a rider's first multi-day expedition. Strapping 30 kilos of hard luggage onto the rear rack raises your motorcycle's centre of gravity, slows down steering in hairpins, and drains your energy by afternoon.",
+                "Because every Otwo guided expedition includes a dedicated luggage backup vehicle, you only need a compact 5-litre tank bag or waist pack on the bike for water, sunglasses, documents, and a rain liner."
+              ]
+            },
+            {
+              h: "The 3-Layer Apparel System for 35°C Valleys to 2°C Passes",
+              p: [
+                "In a single riding day, you can descend from freezing alpine wind into a warm sunlit valley. Instead of bulky winter coats, pack modular layers: a breathable merino or synthetic base layer that wicks sweat, a packable fleece or down mid-layer for warmth, and a CE Level-2 armoured mesh/textile riding jacket with a removable waterproof outer shell."
+              ]
+            },
+            {
+              h: "Small Essentials That Save the Day on the Road",
+              p: [
+                "Experienced riders swear by the tiny items beginners overlook: a 2-litre hydration bladder so you sip water without removing your helmet, two pairs of gloves (ventilated + waterproof thermal), lip balm with SPF, polarized sunglasses, and a power bank for action cameras and intercoms."
+              ]
+            }
           ],
           tips: [
-            "Bring two pairs of riding gloves: ventilated mesh for valleys and waterproof thermal for cold passes.",
-            "Break in your riding boots at least two weeks before departure to avoid ankle fatigue.",
-            "Keep a compact hydration bladder (2L) so you sip water at every brief scenic halt."
+            "Use a soft waterproof duffel bag instead of a rigid hardshell suitcase — it stacks safely inside backup vehicles.",
+            "Break in new riding boots for at least two weeks before departure to prevent painful heel blisters.",
+            "Pack one spare pair of quick-dry socks in your tank bag for instant relief after unexpected rain.",
+            "Keep physical photocopies of your Driving Licence, ID, and Emergency Medical Contact in a waterproof sleeve."
           ]
         },
         "international-alps": {
-          meta: "International · Europe & Asia · 6 Min Read",
+          meta: "International · Europe & Asia · 7 Min Read · By Otwo Global Tours",
           title: "Crossing Borders on Two Wheels: Swiss Alps, Paris & Malaysia Loops",
           img: "/assets/intl-swiss.jpg",
           trip: "switzerland-alps",
-          body: [
-            "Taking your riding passion international opens up some of the most iconic tarmac on Earth — from the glacier-lined switchbacks of Furka and Grimsel Pass in Switzerland to the misty Cameron Highlands curves of Malaysia and scenic chateaux loops outside Paris.",
-            "Otwo handles international bike rentals, route GPS files, support logistics, and curated boutique stays so you arrive with your helmet and jacket and start riding within hours of landing."
+          stats: [["Regions", "Europe · South East Asia"], ["Documents", "Passport + Indian IDP"], ["Bikes", "BMW GS · Ducati · Triumph"]],
+          sections: [
+            {
+              h: "Why International Guided Touring Is Easier Than You Think",
+              p: [
+                "Riding legendary overseas roads — from the glacier-framed switchbacks of Switzerland's Furka, Grimsel, and Susten passes to the tree-lined Loire Valley chateaux outside Paris or Malaysia's mist-kissed Cameron Highlands — is no longer reserved for round-the-world soloists.",
+                "With curated fly-and-ride logistics, you land with your personal helmet and riding jacket, pick up a factory-maintained European or Asian touring motorcycle, and roll out onto world-class asphalt within hours."
+              ]
+            },
+            {
+              h: "IDP, Right-Hand Traffic & Alpine Etiquette",
+              p: [
+                "Indian riders need a valid International Driving Permit (IDP) linked to their motorcycle endorsement, which takes 1–2 weeks through your local RTO. In continental Europe, riding on the right side of the road feels natural within 30 minutes when you follow a lead Road Captain through the first few roundabouts.",
+                "Alpine passes follow a strict rhythm: yield to uphill traffic on narrow hairpins, respect village speed limits strictly (cameras are everywhere), and soak in postcard coffee stops at every summit."
+              ]
+            },
+            {
+              h: "Curated Boutique Stays & Zero-Stress Logistics",
+              p: [
+                "Every Otwo international itinerary blends iconic riding days with cultural immersion — alpine lakeside chalets in Interlaken, riverside dining in Paris, or heritage highland resorts in Malaysia — backed by GPS-mapped routes, luggage transfers, and 24/7 tour directors."
+              ]
+            }
           ],
           tips: [
-            "Apply for your International Driving Permit (IDP) at least 3 weeks ahead of departure.",
-            "Alpine passes like Furka and Susten are best ridden between June and September when snow walls frame the road.",
-            "Pair a Bluetooth helmet intercom to stay synced with your Road Captain through European roundabouts."
+            "Apply for your International Driving Permit (IDP) and Schengen/tourist visa at least 4–6 weeks ahead.",
+            "Swiss Alpine passes open cleanly from mid-June through late September; check snow closures outside this window.",
+            "Bring a Bluetooth helmet intercom — real-time callouts from your Road Captain make European roundabouts effortless.",
+            "Pack your helmet in carry-on luggage or a padded helmet bag so it never gets delayed in transit."
+          ]
+        },
+        "rajasthan-desert": {
+          meta: "Route Guides · Rajasthan, India · 6 Min Read · By Otwo Heritage Rides",
+          title: "Royal Rajasthan by Motorcycle: Desert Highways, Forts & Golden Dunes",
+          img: "/assets/bike-rajasthan.jpg",
+          trip: "rajasthan",
+          stats: [["Best Season", "October – March"], ["Route", "Jaipur · Jodhpur · Jaisalmer · Udaipur"], ["Road Style", "Fast Open Desert Tarmac"]],
+          sections: [
+            {
+              h: "The Magic of Riding India's Golden Desert Circuit",
+              p: [
+                "Rajasthan offers an entirely different kind of motorcycling thrill compared to the mountains. Endless ribbon-straight desert highways stretch toward amber horizons, broken by hilltop sandstone forts, blue-washed Brahmin lanes in Jodhpur, and shimmering lakes in Udaipur.",
+                "Winter mornings from November to February bring crisp 12°C air and golden sunshine — ideal touring temperatures where you can cover 250–300 kilometres effortlessly and still arrive in time for a rooftop sunset over Mehrangarh Fort."
+              ]
+            },
+            {
+              h: "Handling Desert Crosswinds & Rural Highway Etiquette",
+              p: [
+                "Open stretches between Jodhpur, Jaisalmer, and Tanot Mata can produce steady desert crosswinds. Stay relaxed on the handlebars — gripping too tightly actually amplifies wind weave — and lean subtly into the breeze while maintaining smooth throttle.",
+                "Keep a sharp eye out near village crossings for peacocks, camels, and wandering livestock, especially during the golden hour right before dusk."
+              ]
+            },
+            {
+              h: "Heritage Havelis, Desert Camps & Royal Cuisine",
+              p: [
+                "Half the joy of an Otwo Rajasthan expedition happens after kickstands go down. We stay in restored centuries-old havelis and luxury desert camps under star-drenched Thar skies, pairing thrilling highway miles with folk music, Dal Baati Churma, and private courtyard bike parking."
+              ]
+            }
+          ],
+          tips: [
+            "Start early (7:30 AM) to enjoy empty desert highways and reach forts before midday tourist crowds.",
+            "Carry a warm windproof liner for chilly desert mornings and evenings — Thar temperatures swing 20°C in a day.",
+            "Fuel up whenever you pass a major town pump before heading toward Sam Dunes or Longewala.",
+            "Use a clear or light-smoke visor; tinted visors become tricky if your ride stretches into twilight."
+          ]
+        },
+        "bhutan-himalayas": {
+          meta: "International · Bhutan · 6 Min Read · By Otwo Himalayan Desk",
+          title: "Bhutan on Two Wheels: Dochula Pass, Dzongs & Border Permits Explained",
+          img: "/assets/elementor_thumbs_WhatsApp-Image-2024-04-10-at-9.56.38-AM-qmhlsvlhcw98erzz0svcxwyt3ynlrs6u5d7mbmspm4.jpeg",
+          trip: "bhutan",
+          stats: [["Best Season", "March – May & Sept – Nov"], ["Key Passes", "Dochula (10,170 ft) · Chele La (13,084 ft)"], ["Entry Point", "Phuentsholing / Paro"]],
+          sections: [
+            {
+              h: "Entering the Land of the Thunder Dragon",
+              p: [
+                "The moment you cross the ornate Bhutan Gate at Phuentsholing, the soundtrack of the road changes completely. Honking vanishes, prayer flags flutter across pine-scented cliffs, and spotless mountain roads climb steadily from humid foothills into the serene Himalayan valleys of Thimphu, Punakha, and Paro.",
+                "Few countries on Earth feel as tailor-made for motorcycles: every turn reveals a cantilevered wooden bridge, a river-valley dzong fortress, or snow-dusted peaks floating above cloud banks."
+              ]
+            },
+            {
+              h: "Conquering Dochula & Chele La Pass",
+              p: [
+                "Riding over Dochula Pass — crowned by 108 serene Druk Wangyal Chortens — is pure visual poetry on a clear morning when the eastern Himalayan range stands completely unveiled. Further west, Chele La Pass climbs to 13,084 feet between Paro and Haa Valley, offering thrilling tight hairpins wrapped in rhododendron forests.",
+                "Finish your expedition with a restorative hike up to Paro Taktsang (Tiger's Nest Monastery), clinging impossibly to a 3,000-foot granite cliff."
+              ]
+            },
+            {
+              h: "SDF Fees, Road Permits & Why Guided Groups Breeze Through",
+              p: [
+                "Bhutan operates a High-Value, Low-Volume tourism policy with a Sustainable Development Fee (SDF) and mandatory licensed guide for travellers moving beyond border towns. Otwo handles your SDF registration, vehicle entry permits, and Bhutanese guide seamlessly so your entire focus stays on the curves."
+              ]
+            }
+          ],
+          tips: [
+            "Respect Bhutan's strict no-honking culture and pedestrian zebra crossings — patience is deeply valued.",
+            "Carry original Passport or Voter ID (for Indian nationals) plus driving licence and vehicle papers.",
+            "Layer up before climbing Chele La Pass; mountain ridges stay brisk even in sunny April afternoons.",
+            "Never ride after dark in Bhutan — mountain fog and unlit hairpins appear quickly after sunset."
+          ]
+        },
+        "western-ghats-monsoon": {
+          meta: "Route Guides · Western Ghats · 5 Min Read · By Otwo South India Leads",
+          title: "Western Ghats & Sakleshpur: Mastering Hairpin Bends & Coffee Estate Trails",
+          img: "/assets/bike-westernghats.jpg",
+          trip: "western-ghats",
+          stats: [["Best Season", "Aug – March"], ["Circuit", "Sakleshpur · Chikmagalur · Coorg · Masinagudi"], ["Highlight", "36+ Hairpins & Estate Trails"]],
+          sections: [
+            {
+              h: "South India's Ultimate Cornering Playground",
+              p: [
+                "Stretching parallel to the Arabian Sea, the Western Ghats pack more lush biodiversity, mist-draped shola forests, and sweeping hairpin bends per kilometre than almost anywhere else in India. Riding through Sakleshpur, Chikmagalur, and Masinagudi means waking up to the aroma of wet Arabica coffee blossoms and carving endless green switchbacks.",
+                "It is also the ideal proving ground before a Himalayan expedition — letting riders sharpen slow-speed hairpin control, trail braking, and group formation discipline over a long weekend."
+              ]
+            },
+            {
+              h: "Nailing Steep Uphill & Downhill Hairpins Smoothly",
+              p: [
+                "Tight Western Ghats hairpins like the 36 bends of Kalhatti or Bisle Ghat reward technique over speed. Enter wide on the outside of your lane so you have maximum sightline around the apex, drop cleanly into 2nd gear before tipping in, and keep your head turned toward the exit.",
+                "Never coast through a steep hairpin with the clutch pulled in — gentle, steady power keeps the rear suspension settled and the motorcycle rock-solid."
+              ]
+            },
+            {
+              h: "Private Plantation Homestays & Hidden Waterfalls",
+              p: [
+                "Our Western Ghats tours trade noisy highway hotels for secluded century-old coffee estate bungalows tucked deep inside private plantations — complete with Malnad filter coffee, bonfire dinners, and sunrise ridge rides."
+              ]
+            }
+          ],
+          tips: [
+            "Honk briefly before blind forested hairpins — local estate jeeps often carry momentum downhill.",
+            "Check tyre tread depth before riding during post-monsoon months when wet leaves hide slick tarmac.",
+            "Carry insect repellent and a light fleece for cool misty evenings inside coffee estates.",
+            "Respect wildlife corridors around Masinagudi and Bandipur — keep speeds calm and never stop near elephants."
+          ]
+        },
+        "women-riders-guide": {
+          meta: "Gear & Prep · Women Riders · 6 Min Read · By Otwo Women's Riding Collective",
+          title: "Women on Adventure Motorcycles: Ergonomics, Confidence & Guided Expeditions",
+          img: "/assets/hero-customised-lady-rider.jpg",
+          trip: "customised",
+          stats: [["Community", "Solo & Women-Only Squads"], ["Support", "Road Captain + Backup Van"], ["Focus", "Technique Over Muscle"]],
+          sections: [
+            {
+              h: "Why Adventure Touring Is About Technique, Never Raw Strength",
+              p: [
+                "One of the biggest myths in motorcycling is that tall adventure bikes require brute upper-body strength. In reality, balance, clutch finesse, and smart body positioning outperform muscle every single time. Across Otwo's women-only and mixed expeditions, female riders routinely conquer Khardung La, Mustang, and Western Ghats hairpins with remarkable grace.",
+                "Once you learn proper one-foot stops, clutch friction-zone control, and how to read camber before halting, even a full-sized expedition machine feels predictable and empowering."
+              ]
+            },
+            {
+              h: "Dialing In Ergonomics & Armoured Gear That Actually Fits",
+              p: [
+                "Confidence starts with comfort. Lowered seat options on the Himalayan 450 and nimble seat geometry on the BMW G 310 GS or Classic 350 let you plant a solid footing at stops. Pair that with women-specific tailored riding jackets — where elbow and shoulder armour stays locked in the exact right position instead of shifting around."
+              ]
+            },
+            {
+              h: "Safe, Vetted Stays & Supportive Camaraderie",
+              p: [
+                "For solo women travellers, logistics and personal safety shouldn't steal joy from the ride. Every Otwo expedition features pre-vetted boutique hotels, verified Road Captains, live group tracking, and a backup vehicle right behind the convoy — creating a welcoming space where lifelong riding friendships are forged."
+              ]
+            }
+          ],
+          tips: [
+            "Always look for level or uphill ground before stopping — never park nose-down on a steep gravel slope.",
+            "Adjust brake and clutch lever reach to match your hand span; it cuts forearm fatigue in half.",
+            "Practice slow figure-8 turns using rear brake drag and friction zone before your first mountain tour.",
+            "Wear a silk or breathable synthetic hair buff under your helmet to keep hair tangle-free on long highway days."
+          ]
+        },
+        "kaho-arunachal": {
+          meta: "Route Guides · Arunachal Pradesh · 6 Min Read · By Otwo Frontier Team",
+          title: "Riding to Kaho, India's First Sunrise Village: The Easternmost Highway Guide",
+          img: "/assets/bike-kaho-forest-road.jpg",
+          trip: "north-east",
+          stats: [["Best Season", "October – April"], ["Route", "Dibrugarh · Tezu · Walong · Kaho"], ["Permit", "Arunachal ILP Required"]],
+          sections: [
+            {
+              h: "Chasing Dawn to India's Quietest Himalayan Frontier",
+              p: [
+                "Far out in the Anjaw district of Arunachal Pradesh, perched above the emerald Lohit River just kilometres from the Tibetan border, sits Kaho — the first village in India to greet the morning sun. Reaching it by motorcycle is one of the most atmospheric frontier journeys left in the country.",
+                "Unlike crowded tourist hubs, the road past Tezu and Hayuliang feels untouched: dense subtropical bamboo gradually gives way to alpine pine cliffs, swaying cable suspension bridges, and dramatic turquoise river gorges."
+              ]
+            },
+            {
+              h: "History at Walong & Crystal-Clear Mountain Roads",
+              p: [
+                "Just south of Kaho lies Walong, home to the deeply moving 1962 War Memorial and one of the most scenic valley airstrips in the Himalayas. The newly upgraded Border Roads Organisation (BRO) tarmac along the Lohit valley alternates between flowing canyon sweepers and rugged landslide patches that keep every rider engaged."
+              ]
+            },
+            {
+              h: "Inner Line Permits (ILP) & Remote Fuel Planning",
+              p: [
+                "Arunachal Pradesh requires an Inner Line Permit (ILP) for Indian citizens (and PAP for foreign nationals), and petrol stations become sparse east of Tezu. Travelling with Otwo ensures permits are pre-approved, spare jerrycans ride safely in the backup van, and authentic local homestays await you at the end of every stage."
+              ]
+            }
+          ],
+          tips: [
+            "Carry your printed Arunachal ILP and original Aadhaar/Passport — multiple checkposts verify documents.",
+            "Fuel up to the brim at Tezu and Hayuliang before pushing onward to Walong and Kaho.",
+            "Wake up by 4:45 AM in Kaho — sunrise arrives nearly 90 minutes earlier than in western India!",
+            "Download offline maps and carry cash, as mobile data and UPI can drop in deep Lohit gorges."
+          ]
+        },
+        "thailand-mae-hong-son": {
+          meta: "International · South East Asia · 7 Min Read · By Otwo Global Tours",
+          title: "Thailand's 1,864 Curves & Island Coasts: Why Riders Love South East Asia",
+          img: "/assets/intl-thailand.jpg",
+          trip: "thailand",
+          stats: [["Best Season", "November – February"], ["Iconic Loop", "Chiang Mai – Pai – Mae Hong Son"], ["Road Quality", "A+ Race-Smooth Tarmac"]],
+          sections: [
+            {
+              h: "The Legendary 1,864 Curves of Northern Thailand",
+              p: [
+                "Ask any seasoned international motorcyclist to name the best value-for-money tarmac paradise on Earth, and Northern Thailand tops the list. The famous Mae Hong Son Loop out of Chiang Mai packs exactly 1,864 silky-smooth, cambered mountain curves winding through misty teak forests, hill-tribe villages, and boutique cliffside cafes.",
+                "Every corner is clearly signposted, the asphalt grips like a racetrack, and warm Thai hospitality greets riders at every mountain overlook."
+              ]
+            },
+            {
+              h: "Pairing Mountain Loops with Turquoise Island Coasts",
+              p: [
+                "What makes an Otwo Thailand itinerary unforgettable is the contrast: four exhilarating days carving northern highlands on mid-size twin-cylinder bikes, followed by relaxed coastal cruising past limestone karsts in Krabi or Phuket — blending pure riding adrenaline with tropical island leisure."
+              ]
+            },
+            {
+              h: "Easy Left-Hand Traffic & Effortless Touring Logistics",
+              p: [
+                "Because Thailand drives on the left side of the road just like India, Indian riders feel instantly at home from the very first kilometre. Add world-class Thai street food, spotless boutique resorts, and short direct flights from India, and Thailand becomes the ultimate first international motorcycle expedition."
+              ]
+            }
+          ],
+          tips: [
+            "Carry your Indian Driving Licence alongside a valid 1949-convention International Driving Permit (IDP).",
+            "Plan your ride between November and February for cool, dry mountain air and zero monsoon showers.",
+            "Watch for occasional gravel washed onto tight Pai hairpins after early morning hill mist.",
+            "Bring ventilated mesh riding gear — afternoons in the valleys stay pleasantly warm at 28–30°C."
           ]
         }
       };
 
       var pills = document.querySelectorAll("#blogFilters .om-blog-pill");
-      var cards = document.querySelectorAll("#blogGrid .om-blog-card");
+      var cards = Array.prototype.slice.call(document.querySelectorAll("#blogGrid .om-blog-card"));
+      var moreWrap = document.getElementById("blogMoreWrap");
+      var moreBtn = document.getElementById("blogMoreBtn");
+      var activeCat = "all";
+      var expanded = false;
+      var INITIAL_COUNT = 6;
+
+      function applyBlogFilter() {
+        var matching = cards.filter(function (c) {
+          return activeCat === "all" || c.getAttribute("data-cat") === activeCat;
+        });
+        cards.forEach(function (c) { c.classList.add("hidden"); });
+        var visibleList = expanded ? matching : matching.slice(0, INITIAL_COUNT);
+        visibleList.forEach(function (c) { c.classList.remove("hidden"); });
+
+        if (moreWrap && moreBtn) {
+          if (matching.length > INITIAL_COUNT) {
+            moreWrap.style.display = "flex";
+            moreBtn.innerHTML = expanded
+              ? "Show Less &uarr;"
+              : "See More Blogs (" + (matching.length - INITIAL_COUNT) + " More) &rarr;";
+          } else {
+            moreWrap.style.display = "none";
+          }
+        }
+      }
+
+      if (moreBtn) {
+        moreBtn.addEventListener("click", function () {
+          expanded = !expanded;
+          applyBlogFilter();
+        });
+      }
+
       pills.forEach(function (btn) {
         btn.addEventListener("click", function () {
           pills.forEach(function (p) { p.classList.remove("active"); });
           btn.classList.add("active");
-          var cat = btn.getAttribute("data-cat");
-          cards.forEach(function (c) {
-            var match = cat === "all" || c.getAttribute("data-cat") === cat;
-            c.classList.toggle("hidden", !match);
-          });
+          activeCat = btn.getAttribute("data-cat");
+          expanded = false;
+          applyBlogFilter();
         });
       });
+
+      applyBlogFilter();
 
       var bg = document.getElementById("blogReaderBg");
       var closeBtn = document.getElementById("blogReaderClose");
       var rImg = document.getElementById("readerImg");
       var rMeta = document.getElementById("readerMeta");
       var rTitle = document.getElementById("readerTitle");
+      var rStats = document.getElementById("readerStats");
       var rBody = document.getElementById("readerBody");
       var rTips = document.getElementById("readerTips");
       var rQuote = document.getElementById("readerQuoteBtn");
@@ -805,10 +1303,19 @@
         rImg.alt = a.title;
         rMeta.textContent = a.meta;
         rTitle.textContent = a.title;
-        rBody.innerHTML = a.body.map(function (p) { return "<p>" + p + "</p>"; }).join("");
+        if (rStats && a.stats) {
+          rStats.innerHTML = a.stats.map(function (s) {
+            return '<span class="om-reader-stat"><strong>' + s[0] + ':</strong> ' + s[1] + '</span>';
+          }).join("");
+        }
+        rBody.innerHTML = (a.sections || []).map(function (sec) {
+          return "<h3>" + sec.h + "</h3>" + sec.p.map(function (para) { return "<p>" + para + "</p>"; }).join("");
+        }).join("");
         rTips.innerHTML = a.tips.map(function (t) { return "<li>" + t + "</li>"; }).join("");
         rQuote.href = "/booking?trip=" + encodeURIComponent(a.trip);
         bg.classList.add("open");
+        var modalEl = bg.querySelector(".om-reader-modal");
+        if (modalEl) modalEl.scrollTop = 0;
         document.body.style.overflow = "hidden";
       }
 
