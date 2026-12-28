@@ -983,20 +983,20 @@ body.om-immersive-bg .om-footer { position: relative; z-index: 2; }
 .om-news-form button { border: none; border-radius: 999px; padding: 10px 22px; background: #132230; color: #FFFFFF; font-family: var(--font-head); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
 .om-news-form button:hover { background: #0F766E; }
 
-.om-footer { background: linear-gradient(135deg, #132230 0%, #1B2E3E 55%, #162635 100%); border-top: 1px solid rgba(255,255,255,0.12); color: #e2e8f0; padding: 60px clamp(18px, 4vw, 56px) 28px; }
-.om-footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 32px; padding-bottom: 34px; border-bottom: 1px solid rgba(255,255,255,0.12); align-items: start; }
-.om-footer-grid > div:not(:first-child) { padding-top: 16px; }
-.om-footer-logo { height: 38px; margin-bottom: 14px; filter: brightness(1.22) contrast(1.06) saturate(1.16) drop-shadow(0 2px 10px rgba(56,189,248,0.28)); }
-.om-footer p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #cbd5e1; max-width: 30ch; }
-.om-footer h4 { margin: 0 0 14px; font-family: var(--font-head); font-size: 13.5px; font-weight: 700; color: #ffffff; }
-.om-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; font-size: 13.5px; color: #e2e8f0; }
-.om-footer ul a:hover { color: #F28C52; }
-.om-footer-socials { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.om-footer { background: linear-gradient(135deg, #132230 0%, #1B2E3E 55%, #162635 100%); border-top: 1px solid rgba(255,255,255,0.12); color: #e2e8f0; padding: 26px clamp(18px, 4vw, 48px) 16px; }
+.om-footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 22px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.1); align-items: start; }
+.om-footer-grid > div:not(:first-child) { padding-top: 2px; }
+.om-footer-logo { height: 28px; margin-bottom: 8px; filter: brightness(1.22) contrast(1.06) saturate(1.16) drop-shadow(0 2px 10px rgba(56,189,248,0.28)); }
+.om-footer p { margin: 0; font-size: 12px; line-height: 1.48; color: #cbd5e1; max-width: 32ch; }
+.om-footer h4 { margin: 0 0 8px; font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #5EEAD4; }
+.om-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; font-size: 12px; color: #e2e8f0; }
+.om-footer ul a:hover { color: #5EEAD4; }
+.om-footer-socials { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
 .om-social-link { display: inline-flex; align-items: center; justify-content: center; padding: 0; background: none; border: none; color: #e2e8f0; text-decoration: none; transition: transform 0.2s, color 0.2s; }
-.om-social-link svg { width: 22px; height: 22px; flex-shrink: 0; }
+.om-social-link svg { width: 18px; height: 18px; flex-shrink: 0; }
 .om-social-link.yt:hover { background: none; border: none; color: #FF0000; transform: translateY(-2px); }
 .om-social-link.ig:hover { background: none; border: none; color: #E1306C; transform: translateY(-2px); }
-.om-footer-bottom { max-width: 1280px; margin: 20px auto 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #94a3b8; }
+.om-footer-bottom { max-width: 1280px; margin: 12px auto 0; padding-right: 76px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #94a3b8; }
 
 /* ---------- Modals (OTP Login & Lightbox) ---------- */
 .om-modal-bg { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 16px; }
